@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الخيمة التعليمية | أرشيف الدروس والإنجازات</title>
+  <title>مركز جذور التعليمي | أرشيف الدروس والإنجازات</title>
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -33,6 +33,23 @@
   </script>
 
   <style>
+    /* Exclusive Masthead Title Font: GE SS TV Bold with local & fallback support */
+    @font-face {
+      font-family: 'GE SS TV Bold';
+      src: local('GE SS TV Bold'), local('GE-SS-TV-Bold'), local('GE SS Two Bold');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'GE SS Two';
+      src: local('GE SS Two Bold'), local('GE SS Two'), local('GE-SS-Two-Bold');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
     /* Custom Newspaper & Ticker Animations */
     body {
       background-color: #FAF8F5;
@@ -92,7 +109,7 @@
           <span>06/12/2026</span>
         </span>
         <span class="hidden sm:inline text-stone-500">|</span>
-        <span class="hidden sm:inline text-stone-300" data-i18n="archiveTagline">العدد الأرشيفي الشامل • ذاكرة الخيمة التعليمية</span>
+        <span class="hidden sm:inline text-stone-300" data-i18n="archiveTagline">العدد الأرشيفي الشامل • ذاكرة مركز جذور التعليمي</span>
       </div>
       <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
         <button id="langToggleBtn" onclick="toggleLanguage()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border border-stone-700 bg-stone-800 text-stone-200 hover:bg-stone-700 transition cursor-pointer" title="تغيير اللغة / Switch Language">
@@ -113,7 +130,7 @@
   <!-- Main Newspaper Masthead (Header) -->
   <header class="bg-white border-b border-stone-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 py-6 sm:py-8">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-6 newspaper-border pb-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 items-center gap-6 newspaper-border pb-6">
         
         <!-- Right Side Info -->
         <div class="text-center md:text-right order-2 md:order-1">
@@ -122,23 +139,23 @@
         </div>
 
         <!-- Center Masthead Title -->
-        <div class="text-center order-1 md:order-2">
+        <div class="text-center order-1 md:order-2 md:justify-self-center">
           <div class="inline-flex items-center justify-center gap-2 text-gold text-sm font-bold mb-1">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5 text-gold" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            <span data-i18n="foundedLegacy">تأسس لحفظ مسيرة الخيمة التعليمية</span>
+            <span data-i18n="foundedLegacy">تأسس لحفظ مسيرة مركز جذور التعليمي</span>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5 text-gold" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           </div>
-          <h1 class="font-sans text-4xl sm:text-5xl md:text-6xl font-bold text-ink tracking-tight" data-i18n="familyTitle">
-            الخيمة التعليمية
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-ink tracking-tight" style="font-family: 'GE SS TV Bold', 'GE SS Two', 'Cairo', sans-serif; font-weight: 700;" data-i18n="familyTitle">
+            مركز جذور التعليمي
           </h1>
           <p class="text-xs sm:text-sm text-stone-500 mt-1 font-medium" data-i18n="mastheadSub">
-            أرشيف الدروس • الإنجازات • المكتبة • وأنشطة طلاب الخيمة
+            أرشيف الدروس • الإنجازات • المكتبة • وأنشطة طلاب جذور
           </p>
         </div>
 
         <!-- Left Side Action Buttons -->
-        <div class="order-3 flex flex-wrap items-center justify-center gap-2.5">
-          <button onclick="openPublishModal()" class="bg-editorial hover:bg-red-900 text-white font-bold px-5 py-3 rounded-xl shadow-md hover:shadow-lg transition flex items-center gap-2.5 text-sm sm:text-base cursor-pointer">
+        <div class="order-3 flex flex-wrap items-center justify-center md:justify-end gap-2.5">
+          <button id="headerPublishBtn" onclick="openPublishModal()" class="hidden bg-editorial hover:bg-red-900 text-white font-bold px-5 py-3 rounded-xl shadow-md hover:shadow-lg transition items-center gap-2.5 text-sm sm:text-base cursor-pointer">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/></svg>
             <span data-i18n="publishBtn">انشر خبر أو مناسبة</span>
           </button>
@@ -179,14 +196,14 @@
         <button data-cat="مكتبة ومراجع" onclick="setCategory('مكتبة ومراجع')" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
           <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg><span>مكتبة ومراجع</span></span>
         </button>
-        <button data-cat="طلاب الخيمة" onclick="setCategory('طلاب الخيمة')" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
-          <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>طلاب الخيمة</span></span>
+        <button data-cat="طلاب جذور" onclick="setCategory('طلاب جذور')" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
+          <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>طلاب جذور</span></span>
         </button>
       </div>
 
-      <!-- Search & Year Filter -->
+      <!-- Search Input -->
       <div class="flex items-center gap-2">
-        <div class="relative flex-1 sm:w-64">
+        <div class="relative flex-1 sm:w-72">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4 absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input 
             type="text" 
@@ -196,9 +213,6 @@
             class="w-full bg-stone-100 border border-stone-200 rounded-xl pr-9 pl-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-editorial focus:bg-white transition"
           />
         </div>
-        <select id="yearFilter" onchange="handleYearChange()" class="bg-stone-100 border border-stone-200 rounded-xl px-3 py-2 text-sm font-semibold text-stone-700 focus:outline-none focus:ring-2 focus:ring-editorial">
-          <option value="الكل">كل السنوات</option>
-        </select>
       </div>
 
     </div>
@@ -260,14 +274,14 @@
         <div class="bg-white rounded-2xl border border-stone-200 p-5 shadow-sm">
           <h3 class="font-sans text-xl font-bold text-ink border-b border-stone-200 pb-3 mb-4 flex items-center gap-2">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-5 h-5 text-gold" aria-hidden="true"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg>
-            <span data-i18n="statsHeading">إحصائيات الخيمة التعليمية</span>
+            <span data-i18n="statsHeading">إحصائيات مركز جذور التعليمي</span>
           </h3>
           <div class="grid grid-cols-2 gap-3" id="statsWidget">
             <!-- Populated via JS -->
           </div>
         </div>
 
-        <!-- 2. Dynamic Spotlight Card: مختارات من الخيمة -->
+        <!-- 2. Dynamic Spotlight Card: مختارات من جذور -->
         <div id="spotlightWidget" class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden min-h-[345px] flex flex-col">
           <!-- Populated dynamically via JS -->
         </div>
@@ -279,7 +293,7 @@
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-5 h-5 text-editorial" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
               <span data-i18n="upcomingHeading">مناسبات قادمة</span>
             </h3>
-            <button onclick="openMilestoneModal()" class="text-xs font-bold text-editorial hover:underline">
+            <button id="sidebarAddMilestoneBtn" onclick="openMilestoneModal()" class="hidden text-xs font-bold text-editorial hover:underline cursor-pointer">
               <span data-i18n="addReminder">+ أضف تذكير</span>
             </button>
           </div>
@@ -288,12 +302,12 @@
           </ul>
         </div>
 
-        <!-- 4. Quick Publish Promo Card (Bottom, without badge) -->
-        <div class="bg-gradient-to-br from-editorial to-red-950 text-white rounded-2xl p-6 shadow-md relative overflow-hidden">
+        <!-- 4. Quick Publish Promo Card (Admin Mode Only) -->
+        <div id="sidebarPromoCard" class="hidden bg-gradient-to-br from-editorial to-red-950 text-white rounded-2xl p-6 shadow-md relative overflow-hidden">
           <div class="relative z-10">
             <h3 class="font-sans text-2xl font-bold mb-2" data-i18n="promoTitle">هل لديك درس أو إنجاز تعليمي؟</h3>
             <p class="text-red-100 text-sm leading-relaxed mb-4" data-i18n="promoDesc">
-              شارك الدروس والشروحات، قصص التفوق، المراجع المفيدة، أو أخبار طلاب الخيمة لتبقى مرجعاً للجميع.
+              شارك الدروس والشروحات، قصص التفوق، المراجع المفيدة، أو أخبار طلاب جذور لتبقى مرجعاً للجميع.
             </p>
             <button onclick="openPublishModal()" class="w-full bg-white text-editorial hover:bg-stone-100 font-bold py-2.5 px-4 rounded-xl transition text-sm shadow">
               <span data-i18n="promoBtn">+ إضافة محتوى تعليمي الآن</span>
@@ -312,17 +326,16 @@
     <div class="max-w-7xl mx-auto px-4 py-10">
       <div class="flex flex-col md:flex-row items-center justify-between gap-4 border-b border-stone-800 pb-6 mb-6">
         <div class="text-center md:text-right">
-          <h2 class="font-sans text-2xl font-bold text-white" data-i18n="familyTitle">الخيمة التعليمية</h2>
+          <h2 class="font-sans text-2xl font-bold text-white" data-i18n="familyTitle">مركز جذور التعليمي</h2>
           <p class="text-xs text-stone-400 mt-1" data-i18n="footerDesc">أرشيف رقمي يحفظ الدروس والإنجازات والمعرفة للأجيال القادمة.</p>
         </div>
         <div class="flex items-center gap-4 text-sm">
-          <button onclick="openPublishModal()" class="hover:text-white transition" data-i18n="footerPublish">نشر خبر</button>
-          <span>•</span>
+          <button id="footerPublishBtn" onclick="openPublishModal()" class="hidden hover:text-white transition cursor-pointer" data-i18n="footerPublish">نشر خبر</button>
           <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="hover:text-white transition"><span data-i18n="backToTop">العودة للأعلى ↑</span></button>
         </div>
       </div>
       <p class="text-center text-xs text-stone-500">
-        <span data-i18n="copyright">جميع الحقوق محفوظة لطلاب ومعلمي الخيمة التعليمية © 2026</span>
+        <span data-i18n="copyright">جميع الحقوق محفوظة لطلاب ومعلمي مركز جذور التعليمي © 2026</span>
       </p>
     </div>
   </footer>
@@ -381,8 +394,8 @@
           </div>
 
           <!-- Article Image & Gallery -->
-          <div class="rounded-2xl overflow-hidden mb-3 bg-stone-100 border border-stone-200 flex items-center justify-center">
-            <img id="modalImage" src="" alt="صورة المناسبة" style="width: 100%; height: auto; max-height: 75vh; object-fit: contain;" class="block" onerror="this.src='https://placehold.co/800x450/8B1E24/FFFFFF?text=الخيمة+التعليمية'">
+          <div id="modalImageWrapper" class="rounded-2xl overflow-hidden mb-3 bg-stone-100 border border-stone-200 flex items-center justify-center">
+            <img id="modalImage" src="" alt="صورة المناسبة" style="width: 100%; height: auto; max-height: 75vh; object-fit: contain;" class="block" onerror="this.src='https://placehold.co/800x450/8B1E24/FFFFFF?text=مركز+جذور+التعليمي'">
           </div>
           <div id="modalGalleryGrid" class="hidden grid grid-cols-3 sm:grid-cols-6 gap-2.5 mb-6">
             <!-- Populated via JS when article has multiple photos -->
@@ -494,7 +507,7 @@
                 <option value="إنجازات">إنجازات</option>
                 <option value="أخبار وإعلانات تعليمية">أخبار وإعلانات تعليمية</option>
                 <option value="مكتبة ومراجع">مكتبة ومراجع</option>
-                <option value="طلاب الخيمة">طلاب الخيمة</option>
+                <option value="طلاب جذور">طلاب جذور</option>
               </select>
             </div>
             <div>
@@ -570,9 +583,27 @@
             <input
               type="url"
               id="pubVideoUrl"
-              placeholder="https://www.youtube.com/watch?v=... أو رابط فيسبوك أو Google Drive أو Google Drive"
+              oninput="togglePublishVideoCoverField()"
+              placeholder="https://www.youtube.com/watch?v=... أو رابط فيسبوك أو Google Drive"
               class="w-full border border-stone-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-editorial"
             />
+          </div>
+
+          <div id="pubVideoCoverWrap" class="hidden bg-stone-50 border border-stone-200 rounded-xl p-3.5 space-y-2">
+            <label class="block text-xs font-bold text-ink">صورة غلاف للفيديو (اختياري)</label>
+            <input type="file" id="pubVideoCoverFile" accept="image/*" onchange="handlePublishVideoCoverUpload(event)" class="hidden" />
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="document.getElementById('pubVideoCoverFile').click()" class="bg-white hover:bg-stone-100 text-ink border border-stone-300 font-bold px-3.5 py-2 rounded-xl text-xs inline-flex items-center gap-1.5 cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                <span>رفع صورة غلاف للفيديو</span>
+              </button>
+              <div id="pubVideoCoverPreviewBox" class="hidden relative rounded-lg overflow-hidden border border-stone-200 w-20 h-14 bg-stone-100 shrink-0">
+                <img id="pubVideoCoverPreview" src="" alt="غلاف الفيديو" class="w-full h-full object-cover" />
+                <button type="button" onclick="clearPublishVideoCover()" class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-ink/80 hover:bg-red-600 text-white flex items-center justify-center cursor-pointer" title="إزالة">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+              </div>
+            </div>
           </div>
 
           <div>
@@ -639,6 +670,105 @@
   </div>
 
   <!-- ========================================================= -->
+  <!-- MODAL 4: STUDY ATTACHMENTS (المرفقات الدراسية)             -->
+  <!-- ========================================================= -->
+  <div id="attachmentsModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="bg-white w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden border border-stone-200 my-4">
+        
+        <!-- Header -->
+        <div class="bg-ink text-white px-5 py-4 flex items-center justify-between">
+          <h3 class="font-sans text-lg sm:text-xl font-bold flex items-center gap-2.5">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
+            <span data-i18n="studyAttachmentsTitle">المرفقات الدراسية</span>
+          </h3>
+          <button onclick="closeAttachmentsModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-5">
+
+          <!-- Admin-Only Horizontal Add/Edit Row -->
+          <div id="attAdminFormWrap" class="hidden bg-stone-50 border border-stone-200 rounded-2xl p-4">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h4 class="text-xs font-bold text-editorial flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                <span id="attFormHeadingText" data-i18n="addAttachmentHeading">إضافة مرفق دراسي جديد (Google Drive)</span>
+              </h4>
+              <button type="button" id="attCancelEditBtn" onclick="cancelAttachmentEdit()" class="hidden text-xs font-bold text-stone-600 hover:text-ink bg-white border border-stone-300 px-2.5 py-1 rounded-lg inline-flex items-center gap-1 cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                <span data-i18n="attCancelBtn">إلغاء التعديل</span>
+              </button>
+            </div>
+            <form onsubmit="handleAddAttachment(event)" class="flex flex-col lg:flex-row items-stretch lg:items-end gap-2.5">
+              <input type="hidden" id="attEditId" value="" />
+              <div class="lg:w-36">
+                <label class="block text-[11px] font-bold text-stone-600 mb-1" data-i18n="attGradeLabel">اسم الصف *</label>
+                <input type="text" id="attGradeInput" required placeholder="مثال: الصف العاشر" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-editorial" />
+              </div>
+              <div class="lg:w-40">
+                <label class="block text-[11px] font-bold text-stone-600 mb-1" data-i18n="attTeacherLabel">اسم المدرس *</label>
+                <input type="text" id="attTeacherInput" required placeholder="مثال: أ. سامر الحسن" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-editorial" />
+              </div>
+              <div class="lg:w-52">
+                <label class="block text-[11px] font-bold text-stone-600 mb-1" data-i18n="attDescLabel">وصف المرفق *</label>
+                <input type="text" id="attDescInput" required placeholder="مثال: ملخص الوحدة الأولى" data-i18n-placeholder="attDescPlaceholder" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-editorial" />
+              </div>
+              <div class="flex-1">
+                <label class="block text-[11px] font-bold text-stone-600 mb-1" data-i18n="attDriveUrlLabel">رابط ملف Google Drive *</label>
+                <input type="url" id="attDriveUrlInput" required placeholder="https://drive.google.com/file/d/..." class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-editorial" />
+              </div>
+              <button type="submit" class="bg-editorial hover:bg-red-900 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                <span id="attSubmitBtnText" data-i18n="attAddBtn">إضافة</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Visitor / Shared Filter Bar (Grade & Teacher) -->
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-paper border border-stone-200 rounded-2xl p-3.5">
+            <div class="flex flex-wrap items-center gap-2.5 flex-1">
+              <select id="attFilterGrade" onchange="renderAttachmentsList()" class="bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-editorial">
+                <option value="الكل">كل الصفوف</option>
+              </select>
+              <select id="attFilterTeacher" onchange="renderAttachmentsList()" class="bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-editorial">
+                <option value="الكل">كل المدرسين</option>
+              </select>
+            </div>
+            <span id="attCountBadge" class="text-xs font-bold bg-stone-200 text-stone-700 px-3 py-1 rounded-full">0 مرفق</span>
+          </div>
+
+          <!-- Attachments List -->
+          <div id="attachmentsList" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[45vh] overflow-y-auto pr-1">
+            <!-- Populated via JS -->
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 5: FULL-SCREEN ATTACHMENT PREVIEW (z-[60])          -->
+  <!-- ========================================================= -->
+  <div id="attachmentPreviewModal" class="fixed inset-0 z-[60] hidden bg-black/85 backdrop-blur-sm flex flex-col">
+    <div class="bg-ink text-white px-4 sm:px-6 py-3 flex items-center justify-between gap-3 border-b border-stone-700 shrink-0">
+      <span id="attPreviewTitle" class="font-bold text-xs sm:text-sm truncate">معاينة الملف</span>
+      <div class="flex items-center gap-3 shrink-0">
+        <a id="attPreviewExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="text-gold hover:underline text-xs font-semibold" data-i18n="attOpenExternal">فتح في نافذة جديدة</a>
+        <button type="button" onclick="closeAttachmentPreview()" class="bg-white/10 hover:bg-white/20 text-white rounded-xl px-3 py-1.5 text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          <span data-i18n="attClosePreview">إغلاق المعاينة</span>
+        </button>
+      </div>
+    </div>
+    <div class="flex-1 p-2 sm:p-4 overflow-hidden">
+      <iframe id="attPreviewIframe" src="" class="w-full h-full rounded-xl bg-black border border-stone-700" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
   <!-- JAVASCRIPT APPLICATION LOGIC                              -->
   <!-- ========================================================= -->
   <script>
@@ -646,11 +776,11 @@
     const DEFAULT_ARTICLES = [
       {
         id: 'art-1',
-        title: 'انطلاق سلسلة دروس التأسيس في الرياضيات والعلوم لطلاب الخيمة التعليمية',
+        title: 'انطلاق سلسلة دروس التأسيس في الرياضيات والعلوم لطلاب مركز جذور التعليمي',
         category: 'دروس وشروحات',
         date: '2026-11-28',
         author: 'أ. سامر الحسن',
-        location: 'قاعة الخيمة الرئيسية',
+        location: 'قاعة المركز الرئيسية',
         image: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1000&q=80',
         content: 'بدأت اليوم سلسلة الدروس التفاعلية لتقوية المهارات الأساسية في الرياضيات والعلوم لجميع المراحل الدراسية.\n\nتتضمن الجلسات شروحات مبسطة، أوراق عمل تطبيقية، وحلقات نقاش مباشرة مع المعلمين للإجابة عن استفسارات الطلبة.',
         featured: true,
@@ -661,13 +791,13 @@
       },
       {
         id: 'art-2',
-        title: 'تكريم أوائل الخيمة التعليمية المتفوقين في المسابقة العلمية السنوية',
+        title: 'تكريم أوائل مركز جذور التعليمي المتفوقين في المسابقة العلمية السنوية',
         category: 'إنجازات',
         date: '2026-10-15',
-        author: 'إدارة الخيمة التعليمية',
+        author: 'إدارة مركز جذور التعليمي',
         location: 'مركز الأنشطة',
         image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80',
-        content: 'بكل فخر واعتزاز، احتفت الخيمة التعليمية بتكريم الطلبة الأوائل الذين حققوا مراكز متقدمة في المسابقة العلمية لهذا العام وسط حضور أولياء الأمور والمعلمين.',
+        content: 'بكل فخر واعتزاز، احتفت مركز جذور التعليمي بتكريم الطلبة الأوائل الذين حققوا مراكز متقدمة في المسابقة العلمية لهذا العام وسط حضور أولياء الأمور والمعلمين.',
         featured: false,
         likes: 62,
         comments: []
@@ -678,7 +808,7 @@
         category: 'أخبار وإعلانات تعليمية',
         date: '2026-09-20',
         author: 'المنسق الأكاديمي',
-        location: 'الخيمة التعليمية',
+        location: 'مركز جذور التعليمي',
         image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80',
         content: 'نعلن لطلبتنا الأعزاء عن جدول حصص المراجعة المكثفة استعداداً للاختبارات، مع توفير ملخصات شاملة ونماذج تدريبية محلولة.',
         featured: false,
@@ -687,7 +817,7 @@
       },
       {
         id: 'art-4',
-        title: 'إضافة 50 مرجعاً وكتاباً إلكترونياً جديداً إلى مكتبة الخيمة',
+        title: 'إضافة 50 مرجعاً وكتاباً إلكترونياً جديداً إلى مكتبة المركز',
         category: 'مكتبة ومراجع',
         date: '2026-08-12',
         author: 'أمين المكتبة',
@@ -700,28 +830,71 @@
       },
       {
         id: 'art-5',
-        title: 'مبادرة طلاب الخيمة: يوم القراءة والمطالعة الجماعية',
-        category: 'طلاب الخيمة',
+        title: 'مبادرة طلاب جذور: يوم القراءة والمطالعة الجماعية',
+        category: 'طلاب جذور',
         date: '2026-07-05',
-        author: 'نادي طلاب الخيمة',
-        location: 'ساحة الخيمة',
+        author: 'نادي طلاب جذور',
+        location: 'ساحة المركز',
         image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80',
-        content: 'نظم طلاب الخيمة يوماً مفتوحاً للقراءة والمطالعة وتلخيص الكتب في أجواء تعاونية محفزة على الإبداع والتعلم.',
+        content: 'نظم طلاب جذور يوماً مفتوحاً للقراءة والمطالعة وتلخيص الكتب في أجواء تعاونية محفزة على الإبداع والتعلم.',
         featured: false,
         likes: 71,
         comments: []
       }
     ];
 
+    const DEFAULT_ATTACHMENTS = [
+      {
+        id: 'att-1',
+        grade: 'الصف العاشر',
+        teacher: 'أ. سامر الحسن',
+        description: 'ملخص الوحدة الأولى - أساسيات الجبر',
+        driveUrl: 'https://drive.google.com/file/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/view',
+        date: '2026-11-20'
+      },
+      {
+        id: 'att-2',
+        grade: 'الصف الحادي عشر',
+        teacher: 'أ. ليلى محمود',
+        description: 'ورقة عمل مراجعة الفيزياء الحديثة',
+        driveUrl: 'https://drive.google.com/file/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/view',
+        date: '2026-11-15'
+      },
+      {
+        id: 'att-3',
+        grade: 'الصف الثاني عشر',
+        teacher: 'أ. خالد العلي',
+        description: 'نماذج اختبارات نهائية محلولة',
+        driveUrl: 'https://drive.google.com/file/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/view',
+        date: '2026-10-28'
+      }
+    ];
+
     const DEFAULT_MILESTONES = [
       { id: 'ms-1', title: 'ورشة مهارات التفكير والرياضيات', date: '22/01/2027' },
-      { id: 'ms-2', title: 'المسابقة الثقافية لطلاب الخيمة', date: '15/03/2027' },
+      { id: 'ms-2', title: 'المسابقة الثقافية لطلاب جذور', date: '15/03/2027' },
       { id: 'ms-3', title: 'حفل تكريم المتفوقين السنوي', date: '10/07/2027' }
     ];
 
     // State Variables
     let articles = [];
     let milestones = [];
+    let attachments = [];
+    let visitorCount = 0;
+
+    function trackVisitorSession() {
+      try {
+        const stored = parseInt(localStorage.getItem('jothoor_visitor_count_v1') || '0', 10);
+        visitorCount = isNaN(stored) ? 0 : stored;
+        if (!sessionStorage.getItem('jothoor_visited_session_v1')) {
+          visitorCount += 1;
+          localStorage.setItem('jothoor_visitor_count_v1', String(visitorCount));
+          sessionStorage.setItem('jothoor_visited_session_v1', '1');
+        }
+      } catch (e) {
+        visitorCount = visitorCount || 1;
+      }
+    }
     let currentCategory = 'الكل';
     let searchQuery = '';
     let activeArticleId = null;
@@ -735,6 +908,8 @@
     let spotlightArticleId = null;
     let spotlightTimer = null;
     let pubUploadedImages = [];
+    let pubVideoCoverDataUrl = '';
+    let editVideoCoverMap = {};
     let editArticleImagesMap = {};
     let currentLang = 'ar';
     let translationCache = {};
@@ -743,17 +918,40 @@
 
     const UI_TEXT = {
       ar: {
-        pageTitle: 'الخيمة التعليمية | أرشيف الدروس والإنجازات',
-        archiveTagline: 'العدد الأرشيفي الشامل • ذاكرة الخيمة التعليمية',
+        pageTitle: 'مركز جذور التعليمي | أرشيف الدروس والإنجازات',
+        archiveTagline: 'العدد الأرشيفي الشامل • ذاكرة مركز جذور التعليمي',
         resetDemo: 'استعادة البيانات التجريبية',
         visitorMode: 'وضع الزائر',
         adminMode: 'وضع المدير',
         officialPlatform: 'المنصة الرسمية لتوثيق المعرفة والتفوق',
         platformSub: 'يجمعنا العلم • وتخلّده الكلمة والصورة',
-        foundedLegacy: 'تأسس لحفظ مسيرة الخيمة التعليمية',
-        familyTitle: 'الخيمة التعليمية',
-        mastheadSub: 'أرشيف الدروس • الإنجازات • المكتبة • وأنشطة طلاب الخيمة',
+        foundedLegacy: 'تأسس لحفظ مسيرة مركز جذور التعليمي',
+        familyTitle: 'مركز جذور التعليمي',
+        mastheadSub: 'أرشيف الدروس • الإنجازات • المكتبة • وأنشطة طلاب جذور',
         publishBtn: 'انشر خبر أو مناسبة',
+        studyAttachmentsBtn: 'المرفقات الدراسية',
+        studyAttachmentsHeroDesc: 'تصفح وحمّل أوراق العمل والملخصات الدراسية مصنفة حسب الصف واسم المدرس.',
+        studyAttachmentsHeroBtn: 'تصفح المرفقات الدراسية',
+        studyAttachmentsTitle: 'المرفقات الدراسية',
+        addAttachmentHeading: 'إضافة مرفق دراسي جديد (Google Drive)',
+        attGradeLabel: 'اسم الصف *',
+        attTeacherLabel: 'اسم المدرس *',
+        attDescLabel: 'وصف المرفق *',
+        attDescPlaceholder: 'مثال: ملخص الوحدة الأولى',
+        attDriveUrlLabel: 'رابط ملف Google Drive *',
+        attAddBtn: 'إضافة',
+        attEditHeading: 'تعديل المرفق الدراسي',
+        attSaveBtn: 'حفظ التعديل',
+        attCancelBtn: 'إلغاء التعديل',
+        attHiddenBadge: 'مخفي',
+        attAllGrades: 'كل الصفوف',
+        attAllTeachers: 'كل المدرسين',
+        attPreviewBtn: 'معاينة الملف',
+        attOpenExternal: 'فتح في نافذة جديدة',
+        attClosePreview: 'إغلاق المعاينة',
+        attEmpty: 'لا توجد مرفقات مطابقة للتصفية الحالية',
+        attSingular: 'مرفق',
+        attPlural: 'مرفقات',
         latestEventsBadge: 'أحدث المناسبات',
         searchPlaceholder: 'ابحث بالاسم أو الحدث...',
         allYears: 'كل السنوات',
@@ -764,21 +962,22 @@
         emptyTitle: 'لا توجد نتائج مطابقة لبحثك',
         emptySub: 'جرب تغيير كلمات البحث أو اختيار تصنيف آخر، أو أضف محتوى جديداً للأرشيف.',
         showAllNews: 'عرض جميع المنشورات',
-        statsHeading: 'إحصائيات الخيمة التعليمية',
+        statsHeading: 'إحصائيات مركز جذور التعليمي',
         statEvents: 'مادة منشورة',
         statJoy: 'دروس ومراجع',
         statLikes: 'إعجاب وتقدير',
         statComments: 'تعليق ومشاركة',
+        statVisitors: 'عدد الزوار',
         upcomingHeading: 'مناسبات قادمة',
         addReminder: '+ أضف تذكير',
         noMilestones: 'لا توجد فعاليات مجدولة حالياً',
         promoTitle: 'هل لديك درس أو إنجاز تعليمي؟',
-        promoDesc: 'شارك الدروس والشروحات، قصص التفوق، المراجع المفيدة، أو أخبار طلاب الخيمة لتبقى مرجعاً للجميع.',
+        promoDesc: 'شارك الدروس والشروحات، قصص التفوق، المراجع المفيدة، أو أخبار طلاب جذور لتبقى مرجعاً للجميع.',
         promoBtn: '+ إضافة محتوى تعليمي الآن',
         footerDesc: 'أرشيف رقمي يحفظ الدروس والإنجازات والمعرفة للأجيال القادمة.',
         footerPublish: 'نشر محتوى',
         backToTop: 'العودة للأعلى ↑',
-        copyright: 'جميع الحقوق محفوظة لطلاب ومعلمي الخيمة التعليمية © 2026',
+        copyright: 'جميع الحقوق محفوظة لطلاب ومعلمي مركز جذور التعليمي © 2026',
         pubModalTitle: 'نشر درس أو خبر تعليمي جديد',
         likeBtn: 'أعجبني / تقدير',
         copyBtn: 'نسخ للمشاركة',
@@ -787,7 +986,7 @@
         detailsLink: 'التفاصيل',
         byAuthor: 'بقلم:',
         congratsWord: 'تعليق',
-        spotlightTitle: 'مختارات من الخيمة',
+        spotlightTitle: 'مختارات من جذور',
         spotlightEmptyTitle: 'لا توجد منشورات حالياً',
         spotlightAutoLabel: 'يتجدد تلقائياً',
         photoSingular: 'صورة',
@@ -800,11 +999,11 @@
           'إنجازات': 'إنجازات',
           'أخبار وإعلانات تعليمية': 'أخبار وإعلانات تعليمية',
           'مكتبة ومراجع': 'مكتبة ومراجع',
-          'طلاب الخيمة': 'طلاب الخيمة'
+          'طلاب جذور': 'طلاب جذور'
         }
       },
       en: {
-        pageTitle: 'Al-Khaima Educational | Lessons & Achievements Archive',
+        pageTitle: 'Jothoor Educational Center | Lessons & Achievements Archive',
         archiveTagline: 'Comprehensive Archive Edition • Educational Memory',
         resetDemo: 'Restore Demo Data',
         visitorMode: 'Visitor Mode',
@@ -812,9 +1011,32 @@
         officialPlatform: 'Official Platform for Knowledge & Excellence',
         platformSub: 'United by Knowledge • Immortalized in Word & Photo',
         foundedLegacy: 'Established to Preserve Educational Legacy',
-        familyTitle: 'Al-Khaima Educational',
+        familyTitle: 'Jothoor Educational Center',
         mastheadSub: 'Archive of Lessons • Achievements • Library • Student Activities',
         publishBtn: 'Publish Lesson or News',
+        studyAttachmentsBtn: 'Study Attachments',
+        studyAttachmentsHeroDesc: 'Browse and download worksheets and study summaries organized by grade and teacher.',
+        studyAttachmentsHeroBtn: 'Browse Study Attachments',
+        studyAttachmentsTitle: 'Study Attachments',
+        addAttachmentHeading: 'Add New Study Attachment (Google Drive)',
+        attGradeLabel: 'Grade *',
+        attTeacherLabel: 'Teacher *',
+        attDescLabel: 'Attachment Description *',
+        attDescPlaceholder: 'e.g. Unit 1 Summary',
+        attDriveUrlLabel: 'Google Drive File URL *',
+        attAddBtn: 'Add',
+        attEditHeading: 'Edit Study Attachment',
+        attSaveBtn: 'Save',
+        attCancelBtn: 'Cancel Edit',
+        attHiddenBadge: 'Hidden',
+        attAllGrades: 'All Grades',
+        attAllTeachers: 'All Teachers',
+        attPreviewBtn: 'Preview File',
+        attOpenExternal: 'Open in New Tab',
+        attClosePreview: 'Close Preview',
+        attEmpty: 'No study attachments match the current filter',
+        attSingular: 'attachment',
+        attPlural: 'attachments',
         latestEventsBadge: 'Latest Updates',
         searchPlaceholder: 'Search by title or topic...',
         allYears: 'All Years',
@@ -825,11 +1047,12 @@
         emptyTitle: 'No matching posts found',
         emptySub: 'Try changing your search keywords, picking another category, or adding a new post.',
         showAllNews: 'Show All Posts',
-        statsHeading: 'Al-Khaima Educational Stats',
+        statsHeading: 'Jothoor Educational Center Stats',
         statEvents: 'Published Items',
         statJoy: 'Lessons & References',
         statLikes: 'Likes & Appreciation',
         statComments: 'Comments & Feedback',
+        statVisitors: 'Visitor Count',
         upcomingHeading: 'Upcoming Events',
         addReminder: '+ Add Reminder',
         noMilestones: 'No upcoming events scheduled',
@@ -839,7 +1062,7 @@
         footerDesc: 'A digital archive preserving lessons, achievements, and knowledge for future generations.',
         footerPublish: 'Publish Post',
         backToTop: 'Back to Top ↑',
-        copyright: 'All rights reserved to Al-Khaima Educational Students & Teachers © 2026',
+        copyright: 'All rights reserved to Jothoor Educational Center Students & Teachers © 2026',
         pubModalTitle: 'Publish New Lesson or Educational News',
         likeBtn: 'Like / Appreciate',
         copyBtn: 'Copy to Share',
@@ -848,7 +1071,7 @@
         detailsLink: 'Details',
         byAuthor: 'By:',
         congratsWord: 'comments',
-        spotlightTitle: 'Al-Khaima Spotlight',
+        spotlightTitle: 'Jothoor Spotlight',
         spotlightEmptyTitle: 'No Posts Currently',
         spotlightAutoLabel: 'Auto-rotating',
         photoSingular: 'photo',
@@ -861,7 +1084,7 @@
           'إنجازات': 'Achievements',
           'أخبار وإعلانات تعليمية': 'Educational News & Announcements',
           'مكتبة ومراجع': 'Library & References',
-          'طلاب الخيمة': 'Al-Khaima Students'
+          'طلاب جذور': 'Jothoor Students'
         }
       }
     };
@@ -932,9 +1155,9 @@
       try {
         localStorage.setItem('family_news_lang_v1', currentLang);
       } catch (e) {}
+      syncAdminVisibility();
       applyStaticTranslations();
-      populateYearFilter();
-      renderAll();
+            renderAll();
       showToast(currentLang === 'en' ? 'Switched to English' : 'تم التبديل إلى العربية');
     }
 
@@ -999,6 +1222,156 @@
       return [];
     }
 
+    function getVideoInfo(rawUrl) {
+      if (!rawUrl || typeof rawUrl !== 'string') return null;
+      const url = rawUrl.trim();
+      if (!url) return null;
+
+      const isVertical = /youtube\.com\/shorts\/|facebook\.com\/reels?\/|facebook\.com\/share\/r\//i.test(url);
+
+      // YouTube
+      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,15})/);
+      if (ytMatch && ytMatch[1]) {
+        const id = ytMatch[1];
+        return {
+          type: 'youtube',
+          id,
+          isVertical,
+          thumbnailUrl: `https://img.youtube.com/vi/${id}/hqdefault.jpg`,
+          label: currentLang === 'en' ? 'YouTube Video' : 'فيديو يوتيوب'
+        };
+      }
+
+      // Google Drive
+      if (/drive\.google\.com|docs\.google\.com\/file/i.test(url)) {
+        let driveId = '';
+        const pathMatch = url.match(/\/file\/(?:u\/\d+\/)?d\/([A-Za-z0-9_-]+)/i);
+        if (pathMatch && pathMatch[1]) {
+          driveId = pathMatch[1];
+        } else {
+          try {
+            const parsed = new URL(url.startsWith('http') ? url : 'https://' + url);
+            driveId = parsed.searchParams.get('id') || '';
+          } catch (e) {
+            const qMatch = url.match(/[?&]id=([A-Za-z0-9_-]+)/i);
+            if (qMatch && qMatch[1]) driveId = qMatch[1];
+          }
+        }
+        if (driveId) {
+          return {
+            type: 'gdrive',
+            id: driveId,
+            isVertical,
+            thumbnailUrl: '',
+            label: currentLang === 'en' ? 'Google Drive' : 'فيديو Google Drive'
+          };
+        }
+      }
+
+      // Facebook
+      if (/^(https?:\/\/)?(www\.|m\.|web\.)?(facebook\.com|fb\.watch)\//i.test(url)) {
+        return {
+          type: 'facebook',
+          id: '',
+          isVertical,
+          thumbnailUrl: '',
+          label: currentLang === 'en' ? 'Facebook Video' : 'فيديو فيسبوك'
+        };
+      }
+
+      return null;
+    }
+
+    function renderCardMediaHtml(art, isFeatured = false) {
+      const imgs = getArticleImages(art);
+      const videoInfo = getVideoInfo(art.videoUrl);
+      const fallbackUrl = isFeatured
+        ? 'https://placehold.co/900x500/8B1E24/FFFFFF?text=مركز+جذور+التعليمي'
+        : 'https://placehold.co/600x360/1A1918/FFFFFF?text=مركز+جذور+التعليمي';
+
+      if (videoInfo && art.videoCover) {
+        const photoBadge = imgs.length > 0
+          ? `<span class="absolute bottom-${isFeatured ? '3' : '2.5'} left-${isFeatured ? '3' : '2.5'} bg-ink/80 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg><span>${imgs.length} ${imgs.length === 1 ? t('photoSingular') : t('photoPlural')}</span></span>`
+          : '';
+        return `
+          <img 
+            src="${art.videoCover}" 
+            alt="${escapeHtml(trText(art.title))}" 
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+          />
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div class="w-9 h-9 rounded-full bg-black/35 backdrop-blur-sm border border-white/30 text-white shadow-sm flex items-center justify-center group-hover:scale-105 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 translate-x-[-1px]" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            </div>
+          </div>
+          <span class="absolute bottom-${isFeatured ? '3' : '2.5'} right-${isFeatured ? '3' : '2.5'} bg-ink/85 backdrop-blur-sm text-white text-${isFeatured ? 'xs' : '[11px]'} font-bold px-2.5 py-${isFeatured ? '1' : '0.5'} rounded-full inline-flex items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
+            <span>${videoInfo.label}</span>
+          </span>
+          ${photoBadge}
+        `;
+      }
+
+      if (imgs.length > 0) {
+        const videoBadge = videoInfo
+          ? `<span class="absolute bottom-${isFeatured ? '3' : '2.5'} left-${isFeatured ? '3' : '2.5'} bg-editorial/90 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span>${currentLang === 'en' ? 'Video' : 'فيديو'}</span></span>`
+          : '';
+        return `
+          <img 
+            src="${imgs[0]}" 
+            alt="${escapeHtml(trText(art.title))}" 
+            onerror="this.src='${fallbackUrl}'"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+          />
+          <span class="absolute bottom-${isFeatured ? '3' : '2.5'} right-${isFeatured ? '3' : '2.5'} bg-ink/80 backdrop-blur-sm text-white text-${isFeatured ? 'xs' : '[11px]'} font-bold px-2.5 py-${isFeatured ? '1' : '0.5'} rounded-full inline-flex items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            <span>${imgs.length} ${imgs.length === 1 ? t('photoSingular') : t('photoPlural')}</span>
+          </span>
+          ${videoBadge}
+        `;
+      }
+
+      if (videoInfo) {
+        if (videoInfo.thumbnailUrl) {
+          return `
+            <img 
+              src="${videoInfo.thumbnailUrl}" 
+              alt="${escapeHtml(trText(art.title))}" 
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div class="w-9 h-9 rounded-full bg-black/35 backdrop-blur-sm border border-white/30 text-white shadow-sm flex items-center justify-center group-hover:scale-105 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 translate-x-[-1px]" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              </div>
+            </div>
+            <span class="absolute bottom-${isFeatured ? '3' : '2.5'} right-${isFeatured ? '3' : '2.5'} bg-ink/85 backdrop-blur-sm text-white text-${isFeatured ? 'xs' : '[11px]'} font-bold px-2.5 py-${isFeatured ? '1' : '0.5'} rounded-full inline-flex items-center gap-1">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
+              <span>${videoInfo.label}</span>
+            </span>
+          `;
+        }
+        return `
+          <div class="w-full h-full bg-gradient-to-br from-stone-900 via-ink to-stone-800 flex flex-col items-center justify-center gap-2.5 text-white">
+            <div class="w-9 h-9 rounded-full bg-black/35 backdrop-blur-sm border border-white/30 text-white shadow-sm flex items-center justify-center group-hover:scale-105 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 translate-x-[-1px]" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            </div>
+            <span class="text-xs font-bold text-stone-200 inline-flex items-center gap-1.5">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
+              <span>${videoInfo.label}</span>
+            </span>
+          </div>
+        `;
+      }
+
+      return `
+        <img 
+          src="${fallbackUrl}" 
+          alt="${escapeHtml(trText(art.title))}" 
+          class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+        />
+      `;
+    }
+
     function escapeHtml(str) {
       if (str === null || str === undefined) return '';
       return String(str)
@@ -1009,6 +1382,23 @@
         .replace(/'/g, '&#39;');
     }
 
+    function syncAdminVisibility() {
+      const headerPub = document.getElementById('headerPublishBtn');
+      const addMsBtn = document.getElementById('sidebarAddMilestoneBtn');
+      const promoCard = document.getElementById('sidebarPromoCard');
+      const footerPub = document.getElementById('footerPublishBtn');
+      const attAdminWrap = document.getElementById('attAdminFormWrap');
+
+      if (headerPub) {
+        headerPub.classList.toggle('hidden', !isAdminMode);
+        headerPub.classList.toggle('flex', isAdminMode);
+      }
+      if (addMsBtn) addMsBtn.classList.toggle('hidden', !isAdminMode);
+      if (promoCard) promoCard.classList.toggle('hidden', !isAdminMode);
+      if (footerPub) footerPub.classList.toggle('hidden', !isAdminMode);
+      if (attAdminWrap) attAdminWrap.classList.toggle('hidden', !isAdminMode);
+    }
+
     function toggleAdminMode() {
       isAdminMode = !isAdminMode;
       if (!isAdminMode) {
@@ -1017,6 +1407,7 @@
         editingMilestoneId = null;
         confirmDeleteMilestoneId = null;
       }
+      syncAdminVisibility();
       const btn = document.getElementById('modeToggleBtn');
       if (isAdminMode) {
         btn.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border border-red-700 bg-editorial text-white hover:bg-red-900 transition cursor-pointer shadow-sm';
@@ -1030,16 +1421,17 @@
       renderFeatured();
       renderNews();
       renderSpotlight();
+      renderStats();
       renderMilestones();
     }
 
     // Initialize Application
     document.addEventListener('DOMContentLoaded', () => {
       loadData();
+      trackVisitorSession();
       applyStaticTranslations();
       updateHeaderDate();
-      populateYearFilter();
-      renderAll();
+            renderAll();
     });
 
     // Load from LocalStorage or Fallback to Demo Data
@@ -1053,10 +1445,14 @@
         translationCache = savedTrCache ? JSON.parse(savedTrCache) : {};
         currentLang = savedLang === 'en' ? 'en' : 'ar';
         articles = savedArticles ? JSON.parse(savedArticles) : JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
+        const savedAttachments = localStorage.getItem('khaima_study_attachments_v1');
         milestones = savedMilestones ? JSON.parse(savedMilestones) : JSON.parse(JSON.stringify(DEFAULT_MILESTONES));
+        attachments = savedAttachments ? JSON.parse(savedAttachments) : JSON.parse(JSON.stringify(DEFAULT_ATTACHMENTS));
       } catch (e) {
         articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
         milestones = JSON.parse(JSON.stringify(DEFAULT_MILESTONES));
+      attachments = JSON.parse(JSON.stringify(DEFAULT_ATTACHMENTS));
+        attachments = JSON.parse(JSON.stringify(DEFAULT_ATTACHMENTS));
       }
     }
 
@@ -1064,6 +1460,7 @@
       try {
         localStorage.setItem('family_news_articles_v1', JSON.stringify(articles));
         localStorage.setItem('family_news_milestones_v1', JSON.stringify(milestones));
+        localStorage.setItem('khaima_study_attachments_v1', JSON.stringify(attachments));
       } catch (e) {
         showToast('تعذر الحفظ في ذاكرة المتصفح', 'error');
       }
@@ -1074,8 +1471,7 @@
       articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
       milestones = JSON.parse(JSON.stringify(DEFAULT_MILESTONES));
       saveData();
-      populateYearFilter();
-      renderAll();
+            renderAll();
       showToast('تمت استعادة البيانات التجريبية بنجاح');
     }
 
@@ -1103,30 +1499,6 @@
       return formatNumericDDMMYYYY(d);
     }
 
-    // Populate Year Filter Dropdown dynamically
-    function populateYearFilter() {
-      const yearSelect = document.getElementById('yearFilter');
-      const currentVal = yearSelect.value;
-      const years = new Set();
-      articles.forEach(art => {
-        if (art.date) {
-          const y = art.date.split('-')[0];
-          if (y) years.add(y);
-        }
-      });
-      const sortedYears = Array.from(years).sort((a, b) => b - a);
-      yearSelect.innerHTML = `<option value="الكل">${t('allYears')}</option>`;
-      sortedYears.forEach(y => {
-        const opt = document.createElement('option');
-        opt.value = y;
-        opt.textContent = `${t('yearPrefix')} ${y}`;
-        yearSelect.appendChild(opt);
-      });
-      if (sortedYears.includes(currentVal)) {
-        yearSelect.value = currentVal;
-      }
-    }
-
     // Render Everything
     function renderAll() {
       renderTicker();
@@ -1141,7 +1513,7 @@
     function renderTicker() {
       const ticker = document.getElementById('newsTicker');
       if (articles.length === 0) {
-        ticker.innerHTML = '<span>مرحباً بكم في الخيمة التعليمية — شاركونا أخباركم ومناسباتكم السعيدة!</span>';
+        ticker.innerHTML = '<span>مرحباً بكم في مركز جذور التعليمي — شاركونا أخباركم ومناسباتكم السعيدة!</span>';
         return;
       }
       const latest = [...articles].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
@@ -1155,102 +1527,114 @@
       ticker.innerHTML = `<div class="ticker-move">${itemsHtml}</div>`;
     }
 
-    // 2. Render Hero Featured Article
+    // 2. Render Two-Column Hero Section (Featured Post ~65% + Study Attachments Glassmorphic Card ~35%)
     function renderFeatured() {
       const container = document.getElementById('featuredSection');
-      const selectedYear = document.getElementById('yearFilter').value;
+      const showFeaturedPost = (currentCategory === 'الكل' && searchQuery.trim() === '');
+      const featured = showFeaturedPost ? (articles.find(a => a.featured) || articles[0]) : null;
 
-      // Hide hero if user is actively searching or filtering by specific category/year
-      if (currentCategory !== 'الكل' || searchQuery.trim() !== '' || selectedYear !== 'الكل') {
-        container.classList.add('hidden');
-        return;
-      }
+      const attachmentsHeroCard = `
+        <div class="${featured ? 'lg:col-span-4' : 'lg:col-span-12'} bg-gradient-to-br from-white/85 via-white/75 to-editorial/5 backdrop-blur-md border border-editorial/20 rounded-2xl p-6 shadow-md hover:shadow-lg transition flex flex-col justify-between relative overflow-hidden">
+          <div class="relative z-10">
+            <div class="w-12 h-12 rounded-2xl bg-editorial/10 border border-editorial/20 flex items-center justify-center mb-4">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-6 h-6 text-editorial" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
+            </div>
+            <h2 class="font-sans text-xl sm:text-2xl font-bold text-ink mb-2">${t('studyAttachmentsTitle')}</h2>
+            <p class="text-stone-600 text-sm leading-relaxed mb-5">
+              ${t('studyAttachmentsHeroDesc')}
+            </p>
+          </div>
+          <button type="button" onclick="openAttachmentsModal()" class="relative z-10 w-full bg-editorial hover:bg-red-900 text-white font-bold py-3 px-4 rounded-xl shadow transition inline-flex items-center justify-center gap-2 text-sm cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
+            <span>${t('studyAttachmentsHeroBtn')}</span>
+          </button>
+        </div>
+      `;
 
-      const featured = articles.find(a => a.featured) || articles[0];
       if (!featured) {
-        container.classList.add('hidden');
+        container.classList.remove('hidden');
+        container.innerHTML = `<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">${attachmentsHeroCard}</div>`;
         return;
       }
 
       container.classList.remove('hidden');
 
       if (isAdminMode && editingArticleId === featured.id) {
-        container.innerHTML = renderInlineArticleEditForm(featured, true);
+        container.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div class="lg:col-span-8">${renderInlineArticleEditForm(featured, true)}</div>
+            ${attachmentsHeroCard}
+          </div>
+        `;
         return;
       }
 
       const adminControls = isAdminMode ? `
-        <div onclick="event.stopPropagation()" class="absolute top-4 left-4 flex items-center gap-1.5 z-10">
-          <button onclick="startEditArticle('${featured.id}')" class="w-9 h-9 rounded-xl bg-white/95 hover:bg-white text-ink hover:text-editorial shadow-sm border border-stone-200 flex items-center justify-center transition cursor-pointer" title="تعديل الخبر">
+        <div onclick="event.stopPropagation()" class="absolute top-3 left-3 flex items-center gap-1.5 z-10">
+          <button onclick="startEditArticle('${featured.id}')" class="w-8 h-8 rounded-xl bg-white/95 hover:bg-white text-ink hover:text-editorial shadow-sm border border-stone-200 flex items-center justify-center transition cursor-pointer" title="تعديل الخبر">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
           </button>
-          <button onclick="requestInlineDeleteArticle('${featured.id}')" class="w-9 h-9 rounded-xl bg-white/95 hover:bg-red-50 text-red-600 shadow-sm border border-stone-200 flex items-center justify-center transition cursor-pointer" title="حذف الخبر">
+          <button onclick="requestInlineDeleteArticle('${featured.id}')" class="w-8 h-8 rounded-xl bg-white/95 hover:bg-red-50 text-red-600 shadow-sm border border-stone-200 flex items-center justify-center transition cursor-pointer" title="حذف الخبر">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
           </button>
         </div>
       ` : '';
 
       const deleteBanner = (isAdminMode && confirmDeleteArticleId === featured.id) ? `
-        <div onclick="event.stopPropagation()" class="bg-red-50 border-t border-red-200 px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-          <span class="text-xs sm:text-sm font-bold text-red-800">هل أنت متأكد من حذف هذا الخبر الرئيسي؟</span>
-          <div class="flex items-center gap-2">
-            <button onclick="confirmInlineDeleteArticle('${featured.id}')" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg inline-flex items-center gap-1 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>حذف</span></button>
-            <button onclick="cancelInlineDeleteArticle()" class="bg-white border border-stone-300 text-stone-700 text-xs font-bold px-3 py-1.5 rounded-lg inline-flex items-center gap-1 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>${t('unpinBtn')}</span></button>
+        <div onclick="event.stopPropagation()" class="bg-red-50 border-t border-red-200 px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-red-800">هل أنت متأكد من حذف هذا الخبر الرئيسي؟</span>
+          <div class="flex items-center gap-1.5">
+            <button onclick="confirmInlineDeleteArticle('${featured.id}')" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-1 rounded-lg inline-flex items-center gap-1 cursor-pointer"><span>حذف</span></button>
+            <button onclick="cancelInlineDeleteArticle()" class="bg-white border border-stone-300 text-stone-700 text-xs font-bold px-3 py-1 rounded-lg inline-flex items-center gap-1 cursor-pointer"><span>إلغاء</span></button>
           </div>
         </div>
       ` : '';
 
       container.innerHTML = `
-        <article onclick="openArticleModal('${featured.id}')" class="group cursor-pointer bg-white rounded-2xl border border-stone-200 shadow-md hover:shadow-xl transition overflow-hidden">
-          <div class="grid grid-cols-1 lg:grid-cols-12">
-            <div class="lg:col-span-7 relative overflow-hidden bg-stone-200 min-h-[260px] sm:min-h-[360px]">
-              <img 
-                src="${getArticleImages(featured)[0] || featured.image}" 
-                alt="${escapeHtml(trText(featured.title))}" 
-                onerror="this.src='https://placehold.co/900x500/8B1E24/FFFFFF?text=الخبر+الرئيسي'"
-                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-              />
-              <span class="absolute bottom-3 right-3 bg-ink/80 backdrop-blur-sm text-white text-xs font-bold px-2.5 py-1 rounded-full inline-flex items-center gap-1">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                <span>${getArticleImages(featured).length} ${getArticleImages(featured).length === 1 ? t('photoSingular') : t('photoPlural')}</span>
-              </span>
-              <div class="absolute top-4 right-4 flex items-center gap-2">
-                <span class="bg-editorial text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow">
-                  <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>${t('featuredBadge')}</span></span>
-                </span>
-                <span class="bg-ink/85 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1.5 rounded-full">
-                  ${tCat(featured.category)}
-                </span>
-              </div>
-              ${adminControls}
-            </div>
-            <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center gap-3 text-xs text-stone-500 mb-3">
-                  <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5 text-editorial ml-1" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>${formatArabicDate(featured.date)}</span>
-                  ${featured.location ? `<span>• <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5 text-gold ml-1" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>${escapeHtml(trText(featured.location))}</span>` : ''}
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <article onclick="openArticleModal('${featured.id}')" class="lg:col-span-8 group cursor-pointer bg-white rounded-2xl border border-stone-200 shadow-md hover:shadow-xl transition overflow-hidden flex flex-col justify-between">
+            <div class="grid grid-cols-1 md:grid-cols-12 flex-1">
+              <div class="md:col-span-5 relative overflow-hidden bg-stone-200 h-52 md:h-auto md:min-h-[260px]">
+                ${renderCardMediaHtml(featured, true)}
+                <div class="absolute top-3 right-3 flex flex-wrap items-center gap-1.5">
+                  <span class="bg-editorial text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow">
+                    <span class="inline-flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3 h-3" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>${t('featuredBadge')}</span></span>
+                  </span>
+                  <span class="bg-ink/85 backdrop-blur-sm text-white text-[11px] font-semibold px-2.5 py-1 rounded-full">
+                    ${tCat(featured.category)}
+                  </span>
                 </div>
-                <h2 class="font-sans text-2xl sm:text-3xl font-bold text-ink group-hover:text-editorial transition leading-snug mb-4">
-                  ${escapeHtml(trText(featured.title))}
-                </h2>
-                <p class="text-stone-600 text-sm sm:text-base leading-relaxed line-clamp-4 mb-6">
-                  ${escapeHtml(trText(featured.content))}
-                </p>
+                ${adminControls}
               </div>
-              <div class="pt-4 border-t border-stone-100 flex items-center justify-between">
-                <div class="flex items-center gap-4 text-xs font-bold text-stone-600">
-                  <span class="flex items-center gap-1 text-editorial"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> ${featured.likes}</span>
-                  <span class="flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> ${featured.comments.length} ${t('congratsWord')}</span>
+              <div class="md:col-span-7 p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2.5 text-xs text-stone-500 mb-2">
+                    <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5 text-editorial ml-1" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>${formatArabicDate(featured.date)}</span>
+                    ${featured.location ? `<span>• <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5 text-gold ml-1" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>${escapeHtml(trText(featured.location))}</span>` : ''}
+                  </div>
+                  <h2 class="font-sans text-2xl sm:text-[1.65rem] font-bold text-ink group-hover:text-editorial transition leading-snug mb-3 line-clamp-3">
+                    ${escapeHtml(trText(featured.title))}
+                  </h2>
+                  <p class="text-stone-600 text-base sm:text-[1.05rem] leading-relaxed line-clamp-4 mb-4">
+                    ${escapeHtml(trText(featured.content))}
+                  </p>
                 </div>
-                <span class="text-sm font-bold text-editorial group-hover:translate-x-[-4px] transition inline-flex items-center gap-1.5">
-                  <span>${t('readMore')}</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-                </span>
+                <div class="pt-3 border-t border-stone-100 flex items-center justify-between">
+                  <div class="flex items-center gap-3.5 text-xs font-bold text-stone-600">
+                    <span class="flex items-center gap-1 text-editorial"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> ${featured.likes}</span>
+                    <span class="flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> ${featured.comments.length} ${t('congratsWord')}</span>
+                  </div>
+                  <span class="text-xs sm:text-sm font-bold text-editorial group-hover:translate-x-[-4px] transition inline-flex items-center gap-1.5">
+                    <span>${t('readMore')}</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
-          ${deleteBanner}
-        </article>
+            ${deleteBanner}
+          </article>
+          ${attachmentsHeroCard}
+        </div>
       `;
     }
 
@@ -1260,7 +1644,6 @@
       const emptyState = document.getElementById('emptyState');
       const countBadge = document.getElementById('articlesCount');
       const heading = document.getElementById('feedHeading');
-      const selectedYear = document.getElementById('yearFilter').value;
 
       // Filter logic
       let filtered = [...articles].sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -1270,10 +1653,6 @@
         heading.textContent = `${t('sectionPrefix')} ${tCat(currentCategory)}`;
       } else {
         heading.textContent = t('feedHeadingDefault');
-      }
-
-      if (selectedYear !== 'الكل') {
-        filtered = filtered.filter(a => a.date && a.date.startsWith(selectedYear));
       }
 
       if (searchQuery.trim() !== '') {
@@ -1334,16 +1713,7 @@
         return `
         <article onclick="openArticleModal('${art.id}')" class="group cursor-pointer bg-white rounded-2xl border border-stone-200 shadow-sm hover:shadow-lg transition flex flex-col overflow-hidden">
           <div class="relative h-48 bg-stone-200 overflow-hidden">
-            <img 
-              src="${getArticleImages(art)[0] || art.image}" 
-              alt="${escapeHtml(trText(art.title))}" 
-              onerror="this.src='https://placehold.co/600x360/1A1918/FFFFFF?text=الخيمة+التعليمية'"
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-            />
-            <span class="absolute bottom-2.5 right-2.5 bg-ink/80 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-              <span>${getArticleImages(art).length} ${getArticleImages(art).length === 1 ? t('photoSingular') : t('photoPlural')}</span>
-            </span>
+            ${renderCardMediaHtml(art, false)}
             <span class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm text-ink text-xs font-bold px-3 py-1 rounded-full shadow-sm">
               ${tCat(art.category)}
             </span>
@@ -1376,7 +1746,7 @@
       }).join('');
     }
 
-    // Dynamic Spotlight Card ("مختارات من الخيمة") - rotates every 8 seconds with fade transition
+    // Dynamic Spotlight Card ("مختارات من جذور") - rotates every 15 seconds with fade transition
     function pickRandomSpotlightArticle(excludeId) {
       if (!articles || articles.length === 0) return null;
       if (articles.length === 1) return articles[0];
@@ -1419,12 +1789,8 @@
                 </span>
               </div>
               <div class="relative h-44 bg-stone-200 overflow-hidden">
-                <img src="${cover}" alt="${escapeHtml(trText(item.title))}" onerror="this.src='https://placehold.co/600x360/8B1E24/FFFFFF?text=الخيمة+التعليمية'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                ${renderCardMediaHtml(item, false)}
                 <span class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm text-ink text-xs font-bold px-3 py-1 rounded-full shadow-sm">${tCat(item.category)}</span>
-                <span class="absolute bottom-2.5 right-2.5 bg-ink/80 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                  <span>${imgs.length} ${imgs.length === 1 ? t('photoSingular') : t('photoPlural')}</span>
-                </span>
               </div>
               <div class="p-4">
                 <div class="text-xs text-stone-500 mb-1.5">${formatArabicDate(item.date)}</div>
@@ -1464,7 +1830,7 @@
           renderSpotlight(true);
         }
       }
-    }, 8000);
+    }, 15000);
 
     // 4. Render Archive Statistics Sidebar
     function renderStats() {
@@ -1491,6 +1857,12 @@
           <div class="text-2xl font-extrabold text-ink">${totalComments}</div>
           <div class="text-xs text-stone-600 font-semibold mt-0.5">${t('statComments')}</div>
         </div>
+        ${isAdminMode ? `
+          <div class="col-span-2 bg-editorial/5 rounded-xl p-3 text-center border border-editorial/20">
+            <div class="text-2xl font-extrabold text-editorial">${visitorCount}</div>
+            <div class="text-xs text-editorial font-bold mt-0.5">${t('statVisitors')}</div>
+          </div>
+        ` : ''}
       `;
     }
 
@@ -1556,7 +1928,7 @@
     // ADMIN INLINE EDIT & DELETE HANDLERS
     // =========================================================
     function renderInlineArticleEditForm(art, isFeaturedCard) {
-      const categories = ['دروس وشروحات', 'إنجازات', 'أخبار وإعلانات تعليمية', 'مكتبة ومراجع', 'طلاب الخيمة'];
+      const categories = ['دروس وشروحات', 'إنجازات', 'أخبار وإعلانات تعليمية', 'مكتبة ومراجع', 'طلاب جذور'];
       const optionsHtml = categories.map(c =>
         `<option value="${c}" ${art.category === c ? 'selected' : ''}>${c}</option>`
       ).join('');
@@ -1616,7 +1988,21 @@
             </div>
             <div>
               <label class="block text-xs font-bold text-stone-600 mb-1">رابط فيديو أو ملف (يوتيوب، فيسبوك، أو Google Drive)</label>
-              <input type="url" id="edit-art-video-${art.id}" value="${escapeHtml(art.videoUrl || '')}" placeholder="https://www.youtube.com/watch?v=... أو رابط فيسبوك أو Google Drive" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-editorial">
+              <input type="url" id="edit-art-video-${art.id}" value="${escapeHtml(art.videoUrl || '')}" oninput="toggleEditVideoCoverField('${art.id}')" placeholder="https://www.youtube.com/watch?v=... أو رابط فيسبوك أو Google Drive" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-editorial">
+            </div>
+            <div id="edit-art-videocover-wrap-${art.id}" class="${art.videoUrl ? '' : 'hidden'} bg-stone-50 border border-stone-200 rounded-xl p-2.5 space-y-1.5">
+              <label class="block text-[11px] font-bold text-stone-700">صورة غلاف للفيديو (اختياري)</label>
+              <input type="file" id="edit-art-videocover-file-${art.id}" accept="image/*" onchange="handleEditVideoCoverUpload(event, '${art.id}')" class="hidden">
+              <div class="flex items-center gap-2.5">
+                <button type="button" onclick="document.getElementById('edit-art-videocover-file-${art.id}').click()" class="bg-white hover:bg-stone-100 text-ink border border-stone-300 font-bold px-3 py-1.5 rounded-xl text-xs inline-flex items-center gap-1.5 cursor-pointer">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                  <span>رفع صورة غلاف للفيديو</span>
+                </button>
+                <div id="edit-art-videocover-box-${art.id}" class="${art.videoCover ? '' : 'hidden'} relative rounded-lg overflow-hidden border border-stone-200 w-16 h-11 bg-stone-100 shrink-0">
+                  <img id="edit-art-videocover-prev-${art.id}" src="${escapeHtml(art.videoCover || '')}" alt="" class="w-full h-full object-cover" />
+                  <button type="button" onclick="removeEditVideoCover('${art.id}')" class="absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-ink/80 hover:bg-red-600 text-white flex items-center justify-center cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+                </div>
+              </div>
             </div>
             <div>
               <label class="block text-xs font-bold text-stone-600 mb-1">التفاصيل</label>
@@ -1636,6 +2022,7 @@
       editingArticleId = id;
       const art = articles.find(a => a.id === id);
       editArticleImagesMap[id] = art ? [...getArticleImages(art)] : [];
+      editVideoCoverMap[id] = art && art.videoCover ? art.videoCover : '';
       renderFeatured();
       renderNews();
     }
@@ -1678,16 +2065,19 @@
       art.location = document.getElementById(`edit-art-loc-${id}`).value.trim();
       art.content = document.getElementById(`edit-art-content-${id}`).value.trim();
       art.videoUrl = document.getElementById(`edit-art-video-${id}`).value.trim();
+      art.videoCover = art.videoUrl ? (editVideoCoverMap[id] || '') : '';
       const editedList = editArticleImagesMap[id] || [];
       if (editedList.length > 0) {
         art.images = [...editedList];
         art.image = editedList[0];
+      } else if (art.videoUrl) {
+        art.images = [];
+        art.image = '';
       }
 
       editingArticleId = null;
       saveData();
-      populateYearFilter();
-      renderAll();
+            renderAll();
       showToast('تم حفظ تعديلات الخبر بنجاح');
     }
 
@@ -1708,8 +2098,7 @@
       articles = articles.filter(a => a.id !== id);
       confirmDeleteArticleId = null;
       saveData();
-      populateYearFilter();
-      renderAll();
+            renderAll();
       showToast('تم حذف الخبر من الأرشيف');
     }
 
@@ -1765,12 +2154,6 @@
       renderNews();
     }
 
-    function handleYearChange() {
-      visibleCount = NEWS_PAGE_SIZE;
-      renderFeatured();
-      renderNews();
-    }
-
     function setCategory(cat) {
       currentCategory = cat;
       visibleCount = NEWS_PAGE_SIZE;
@@ -1797,7 +2180,6 @@
       searchQuery = '';
       visibleCount = NEWS_PAGE_SIZE;
       document.getElementById('searchInput').value = '';
-      document.getElementById('yearFilter').value = 'الكل';
       setCategory('الكل');
     }
 
@@ -1817,18 +2199,30 @@
       document.getElementById('modalAuthor').textContent = trText(art.author);
       document.getElementById('modalLocation').textContent = trText(art.location || (currentLang === 'en' ? 'Unspecified' : 'غير محدد'));
       const imgs = getArticleImages(art);
-      document.getElementById('modalImage').src = imgs[0] || 'https://placehold.co/800x450/8B1E24/FFFFFF?text=الخيمة+التعليمية';
+      const embedHtml = buildVideoEmbedHtml(art.videoUrl);
+      const imgWrapper = document.getElementById('modalImageWrapper');
+      const modalImg = document.getElementById('modalImage');
       const galleryGrid = document.getElementById('modalGalleryGrid');
-      if (imgs.length > 1) {
-        galleryGrid.classList.remove('hidden');
-        galleryGrid.innerHTML = imgs.map((src, idx) => `
-          <button type="button" onclick="selectArticleGalleryPhoto('${src}', this)" class="art-gallery-thumb rounded-xl overflow-hidden border-2 ${idx === 0 ? 'border-editorial ring-2 ring-editorial/20' : 'border-stone-200 hover:border-stone-400'} h-16 sm:h-20 bg-stone-100 transition cursor-pointer">
-            <img src="${src}" alt="صورة ${idx + 1}" class="w-full h-full object-cover" />
-          </button>
-        `).join('');
-      } else {
+
+      if (imgs.length === 0 && embedHtml) {
+        imgWrapper.classList.add('hidden');
+        modalImg.src = '';
         galleryGrid.classList.add('hidden');
         galleryGrid.innerHTML = '';
+      } else {
+        imgWrapper.classList.remove('hidden');
+        modalImg.src = imgs[0] || 'https://placehold.co/800x450/8B1E24/FFFFFF?text=مركز+جذور+التعليمي';
+        if (imgs.length > 1) {
+          galleryGrid.classList.remove('hidden');
+          galleryGrid.innerHTML = imgs.map((src, idx) => `
+            <button type="button" onclick="selectArticleGalleryPhoto('${src}', this)" class="art-gallery-thumb rounded-xl overflow-hidden border-2 ${idx === 0 ? 'border-editorial ring-2 ring-editorial/20' : 'border-stone-200 hover:border-stone-400'} h-16 sm:h-20 bg-stone-100 transition cursor-pointer">
+              <img src="${src}" alt="صورة ${idx + 1}" class="w-full h-full object-cover" />
+            </button>
+          `).join('');
+        } else {
+          galleryGrid.classList.add('hidden');
+          galleryGrid.innerHTML = '';
+        }
       }
       document.getElementById('modalContent').textContent = trText(art.content);
       document.getElementById('modalLikesCount').textContent = art.likes || 0;
@@ -1840,7 +2234,6 @@
         : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4 text-stone-500" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> <span>تثبيت كخبر رئيسي</span>';
 
       const videoContainer = document.getElementById('modalVideoContainer');
-      const embedHtml = buildVideoEmbedHtml(art.videoUrl);
       if (embedHtml) {
         videoContainer.innerHTML = embedHtml;
         videoContainer.classList.remove('hidden');
@@ -2018,7 +2411,7 @@
       const art = articles.find(a => a.id === activeArticleId);
       if (!art) return;
 
-      const shareText = `📰 *الخيمة التعليمية - ${art.category}*\n*${art.title}*\n📅 التاريخ: ${formatArabicDate(art.date)}\n\n${art.content}`;
+      const shareText = `📰 *مركز جذور التعليمي - ${art.category}*\n*${art.title}*\n📅 التاريخ: ${formatArabicDate(art.date)}\n\n${art.content}`;
       
       // Use fallback execCommand for reliable clipboard copy in iframes
       const tempInput = document.createElement('textarea');
@@ -2048,8 +2441,7 @@
       articles = articles.filter(a => a.id !== activeArticleId);
       saveData();
       closeArticleModal();
-      populateYearFilter();
-      renderAll();
+            renderAll();
       showToast('تم حذف الخبر من الأرشيف');
     }
 
@@ -2169,9 +2561,81 @@
       renderPublishImagesPreview();
     }
 
+    function togglePublishVideoCoverField() {
+      const val = document.getElementById('pubVideoUrl').value.trim();
+      const wrap = document.getElementById('pubVideoCoverWrap');
+      if (val) {
+        wrap.classList.remove('hidden');
+      } else {
+        wrap.classList.add('hidden');
+      }
+    }
+
+    async function handlePublishVideoCoverUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageToDataUrl(file, 900, 0.76);
+        pubVideoCoverDataUrl = dataUrl;
+        document.getElementById('pubVideoCoverPreview').src = dataUrl;
+        document.getElementById('pubVideoCoverPreviewBox').classList.remove('hidden');
+        showToast('تم تجهيز صورة غلاف الفيديو');
+      } catch (err) {
+        showToast('تعذر قراءة الصورة');
+      }
+      e.target.value = '';
+    }
+
+    function clearPublishVideoCover() {
+      pubVideoCoverDataUrl = '';
+      const f = document.getElementById('pubVideoCoverFile');
+      if (f) f.value = '';
+      const img = document.getElementById('pubVideoCoverPreview');
+      if (img) img.src = '';
+      const box = document.getElementById('pubVideoCoverPreviewBox');
+      if (box) box.classList.add('hidden');
+    }
+
+    function toggleEditVideoCoverField(id) {
+      const val = document.getElementById(`edit-art-video-${id}`).value.trim();
+      const wrap = document.getElementById(`edit-art-videocover-wrap-${id}`);
+      if (wrap) {
+        if (val) wrap.classList.remove('hidden');
+        else wrap.classList.add('hidden');
+      }
+    }
+
+    async function handleEditVideoCoverUpload(e, id) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageToDataUrl(file, 900, 0.76);
+        editVideoCoverMap[id] = dataUrl;
+        const prev = document.getElementById(`edit-art-videocover-prev-${id}`);
+        const box = document.getElementById(`edit-art-videocover-box-${id}`);
+        if (prev) prev.src = dataUrl;
+        if (box) box.classList.remove('hidden');
+        showToast('تم تحديث صورة غلاف الفيديو');
+      } catch (err) {
+        showToast('تعذر قراءة الصورة');
+      }
+      e.target.value = '';
+    }
+
+    function removeEditVideoCover(id) {
+      editVideoCoverMap[id] = '';
+      const prev = document.getElementById(`edit-art-videocover-prev-${id}`);
+      const box = document.getElementById(`edit-art-videocover-box-${id}`);
+      if (prev) prev.src = '';
+      if (box) box.classList.add('hidden');
+    }
+
     function openPublishModal() {
       document.getElementById('pubDate').value = new Date().toISOString().split('T')[0];
       clearPublishImage();
+      clearPublishVideoCover();
+      document.getElementById('pubVideoUrl').value = '';
+      togglePublishVideoCoverField();
       document.getElementById('publishModal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
@@ -2204,16 +2668,16 @@
       const content = document.getElementById('pubContent').value.trim();
       const isFeatured = document.getElementById('pubFeatured').checked;
 
-      // Default category cover if no image provided
-      if (finalImages.length === 0) {
+      // Default category cover ONLY if neither photos nor video URL are provided
+      if (finalImages.length === 0 && !videoUrl) {
         const categoryDefaults = {
           'دروس وشروحات': 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80',
           'إنجازات': 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80',
           'أخبار وإعلانات تعليمية': 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80',
           'مكتبة ومراجع': 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80',
-          'طلاب الخيمة': 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80'
+          'طلاب جذور': 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80'
         };
-        finalImages = [categoryDefaults[category] || 'https://placehold.co/800x450/8B1E24/FFFFFF?text=الخيمة+التعليمية'];
+        finalImages = [categoryDefaults[category] || 'https://placehold.co/800x450/8B1E24/FFFFFF?text=مركز+جذور+التعليمي'];
       }
 
       if (isFeatured) {
@@ -2227,9 +2691,10 @@
         date,
         author,
         location,
-        image: finalImages[0],
+        image: finalImages[0] || '',
         images: finalImages,
         videoUrl,
+        videoCover: videoUrl ? pubVideoCoverDataUrl : '',
         content,
         featured: isFeatured,
         likes: 1,
@@ -2242,11 +2707,12 @@
       // Reset form
       e.target.reset();
       clearPublishImage();
+      clearPublishVideoCover();
+      togglePublishVideoCoverField();
       closePublishModal();
       resetFilters();
-      populateYearFilter();
-      renderAll();
-      showToast('تم نشر الخبر في الخيمة التعليمية بنجاح! 🎉');
+            renderAll();
+      showToast('تم نشر الخبر في مركز جذور التعليمي بنجاح! 🎉');
     }
 
     // =========================================================
@@ -2283,6 +2749,227 @@
       saveData();
       renderMilestones();
       showToast('تم حذف التذكير');
+    }
+
+    // =========================================================
+    // STUDY ATTACHMENTS MODAL & DIRECT DRIVE PREVIEW
+    // =========================================================
+    function extractDriveId(url) {
+      if (!url) return '';
+      const pathMatch = url.match(/\/file\/(?:u\/\d+\/)?d\/([A-Za-z0-9_-]+)/i);
+      if (pathMatch && pathMatch[1]) return pathMatch[1];
+      try {
+        const parsed = new URL(url.startsWith('http') ? url : 'https://' + url);
+        return parsed.searchParams.get('id') || '';
+      } catch (e) {
+        const qMatch = url.match(/[?&]id=([A-Za-z0-9_-]+)/i);
+        return (qMatch && qMatch[1]) ? qMatch[1] : '';
+      }
+    }
+
+    function openAttachmentsModal() {
+      syncAdminVisibility();
+      cancelAttachmentEdit();
+      populateAttachmentFilters();
+      closeAttachmentPreview();
+      renderAttachmentsList();
+      document.getElementById('attachmentsModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAttachmentsModal() {
+      closeAttachmentPreview();
+      document.getElementById('attachmentsModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function populateAttachmentFilters() {
+      const gradeSel = document.getElementById('attFilterGrade');
+      const teacherSel = document.getElementById('attFilterTeacher');
+      const prevGrade = gradeSel.value;
+      const prevTeacher = teacherSel.value;
+
+      const visiblePool = isAdminMode ? attachments : attachments.filter(a => !a.hidden);
+      const grades = Array.from(new Set(visiblePool.map(a => a.grade).filter(Boolean)));
+      const teachers = Array.from(new Set(visiblePool.map(a => a.teacher).filter(Boolean)));
+
+      gradeSel.innerHTML = `<option value="الكل">${t('attAllGrades')}</option>` +
+        grades.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(trText(g))}</option>`).join('');
+      teacherSel.innerHTML = `<option value="الكل">${t('attAllTeachers')}</option>` +
+        teachers.map(tc => `<option value="${escapeHtml(tc)}">${escapeHtml(trText(tc))}</option>`).join('');
+
+      if (grades.includes(prevGrade)) gradeSel.value = prevGrade;
+      if (teachers.includes(prevTeacher)) teacherSel.value = prevTeacher;
+    }
+
+    function renderAttachmentsList() {
+      const list = document.getElementById('attachmentsList');
+      const countBadge = document.getElementById('attCountBadge');
+      const gFilter = document.getElementById('attFilterGrade').value;
+      const tFilter = document.getElementById('attFilterTeacher').value;
+
+      let filtered = isAdminMode ? [...attachments] : attachments.filter(a => !a.hidden);
+      if (gFilter !== 'الكل') filtered = filtered.filter(a => a.grade === gFilter);
+      if (tFilter !== 'الكل') filtered = filtered.filter(a => a.teacher === tFilter);
+
+      countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? t('attSingular') : t('attPlural')}`;
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="col-span-full text-center text-xs sm:text-sm text-stone-400 py-8">${t('attEmpty')}</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(att => {
+        const isHidden = !!att.hidden;
+        const cardCls = isHidden
+          ? 'bg-stone-100/80 border border-dashed border-stone-300 opacity-60 rounded-xl p-4 flex items-center justify-between gap-3 transition'
+          : 'bg-paper border border-stone-200 rounded-xl p-4 flex items-center justify-between gap-3 transition';
+        const hiddenBadge = (isAdminMode && isHidden)
+          ? `<span class="bg-stone-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">${t('attHiddenBadge')}</span>`
+          : '';
+        const adminBtns = isAdminMode ? `
+          <button type="button" onclick="editAttachment('${att.id}')" class="w-8 h-8 rounded-xl bg-white hover:bg-stone-100 text-ink hover:text-editorial border border-stone-200 flex items-center justify-center transition cursor-pointer" title="تعديل">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+          </button>
+          <button type="button" onclick="toggleAttachmentHidden('${att.id}')" class="w-8 h-8 rounded-xl bg-white hover:bg-stone-100 ${isHidden ? 'text-amber-600 border-amber-300' : 'text-stone-600 border-stone-200'} border flex items-center justify-center transition cursor-pointer" title="${isHidden ? 'إظهار للزوار' : 'إخفاء عن الزوار'}">
+            ${isHidden ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>` : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>`}
+          </button>
+          <button type="button" onclick="deleteAttachment('${att.id}')" class="w-8 h-8 rounded-xl bg-white hover:bg-red-50 text-red-600 border border-stone-200 flex items-center justify-center transition cursor-pointer" title="حذف">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+          </button>
+        ` : '';
+
+        return `
+        <div class="${cardCls}">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+              <span class="bg-editorial/10 text-editorial text-xs font-bold px-2.5 py-0.5 rounded-full">${escapeHtml(trText(att.grade))}</span>
+              ${hiddenBadge}
+              <span class="text-xs text-stone-500">${formatArabicDate(att.date)}</span>
+            </div>
+            ${att.description ? `<div class="text-sm font-bold text-ink truncate">${escapeHtml(trText(att.description))}</div>` : ''}
+            <div class="text-xs font-semibold text-stone-600 truncate mt-0.5">${escapeHtml(trText(att.teacher))}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="previewAttachment('${att.id}')" class="bg-ink hover:bg-stone-800 text-white text-xs font-bold px-3 py-2 rounded-xl inline-flex items-center gap-1.5 transition cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>${t('attPreviewBtn')}</span>
+            </button>
+            ${adminBtns}
+          </div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    function editAttachment(id) {
+      const att = attachments.find(a => a.id === id);
+      if (!att) return;
+      document.getElementById('attEditId').value = att.id;
+      document.getElementById('attGradeInput').value = att.grade || '';
+      document.getElementById('attTeacherInput').value = att.teacher || '';
+      document.getElementById('attDescInput').value = att.description || '';
+      document.getElementById('attDriveUrlInput').value = att.driveUrl || '';
+
+      document.getElementById('attFormHeadingText').textContent = t('attEditHeading');
+      document.getElementById('attSubmitBtnText').textContent = t('attSaveBtn');
+      document.getElementById('attCancelEditBtn').classList.remove('hidden');
+      document.getElementById('attGradeInput').focus();
+    }
+
+    function cancelAttachmentEdit() {
+      document.getElementById('attEditId').value = '';
+      document.getElementById('attGradeInput').value = '';
+      document.getElementById('attTeacherInput').value = '';
+      document.getElementById('attDescInput').value = '';
+      document.getElementById('attDriveUrlInput').value = '';
+
+      document.getElementById('attFormHeadingText').textContent = t('addAttachmentHeading');
+      document.getElementById('attSubmitBtnText').textContent = t('attAddBtn');
+      document.getElementById('attCancelEditBtn').classList.add('hidden');
+    }
+
+    function toggleAttachmentHidden(id) {
+      const att = attachments.find(a => a.id === id);
+      if (!att) return;
+      att.hidden = !att.hidden;
+      saveData();
+      populateAttachmentFilters();
+      renderAttachmentsList();
+      showToast(att.hidden
+        ? (currentLang === 'en' ? 'Attachment hidden from visitors' : 'تم إخفاء المرفق عن الزوار')
+        : (currentLang === 'en' ? 'Attachment visible to visitors' : 'تم إظهار المرفق للزوار'));
+    }
+
+    function handleAddAttachment(e) {
+      e.preventDefault();
+      const editId = document.getElementById('attEditId').value;
+      const grade = document.getElementById('attGradeInput').value.trim();
+      const teacher = document.getElementById('attTeacherInput').value.trim();
+      const description = document.getElementById('attDescInput').value.trim();
+      const driveUrl = document.getElementById('attDriveUrlInput').value.trim();
+      if (!grade || !teacher || !description || !driveUrl) return;
+
+      if (editId) {
+        const att = attachments.find(a => a.id === editId);
+        if (att) {
+          att.grade = grade;
+          att.teacher = teacher;
+          att.description = description;
+          att.driveUrl = driveUrl;
+        }
+        saveData();
+        cancelAttachmentEdit();
+        populateAttachmentFilters();
+        renderAttachmentsList();
+        showToast(currentLang === 'en' ? 'Attachment updated' : 'تم تحديث المرفق الدراسي بنجاح');
+        return;
+      }
+
+      const today = new Date().toISOString().split('T')[0];
+      attachments.unshift({
+        id: 'att-' + Date.now(),
+        grade,
+        teacher,
+        description,
+        driveUrl,
+        hidden: false,
+        date: today
+      });
+      saveData();
+      e.target.reset();
+      populateAttachmentFilters();
+      renderAttachmentsList();
+      showToast(currentLang === 'en' ? 'Study attachment added' : 'تمت إضافة المرفق الدراسي بنجاح');
+    }
+
+    function deleteAttachment(id) {
+      attachments = attachments.filter(a => a.id !== id);
+      saveData();
+      populateAttachmentFilters();
+      renderAttachmentsList();
+      showToast(currentLang === 'en' ? 'Attachment removed' : 'تم حذف المرفق');
+    }
+
+    function previewAttachment(id) {
+      const att = attachments.find(a => a.id === id);
+      if (!att) return;
+      const driveId = extractDriveId(att.driveUrl);
+      const previewUrl = driveId
+        ? `https://drive.google.com/file/d/${driveId}/preview`
+        : att.driveUrl;
+
+      document.getElementById('attPreviewTitle').textContent = att.description ? `${trText(att.grade)} — ${trText(att.description)} (${trText(att.teacher)})` : `${trText(att.grade)} — ${trText(att.teacher)}`;
+      document.getElementById('attPreviewExternalLink').href = att.driveUrl;
+      document.getElementById('attPreviewIframe').src = previewUrl;
+      document.getElementById('attachmentPreviewModal').classList.remove('hidden');
+    }
+
+    function closeAttachmentPreview() {
+      const modal = document.getElementById('attachmentPreviewModal');
+      const iframe = document.getElementById('attPreviewIframe');
+      if (iframe) iframe.src = '';
+      if (modal) modal.classList.add('hidden');
     }
 
     // =========================================================
