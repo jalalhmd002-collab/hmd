@@ -67,12 +67,19 @@
     }
 
     .ticker-move {
-      display: inline-block;
-      animation: ticker-rtl 40s linear infinite;
+      display: inline-flex;
+      width: max-content;
+      animation: ticker-rtl 68s linear infinite;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
     }
 
     html[dir="ltr"] .ticker-move {
-      animation: ticker-ltr 40s linear infinite;
+      animation: ticker-ltr 68s linear infinite;
     }
 
     .ticker-wrap:hover .ticker-move {
@@ -80,13 +87,13 @@
     }
 
     @keyframes ticker-rtl {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(100%); }
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
     }
 
     @keyframes ticker-ltr {
-      0% { transform: translateX(100%); }
-      100% { transform: translateX(-100%); }
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
 
     /* Smooth modal transitions */
@@ -114,13 +121,13 @@
       <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
         <button id="langToggleBtn" onclick="toggleLanguage()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border border-stone-700 bg-stone-800 text-stone-200 hover:bg-stone-700 transition cursor-pointer" title="تغيير اللغة / Switch Language">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-          <span id="langToggleLabel">EN / عربي</span>
+          <span id="langToggleLabel">English</span>
         </button>
         <button id="modeToggleBtn" onclick="toggleAdminMode()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border border-stone-700 bg-stone-800 text-stone-200 hover:bg-stone-700 transition cursor-pointer" title="تبديل وضع العرض">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           <span>وضع الزائر</span>
         </button>
-        <button onclick="resetDemoData()" class="text-stone-400 hover:text-white transition text-xs underline" title="استعادة الأخبار الافتراضية" data-i18n="resetDemo">
+        <button id="resetDemoBtn" onclick="resetDemoData()" class="hidden text-stone-400 hover:text-white transition text-xs underline cursor-pointer" title="استعادة الأخبار الافتراضية" data-i18n="resetDemo">
           استعادة البيانات التجريبية
         </button>
       </div>
@@ -133,9 +140,12 @@
       <div class="grid grid-cols-1 md:grid-cols-3 items-center gap-6 newspaper-border pb-6">
         
         <!-- Right Side Info -->
-        <div class="text-center md:text-right order-2 md:order-1">
-          <p class="text-xs uppercase tracking-wider text-editorial font-bold mb-1" data-i18n="officialPlatform">المنصة الرسمية لتوثيق المعرفة والتفوق</p>
-          <p class="text-sm text-stone-600" data-i18n="platformSub">يجمعنا العلم • وتخلّده الكلمة والصورة</p>
+        <div class="text-center md:text-start order-2 md:order-1">
+          <p class="text-xs uppercase tracking-wider text-editorial font-bold mb-1" data-i18n="officialPlatform">منصة المعرفة والتفوق</p>
+          <p class="text-sm text-stone-600 leading-snug">
+            <span class="block" data-i18n="platformSubLine1">يجمعنا العلم</span>
+            <span class="block" data-i18n="platformSubLine2">وتخلّده الكلمة والصورة</span>
+          </p>
         </div>
 
         <!-- Center Masthead Title -->
@@ -168,7 +178,7 @@
           <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
           <span data-i18n="latestEventsBadge">أحدث المناسبات</span>
         </div>
-        <div class="ticker-wrap py-2 px-4 w-full text-sm font-medium text-ink" id="newsTicker">
+        <div class="ticker-wrap py-2 px-4 w-full text-[0.95rem] font-medium text-ink" id="newsTicker">
           <!-- Populated dynamically via JS -->
         </div>
       </div>
@@ -180,30 +190,30 @@
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
       
       <!-- Category Pills -->
-      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" id="categoryTabs">
-        <button data-cat="الكل" onclick="setCategory('الكل')" class="cat-btn active px-4 py-2 rounded-xl text-sm font-bold transition whitespace-nowrap bg-ink text-white">
+      <div class="flex items-center gap-1 flex-wrap lg:flex-nowrap overflow-x-auto lg:overflow-visible pb-1 lg:pb-0 no-scrollbar" id="categoryTabs">
+        <button data-cat="الكل" onclick="setCategory('الكل')" class="cat-btn active px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-[13px] font-bold transition whitespace-nowrap bg-ink text-white">
           <span>الكل</span>
         </button>
-        <button data-cat="دروس وشروحات" onclick="setCategory('دروس وشروحات')" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
+        <button data-cat="دروس وشروحات" onclick="setCategory('دروس وشروحات')" class="cat-btn px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-[13px] font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
           <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>دروس وشروحات</span></span>
         </button>
-        <button data-cat="إنجازات" onclick="setCategory('إنجازات')" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
+        <button data-cat="إنجازات" onclick="setCategory('إنجازات')" class="cat-btn px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-[13px] font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
           <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg><span>إنجازات</span></span>
         </button>
-        <button data-cat="أخبار وإعلانات تعليمية" onclick="setCategory('أخبار وإعلانات تعليمية')" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
+        <button data-cat="أخبار وإعلانات تعليمية" onclick="setCategory('أخبار وإعلانات تعليمية')" class="cat-btn px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-[13px] font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
           <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span>أخبار وإعلانات تعليمية</span></span>
         </button>
-        <button data-cat="مكتبة ومراجع" onclick="setCategory('مكتبة ومراجع')" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
+        <button data-cat="مكتبة ومراجع" onclick="setCategory('مكتبة ومراجع')" class="cat-btn px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-[13px] font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
           <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg><span>مكتبة ومراجع</span></span>
         </button>
-        <button data-cat="طلاب جذور" onclick="setCategory('طلاب جذور')" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
+        <button data-cat="طلاب جذور" onclick="setCategory('طلاب جذور')" class="cat-btn px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-[13px] font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
           <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>طلاب جذور</span></span>
         </button>
       </div>
 
       <!-- Search Input -->
       <div class="flex items-center gap-2">
-        <div class="relative flex-1 sm:w-72">
+        <div class="relative flex-1 sm:w-52 lg:w-44 xl:w-52 shrink-0">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4 absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input 
             type="text" 
@@ -354,15 +364,20 @@
             <span id="modalDate" class="text-xs text-stone-500 font-medium">التاريخ</span>
           </div>
           <div class="flex items-center gap-2">
-            <button id="modalPinBtn" onclick="toggleFeaturedCurrent()" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-stone-300 hover:bg-stone-100 transition flex items-center gap-1.5" title="تعيين كخبر رئيسي">
+            <button id="modalEditBtn" onclick="openModalArticleEdit()" class="hidden text-xs font-bold px-3 py-1.5 rounded-lg border border-stone-300 hover:bg-stone-100 text-ink transition items-center gap-1.5 cursor-pointer" title="تعديل">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+              <span data-i18n="editBtn">تعديل</span>
+            </button>
+            <button id="modalPinBtn" onclick="toggleFeaturedCurrent()"  class="hidden text-xs font-bold px-3 py-1.5 rounded-lg border border-stone-300 hover:bg-stone-100 transition items-center gap-1.5 cursor-pointer" title="تعيين كخبر رئيسي">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4 text-gold" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               <span>تثبيت كخبر رئيسي</span>
             </button>
-            <button id="modalDeleteBtn" onclick="requestDeleteCurrent()" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 transition" title="حذف الخبر">
+            <button id="modalDeleteBtn" onclick="requestDeleteCurrent()" class="hidden text-xs font-bold px-3 py-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 transition cursor-pointer" title="حذف الخبر">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
             </button>
-            <button onclick="closeArticleModal()" class="w-8 h-8 rounded-full bg-stone-200 hover:bg-stone-300 text-ink flex items-center justify-center transition">
+            <button onclick="closeArticleModal()" class="px-3 py-1.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-ink text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              <span data-i18n="closeBtn">إغلاق</span>
             </button>
           </div>
         </div>
@@ -377,7 +392,8 @@
         </div>
 
         <!-- Article Body -->
-        <div class="p-5 sm:p-8">
+        <div id="modalEditBody" class="hidden p-5 sm:p-8"></div>
+        <div id="modalViewBody" class="p-5 sm:p-8">
           <h2 id="modalTitle" class="font-sans text-2xl sm:text-4xl font-bold text-ink leading-snug mb-4">
             عنوان الخبر
           </h2>
@@ -480,8 +496,9 @@
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-5 h-5 text-gold" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
             <h2 class="font-sans text-xl sm:text-2xl font-bold" data-i18n="pubModalTitle">نشر خبر أو مناسبة جديدة</h2>
           </div>
-          <button onclick="closePublishModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+          <button onclick="closePublishModal()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            <span data-i18n="closeBtn">إغلاق</span>
           </button>
         </div>
 
@@ -647,8 +664,9 @@
       <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-stone-200">
         <div class="bg-ink text-white px-5 py-3.5 flex items-center justify-between">
           <h3 class="font-sans text-lg font-bold">إضافة تذكير بمناسبة قادمة</h3>
-          <button onclick="closeMilestoneModal()" class="text-stone-300 hover:text-white">
+          <button onclick="closeMilestoneModal()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            <span data-i18n="closeBtn">إغلاق</span>
           </button>
         </div>
         <form onsubmit="handleMilestoneSubmit(event)" class="p-5 space-y-4">
@@ -682,8 +700,9 @@
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
             <span data-i18n="studyAttachmentsTitle">المرفقات الدراسية</span>
           </h3>
-          <button onclick="closeAttachmentsModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition cursor-pointer">
+          <button onclick="closeAttachmentsModal()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            <span data-i18n="closeBtn">إغلاق</span>
           </button>
         </div>
 
@@ -703,21 +722,28 @@
             </div>
             <form onsubmit="handleAddAttachment(event)" class="flex flex-col lg:flex-row items-stretch lg:items-end gap-2.5">
               <input type="hidden" id="attEditId" value="" />
-              <div class="lg:w-36">
+              <div class="lg:w-32">
+                <label class="block text-[11px] font-bold text-stone-600 mb-1" data-i18n="attTypeLabel">النوع *</label>
+                <select id="attTypeInput" class="w-full bg-white border border-stone-300 rounded-xl px-2.5 py-2 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-editorial">
+                  <option value="lesson" data-i18n="attTypeLesson">درس / ملخص</option>
+                  <option value="exam" data-i18n="attTypeExam">اختبار إلكتروني</option>
+                </select>
+              </div>
+              <div class="lg:w-32">
                 <label class="block text-[11px] font-bold text-stone-600 mb-1" data-i18n="attGradeLabel">اسم الصف *</label>
                 <input type="text" id="attGradeInput" required placeholder="مثال: الصف العاشر" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-editorial" />
               </div>
-              <div class="lg:w-40">
+              <div class="lg:w-36">
                 <label class="block text-[11px] font-bold text-stone-600 mb-1" data-i18n="attTeacherLabel">اسم المدرس *</label>
                 <input type="text" id="attTeacherInput" required placeholder="مثال: أ. سامر الحسن" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-editorial" />
               </div>
-              <div class="lg:w-52">
+              <div class="lg:w-44">
                 <label class="block text-[11px] font-bold text-stone-600 mb-1" data-i18n="attDescLabel">وصف المرفق *</label>
                 <input type="text" id="attDescInput" required placeholder="مثال: ملخص الوحدة الأولى" data-i18n-placeholder="attDescPlaceholder" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-editorial" />
               </div>
               <div class="flex-1">
-                <label class="block text-[11px] font-bold text-stone-600 mb-1" data-i18n="attDriveUrlLabel">رابط ملف Google Drive *</label>
-                <input type="url" id="attDriveUrlInput" required placeholder="https://drive.google.com/file/d/..." class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-editorial" />
+                <label class="block text-[11px] font-bold text-stone-600 mb-1" data-i18n="attDriveUrlLabel">رابط Google Drive أو Forms *</label>
+                <input type="url" id="attDriveUrlInput" required placeholder="https://drive.google.com/... أو رابط Google Forms" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-editorial" />
               </div>
               <button type="submit" class="bg-editorial hover:bg-red-900 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
@@ -759,12 +785,15 @@
         <a id="attPreviewExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="text-gold hover:underline text-xs font-semibold" data-i18n="attOpenExternal">فتح في نافذة جديدة</a>
         <button type="button" onclick="closeAttachmentPreview()" class="bg-white/10 hover:bg-white/20 text-white rounded-xl px-3 py-1.5 text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-          <span data-i18n="attClosePreview">إغلاق المعاينة</span>
+          <span data-i18n="closeBtn">إغلاق</span>
         </button>
       </div>
     </div>
     <div class="flex-1 p-2 sm:p-4 overflow-hidden">
-      <iframe id="attPreviewIframe" src="" class="w-full h-full rounded-xl bg-black border border-stone-700" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      <div class="relative w-full h-full">
+        <iframe id="attPreviewIframe" src="" class="w-full h-full rounded-xl bg-black border border-stone-700" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+        <div style="position: absolute; top: 0; right: 0; width: 52px; height: 52px; z-index: 20; background: transparent;" aria-hidden="true"></div>
+      </div>
     </div>
   </div>
 
@@ -846,6 +875,7 @@
     const DEFAULT_ATTACHMENTS = [
       {
         id: 'att-1',
+        type: 'lesson',
         grade: 'الصف العاشر',
         teacher: 'أ. سامر الحسن',
         description: 'ملخص الوحدة الأولى - أساسيات الجبر',
@@ -854,17 +884,19 @@
       },
       {
         id: 'att-2',
+        type: 'exam',
         grade: 'الصف الحادي عشر',
         teacher: 'أ. ليلى محمود',
-        description: 'ورقة عمل مراجعة الفيزياء الحديثة',
-        driveUrl: 'https://drive.google.com/file/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/view',
+        description: 'اختبار إلكتروني - الفيزياء الحديثة',
+        driveUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSdExampleForm/viewform',
         date: '2026-11-15'
       },
       {
         id: 'att-3',
+        type: 'lesson',
         grade: 'الصف الثاني عشر',
         teacher: 'أ. خالد العلي',
-        description: 'نماذج اختبارات نهائية محلولة',
+        description: 'أوراق عمل ومراجعة نهائية شاملة',
         driveUrl: 'https://drive.google.com/file/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/view',
         date: '2026-10-28'
       }
@@ -923,22 +955,27 @@
         resetDemo: 'استعادة البيانات التجريبية',
         visitorMode: 'وضع الزائر',
         adminMode: 'وضع المدير',
-        officialPlatform: 'المنصة الرسمية لتوثيق المعرفة والتفوق',
-        platformSub: 'يجمعنا العلم • وتخلّده الكلمة والصورة',
+        officialPlatform: 'منصة المعرفة والتفوق',
+        platformSubLine1: 'يجمعنا العلم',
+        platformSubLine2: 'وتخلّده الكلمة والصورة',
         foundedLegacy: 'تأسس لحفظ مسيرة مركز جذور التعليمي',
         familyTitle: 'مركز جذور التعليمي',
         mastheadSub: 'أرشيف الدروس • الإنجازات • المكتبة • وأنشطة طلاب جذور',
         publishBtn: 'انشر خبر أو مناسبة',
         studyAttachmentsBtn: 'المرفقات الدراسية',
-        studyAttachmentsHeroDesc: 'تصفح وحمّل أوراق العمل والملخصات الدراسية مصنفة حسب الصف واسم المدرس.',
+        studyAttachmentsHeroDesc: 'تصفح الدروس والملخصات وأوراق العمل والاختبارات الإلكترونية مصنفة حسب الصف واسم المدرس.',
         studyAttachmentsHeroBtn: 'تصفح المرفقات الدراسية',
         studyAttachmentsTitle: 'المرفقات الدراسية',
         addAttachmentHeading: 'إضافة مرفق دراسي جديد (Google Drive)',
+        attTypeLabel: 'النوع *',
+        attTypeLesson: 'درس / ملخص',
+        attTypeExam: 'اختبار إلكتروني',
+        attStartExamBtn: 'بدء الاختبار',
         attGradeLabel: 'اسم الصف *',
         attTeacherLabel: 'اسم المدرس *',
         attDescLabel: 'وصف المرفق *',
         attDescPlaceholder: 'مثال: ملخص الوحدة الأولى',
-        attDriveUrlLabel: 'رابط ملف Google Drive *',
+        attDriveUrlLabel: 'رابط Google Drive أو Forms *',
         attAddBtn: 'إضافة',
         attEditHeading: 'تعديل المرفق الدراسي',
         attSaveBtn: 'حفظ التعديل',
@@ -949,6 +986,8 @@
         attPreviewBtn: 'معاينة الملف',
         attOpenExternal: 'فتح في نافذة جديدة',
         attClosePreview: 'إغلاق المعاينة',
+        closeBtn: 'إغلاق',
+        editBtn: 'تعديل',
         attEmpty: 'لا توجد مرفقات مطابقة للتصفية الحالية',
         attSingular: 'مرفق',
         attPlural: 'مرفقات',
@@ -1008,22 +1047,27 @@
         resetDemo: 'Restore Demo Data',
         visitorMode: 'Visitor Mode',
         adminMode: 'Admin Mode',
-        officialPlatform: 'Official Platform for Knowledge & Excellence',
-        platformSub: 'United by Knowledge • Immortalized in Word & Photo',
+        officialPlatform: 'Knowledge & Excellence Platform',
+        platformSubLine1: 'United by Knowledge',
+        platformSubLine2: 'Immortalized in Word & Photo',
         foundedLegacy: 'Established to Preserve Educational Legacy',
         familyTitle: 'Jothoor Educational Center',
         mastheadSub: 'Archive of Lessons • Achievements • Library • Student Activities',
         publishBtn: 'Publish Lesson or News',
         studyAttachmentsBtn: 'Study Attachments',
-        studyAttachmentsHeroDesc: 'Browse and download worksheets and study summaries organized by grade and teacher.',
+        studyAttachmentsHeroDesc: 'Browse lessons, summaries, worksheets, and electronic exams organized by grade and teacher.',
         studyAttachmentsHeroBtn: 'Browse Study Attachments',
         studyAttachmentsTitle: 'Study Attachments',
         addAttachmentHeading: 'Add New Study Attachment (Google Drive)',
+        attTypeLabel: 'Type *',
+        attTypeLesson: 'Lesson / Summary',
+        attTypeExam: 'Electronic Exam',
+        attStartExamBtn: 'Start Exam',
         attGradeLabel: 'Grade *',
         attTeacherLabel: 'Teacher *',
         attDescLabel: 'Attachment Description *',
         attDescPlaceholder: 'e.g. Unit 1 Summary',
-        attDriveUrlLabel: 'Google Drive File URL *',
+        attDriveUrlLabel: 'Google Drive or Forms URL *',
         attAddBtn: 'Add',
         attEditHeading: 'Edit Study Attachment',
         attSaveBtn: 'Save',
@@ -1034,6 +1078,8 @@
         attPreviewBtn: 'Preview File',
         attOpenExternal: 'Open in New Tab',
         attClosePreview: 'Close Preview',
+        closeBtn: 'Close',
+        editBtn: 'Edit',
         attEmpty: 'No study attachments match the current filter',
         attSingular: 'attachment',
         attPlural: 'attachments',
@@ -1166,6 +1212,8 @@
       htmlEl.lang = currentLang;
       htmlEl.dir = currentLang === 'en' ? 'ltr' : 'rtl';
       document.title = t('pageTitle');
+      const langLbl = document.getElementById('langToggleLabel');
+      if (langLbl) langLbl.textContent = currentLang === 'en' ? 'العربية' : 'English';
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
@@ -1388,6 +1436,10 @@
       const promoCard = document.getElementById('sidebarPromoCard');
       const footerPub = document.getElementById('footerPublishBtn');
       const attAdminWrap = document.getElementById('attAdminFormWrap');
+      const resetDemoBtn = document.getElementById('resetDemoBtn');
+      const modalEditBtn = document.getElementById('modalEditBtn');
+      const modalPinBtn = document.getElementById('modalPinBtn');
+      const modalDeleteBtn = document.getElementById('modalDeleteBtn');
 
       if (headerPub) {
         headerPub.classList.toggle('hidden', !isAdminMode);
@@ -1397,6 +1449,16 @@
       if (promoCard) promoCard.classList.toggle('hidden', !isAdminMode);
       if (footerPub) footerPub.classList.toggle('hidden', !isAdminMode);
       if (attAdminWrap) attAdminWrap.classList.toggle('hidden', !isAdminMode);
+      if (resetDemoBtn) resetDemoBtn.classList.toggle('hidden', !isAdminMode);
+      if (modalEditBtn) {
+        modalEditBtn.classList.toggle('hidden', !isAdminMode);
+        modalEditBtn.classList.toggle('inline-flex', isAdminMode);
+      }
+      if (modalPinBtn) {
+        modalPinBtn.classList.toggle('hidden', !isAdminMode);
+        modalPinBtn.classList.toggle('flex', isAdminMode);
+      }
+      if (modalDeleteBtn) modalDeleteBtn.classList.toggle('hidden', !isAdminMode);
     }
 
     function toggleAdminMode() {
@@ -1524,7 +1586,7 @@
           <span class="text-stone-400">♦</span>
         </span>
       `).join('');
-      ticker.innerHTML = `<div class="ticker-move">${itemsHtml}</div>`;
+      ticker.innerHTML = `<div class="ticker-move"><span class="ticker-track">${itemsHtml}</span><span class="ticker-track" aria-hidden="true">${itemsHtml}</span></div>`;
     }
 
     // 2. Render Two-Column Hero Section (Featured Post ~65% + Study Attachments Glassmorphic Card ~35%)
@@ -1534,8 +1596,8 @@
       const featured = showFeaturedPost ? (articles.find(a => a.featured) || articles[0]) : null;
 
       const attachmentsHeroCard = `
-        <div class="${featured ? 'lg:col-span-4' : 'lg:col-span-12'} bg-gradient-to-br from-white/85 via-white/75 to-editorial/5 backdrop-blur-md border border-editorial/20 rounded-2xl p-6 shadow-md hover:shadow-lg transition flex flex-col justify-between relative overflow-hidden">
-          <div class="relative z-10">
+        <div class="lg:col-span-4 lg:col-start-9 bg-gradient-to-br from-white/85 via-white/75 to-editorial/5 backdrop-blur-md border border-editorial/20 rounded-2xl p-6 shadow-md hover:shadow-lg transition flex flex-col justify-between relative overflow-hidden">
+          <div class="relative z-10 flex-1 flex flex-col items-center justify-center text-center">
             <div class="w-12 h-12 rounded-2xl bg-editorial/10 border border-editorial/20 flex items-center justify-center mb-4">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-6 h-6 text-editorial" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
             </div>
@@ -1559,37 +1621,6 @@
 
       container.classList.remove('hidden');
 
-      if (isAdminMode && editingArticleId === featured.id) {
-        container.innerHTML = `
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <div class="lg:col-span-8">${renderInlineArticleEditForm(featured, true)}</div>
-            ${attachmentsHeroCard}
-          </div>
-        `;
-        return;
-      }
-
-      const adminControls = isAdminMode ? `
-        <div onclick="event.stopPropagation()" class="absolute top-3 left-3 flex items-center gap-1.5 z-10">
-          <button onclick="startEditArticle('${featured.id}')" class="w-8 h-8 rounded-xl bg-white/95 hover:bg-white text-ink hover:text-editorial shadow-sm border border-stone-200 flex items-center justify-center transition cursor-pointer" title="تعديل الخبر">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
-          </button>
-          <button onclick="requestInlineDeleteArticle('${featured.id}')" class="w-8 h-8 rounded-xl bg-white/95 hover:bg-red-50 text-red-600 shadow-sm border border-stone-200 flex items-center justify-center transition cursor-pointer" title="حذف الخبر">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
-          </button>
-        </div>
-      ` : '';
-
-      const deleteBanner = (isAdminMode && confirmDeleteArticleId === featured.id) ? `
-        <div onclick="event.stopPropagation()" class="bg-red-50 border-t border-red-200 px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-bold text-red-800">هل أنت متأكد من حذف هذا الخبر الرئيسي؟</span>
-          <div class="flex items-center gap-1.5">
-            <button onclick="confirmInlineDeleteArticle('${featured.id}')" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-1 rounded-lg inline-flex items-center gap-1 cursor-pointer"><span>حذف</span></button>
-            <button onclick="cancelInlineDeleteArticle()" class="bg-white border border-stone-300 text-stone-700 text-xs font-bold px-3 py-1 rounded-lg inline-flex items-center gap-1 cursor-pointer"><span>إلغاء</span></button>
-          </div>
-        </div>
-      ` : '';
-
       container.innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           <article onclick="openArticleModal('${featured.id}')" class="lg:col-span-8 group cursor-pointer bg-white rounded-2xl border border-stone-200 shadow-md hover:shadow-xl transition overflow-hidden flex flex-col justify-between">
@@ -1604,9 +1635,8 @@
                     ${tCat(featured.category)}
                   </span>
                 </div>
-                ${adminControls}
               </div>
-              <div class="md:col-span-7 p-5 flex flex-col justify-between">
+              <div class="md:col-span-7 p-5 flex flex-col justify-between text-start">
                 <div>
                   <div class="flex flex-wrap items-center gap-2.5 text-xs text-stone-500 mb-2">
                     <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5 text-editorial ml-1" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>${formatArabicDate(featured.date)}</span>
@@ -1631,7 +1661,6 @@
                 </div>
               </div>
             </div>
-            ${deleteBanner}
           </article>
           ${attachmentsHeroCard}
         </div>
@@ -1685,31 +1714,6 @@
       }
 
       grid.innerHTML = visibleArticles.map(art => {
-        if (isAdminMode && editingArticleId === art.id) {
-          return renderInlineArticleEditForm(art, false);
-        }
-
-        const adminButtons = isAdminMode ? `
-          <div onclick="event.stopPropagation()" class="absolute top-3 left-3 flex items-center gap-1.5 z-10">
-            <button onclick="startEditArticle('${art.id}')" class="w-8 h-8 rounded-xl bg-white/95 hover:bg-white text-ink hover:text-editorial shadow-sm border border-stone-200 flex items-center justify-center transition cursor-pointer" title="تعديل الخبر">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
-            </button>
-            <button onclick="requestInlineDeleteArticle('${art.id}')" class="w-8 h-8 rounded-xl bg-white/95 hover:bg-red-50 text-red-600 shadow-sm border border-stone-200 flex items-center justify-center transition cursor-pointer" title="حذف الخبر">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
-            </button>
-          </div>
-        ` : '';
-
-        const deleteBanner = (isAdminMode && confirmDeleteArticleId === art.id) ? `
-          <div onclick="event.stopPropagation()" class="bg-red-50 border-t border-red-200 px-4 py-2.5 flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-red-800">تأكيد حذف الخبر؟</span>
-            <div class="flex items-center gap-1.5">
-              <button onclick="confirmInlineDeleteArticle('${art.id}')" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-2.5 py-1 rounded-lg inline-flex items-center gap-1 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>نعم</span></button>
-              <button onclick="cancelInlineDeleteArticle()" class="bg-white border border-stone-300 text-stone-700 text-xs font-bold px-2.5 py-1 rounded-lg inline-flex items-center gap-1 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>${t('unpinBtn')}</span></button>
-            </div>
-          </div>
-        ` : '';
-
         return `
         <article onclick="openArticleModal('${art.id}')" class="group cursor-pointer bg-white rounded-2xl border border-stone-200 shadow-sm hover:shadow-lg transition flex flex-col overflow-hidden">
           <div class="relative h-48 bg-stone-200 overflow-hidden">
@@ -1717,7 +1721,6 @@
             <span class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm text-ink text-xs font-bold px-3 py-1 rounded-full shadow-sm">
               ${tCat(art.category)}
             </span>
-            ${adminButtons}
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between">
             <div>
@@ -1740,7 +1743,6 @@
               <span class="font-bold text-ink group-hover:text-editorial transition">${t('detailsLink')} ${currentLang === 'en' ? '→' : '←'}</span>
             </div>
           </div>
-          ${deleteBanner}
         </article>
       `;
       }).join('');
@@ -2047,10 +2049,27 @@
       `).join('');
     }
 
+    function openModalArticleEdit() {
+      if (!activeArticleId || !isAdminMode) return;
+      const art = articles.find(a => a.id === activeArticleId);
+      if (!art) return;
+      editArticleImagesMap[art.id] = [...getArticleImages(art)];
+      editVideoCoverMap[art.id] = art.videoCover || '';
+      const editBody = document.getElementById('modalEditBody');
+      editBody.innerHTML = renderInlineArticleEditForm(art, false);
+      editBody.classList.remove('hidden');
+      document.getElementById('modalViewBody').classList.add('hidden');
+    }
+
     function cancelEditArticle() {
       editingArticleId = null;
-      renderFeatured();
-      renderNews();
+      const editBody = document.getElementById('modalEditBody');
+      const viewBody = document.getElementById('modalViewBody');
+      if (editBody) {
+        editBody.classList.add('hidden');
+        editBody.innerHTML = '';
+      }
+      if (viewBody) viewBody.classList.remove('hidden');
     }
 
     function saveInlineArticle(e, id) {
@@ -2077,7 +2096,10 @@
 
       editingArticleId = null;
       saveData();
-            renderAll();
+      renderAll();
+      if (activeArticleId === id) {
+        openArticleModal(id);
+      }
       showToast('تم حفظ تعديلات الخبر بنجاح');
     }
 
@@ -2159,9 +2181,9 @@
       visibleCount = NEWS_PAGE_SIZE;
       document.querySelectorAll('.cat-btn').forEach(btn => {
         if (btn.dataset.cat === cat) {
-          btn.className = 'cat-btn active px-4 py-2 rounded-xl text-sm font-bold transition whitespace-nowrap bg-ink text-white';
+          btn.className = 'cat-btn active px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-[13px] font-bold transition whitespace-nowrap bg-ink text-white';
         } else {
-          btn.className = 'cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200';
+          btn.className = 'cat-btn px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-[13px] font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200';
         }
       });
       renderFeatured();
@@ -2191,6 +2213,10 @@
       if (!art) return;
 
       activeArticleId = id;
+      document.getElementById('modalEditBody').classList.add('hidden');
+      document.getElementById('modalEditBody').innerHTML = '';
+      document.getElementById('modalViewBody').classList.remove('hidden');
+      syncAdminVisibility();
       document.getElementById('deleteConfirmBanner').classList.add('hidden');
 
       document.getElementById('modalCategory').textContent = tCat(art.category);
@@ -2299,6 +2325,7 @@
           return `
             <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-stone-200 shadow-sm">
               <iframe src="${embedSrc}" title="مشغل Google Drive" class="w-full h-full" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+              <div style="position: absolute; top: 0; right: 0; width: 52px; height: 52px; z-index: 20; background: transparent;" aria-hidden="true"></div>
             </div>
           `;
         }
@@ -2821,12 +2848,19 @@
 
       list.innerHTML = filtered.map(att => {
         const isHidden = !!att.hidden;
+        const isExam = att.type === 'exam';
         const cardCls = isHidden
           ? 'bg-stone-100/80 border border-dashed border-stone-300 opacity-60 rounded-xl p-4 flex items-center justify-between gap-3 transition'
           : 'bg-paper border border-stone-200 rounded-xl p-4 flex items-center justify-between gap-3 transition';
+        const typeBadge = isExam
+          ? `<span class="bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>${t('attTypeExam')}</span></span>`
+          : `<span class="bg-sky-50 text-sky-700 border border-sky-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>${t('attTypeLesson')}</span></span>`;
         const hiddenBadge = (isAdminMode && isHidden)
           ? `<span class="bg-stone-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">${t('attHiddenBadge')}</span>`
           : '';
+        const actionBtn = isExam
+          ? `<button type="button" onclick="previewAttachment('${att.id}')" class="bg-editorial hover:bg-red-900 text-white text-xs font-bold px-3 py-2 rounded-xl inline-flex items-center gap-1.5 transition cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>${t('attStartExamBtn')}</span></button>`
+          : `<button type="button" onclick="previewAttachment('${att.id}')" class="bg-ink hover:bg-stone-800 text-white text-xs font-bold px-3 py-2 rounded-xl inline-flex items-center gap-1.5 transition cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>${t('attPreviewBtn')}</span></button>`;
         const adminBtns = isAdminMode ? `
           <button type="button" onclick="editAttachment('${att.id}')" class="w-8 h-8 rounded-xl bg-white hover:bg-stone-100 text-ink hover:text-editorial border border-stone-200 flex items-center justify-center transition cursor-pointer" title="تعديل">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
@@ -2843,6 +2877,7 @@
         <div class="${cardCls}">
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-1.5 mb-1">
+              ${typeBadge}
               <span class="bg-editorial/10 text-editorial text-xs font-bold px-2.5 py-0.5 rounded-full">${escapeHtml(trText(att.grade))}</span>
               ${hiddenBadge}
               <span class="text-xs text-stone-500">${formatArabicDate(att.date)}</span>
@@ -2851,10 +2886,7 @@
             <div class="text-xs font-semibold text-stone-600 truncate mt-0.5">${escapeHtml(trText(att.teacher))}</div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="previewAttachment('${att.id}')" class="bg-ink hover:bg-stone-800 text-white text-xs font-bold px-3 py-2 rounded-xl inline-flex items-center gap-1.5 transition cursor-pointer">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
-              <span>${t('attPreviewBtn')}</span>
-            </button>
+            ${actionBtn}
             ${adminBtns}
           </div>
         </div>
@@ -2866,6 +2898,7 @@
       const att = attachments.find(a => a.id === id);
       if (!att) return;
       document.getElementById('attEditId').value = att.id;
+      document.getElementById('attTypeInput').value = att.type === 'exam' ? 'exam' : 'lesson';
       document.getElementById('attGradeInput').value = att.grade || '';
       document.getElementById('attTeacherInput').value = att.teacher || '';
       document.getElementById('attDescInput').value = att.description || '';
@@ -2879,6 +2912,7 @@
 
     function cancelAttachmentEdit() {
       document.getElementById('attEditId').value = '';
+      document.getElementById('attTypeInput').value = 'lesson';
       document.getElementById('attGradeInput').value = '';
       document.getElementById('attTeacherInput').value = '';
       document.getElementById('attDescInput').value = '';
@@ -2904,6 +2938,7 @@
     function handleAddAttachment(e) {
       e.preventDefault();
       const editId = document.getElementById('attEditId').value;
+      const type = document.getElementById('attTypeInput').value === 'exam' ? 'exam' : 'lesson';
       const grade = document.getElementById('attGradeInput').value.trim();
       const teacher = document.getElementById('attTeacherInput').value.trim();
       const description = document.getElementById('attDescInput').value.trim();
@@ -2913,6 +2948,7 @@
       if (editId) {
         const att = attachments.find(a => a.id === editId);
         if (att) {
+          att.type = type;
           att.grade = grade;
           att.teacher = teacher;
           att.description = description;
@@ -2929,6 +2965,7 @@
       const today = new Date().toISOString().split('T')[0];
       attachments.unshift({
         id: 'att-' + Date.now(),
+        type,
         grade,
         teacher,
         description,
@@ -2951,13 +2988,30 @@
       showToast(currentLang === 'en' ? 'Attachment removed' : 'تم حذف المرفق');
     }
 
+    function formatAttachmentEmbedUrl(rawUrl) {
+      if (!rawUrl) return '';
+      const url = rawUrl.trim();
+      if (/docs\.google\.com\/forms/i.test(url)) {
+        try {
+          const parsed = new URL(url.startsWith('http') ? url : 'https://' + url);
+          parsed.pathname = parsed.pathname.replace(/\/edit$/i, '/viewform');
+          parsed.searchParams.set('embedded', 'true');
+          return parsed.toString();
+        } catch (e) {
+          return url.includes('?') ? `${url}&embedded=true` : `${url}?embedded=true`;
+        }
+      }
+      const driveId = extractDriveId(url);
+      if (driveId) {
+        return `https://drive.google.com/file/d/${driveId}/preview`;
+      }
+      return url;
+    }
+
     function previewAttachment(id) {
       const att = attachments.find(a => a.id === id);
       if (!att) return;
-      const driveId = extractDriveId(att.driveUrl);
-      const previewUrl = driveId
-        ? `https://drive.google.com/file/d/${driveId}/preview`
-        : att.driveUrl;
+      const previewUrl = formatAttachmentEmbedUrl(att.driveUrl);
 
       document.getElementById('attPreviewTitle').textContent = att.description ? `${trText(att.grade)} — ${trText(att.description)} (${trText(att.teacher)})` : `${trText(att.grade)} — ${trText(att.teacher)}`;
       document.getElementById('attPreviewExternalLink').href = att.driveUrl;
