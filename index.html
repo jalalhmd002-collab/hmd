@@ -157,22 +157,35 @@
         <span class="hidden sm:inline text-stone-500">|</span>
         <span class="hidden sm:inline text-stone-300" data-i18n="archiveTagline">العدد الأرشيفي الشامل • ذاكرة مركز جذور التعليمي</span>
       </div>
-      <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+      <div class="flex items-center gap-2">
         <button id="pwaInstallBtn" onclick="triggerPwaInstall()" class="hidden items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border border-gold/50 bg-gold/15 text-gold hover:bg-gold hover:text-ink transition cursor-pointer" title="تثبيت التطبيق">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
           <span data-i18n="installAppBtn">تثبيت التطبيق</span>
         </button>
-        <button id="langToggleBtn" onclick="toggleLanguage()"  class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border border-stone-700 bg-stone-800 text-stone-200 hover:bg-stone-700 transition cursor-pointer" title="تغيير اللغة / Switch Language">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-          <span id="langToggleLabel">English</span>
-        </button>
-        <button id="adminLogoutBtn" onclick="handleAdminLogout()" class="hidden items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border border-red-700 bg-editorial text-white hover:bg-red-900 transition cursor-pointer shadow-sm" title="تسجيل خروج الإدارة">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
-          <span data-i18n="logoutBtn">تسجيل خروج</span>
-        </button>
-        <button id="resetDemoBtn" onclick="resetDemoData()" class="hidden text-stone-400 hover:text-white transition text-xs underline cursor-pointer" title="استعادة الأخبار الافتراضية" data-i18n="resetDemo">
-          استعادة البيانات التجريبية
-        </button>
+        <div id="headerMenuContainer" class="relative">
+          <button id="headerMenuBtn" type="button" onclick="toggleHeaderMenu(event)" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border border-stone-700 bg-stone-800 text-stone-100 hover:bg-stone-700 transition cursor-pointer" aria-expanded="false" aria-haspopup="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5 text-gold" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            <span data-i18n="menuBtn">القائمة</span>
+          </button>
+          <div id="headerDropdownMenu" class="hidden absolute left-0 mt-2 w-52 bg-white text-ink rounded-xl shadow-xl border border-stone-200 p-1.5 z-50 space-y-1">
+            <button id="headerPublishBtn" type="button" onclick="closeHeaderMenu(); openPublishModal()" class="hidden w-full text-start px-3 py-2 rounded-lg text-xs font-bold bg-editorial hover:bg-red-900 text-white transition items-center gap-2 cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/></svg>
+              <span data-i18n="publishBtn">انشر خبر أو مناسبة</span>
+            </button>
+            <button id="langToggleBtn" type="button" onclick="closeHeaderMenu(); toggleLanguage()" class="w-full text-start px-3 py-2 rounded-lg text-xs font-bold text-ink hover:bg-stone-100 transition inline-flex items-center gap-2 cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5 text-editorial" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              <span id="langToggleLabel">English</span>
+            </button>
+            <button id="resetDemoBtn" type="button" onclick="closeHeaderMenu(); resetDemoData()" class="hidden w-full text-start px-3 py-2 rounded-lg text-xs font-semibold text-stone-600 hover:bg-stone-100 hover:text-ink transition items-center gap-2 cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              <span data-i18n="resetDemo">استعادة البيانات التجريبية</span>
+            </button>
+            <button id="adminLogoutBtn" type="button" onclick="closeHeaderMenu(); handleAdminLogout()" class="hidden w-full text-start px-3 py-2 rounded-lg text-xs font-bold text-red-600 hover:bg-red-50 transition items-center gap-2 cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+              <span data-i18n="logoutBtn">تسجيل خروج</span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -207,13 +220,8 @@
           </p>
         </div>
 
-        <!-- Left Side Action Buttons -->
-        <div class="order-3 flex flex-wrap items-center justify-center md:justify-end gap-2.5">
-          <button id="headerPublishBtn" onclick="openPublishModal()" class="hidden bg-editorial hover:bg-red-900 text-white font-bold px-5 py-3 rounded-xl shadow-md hover:shadow-lg transition items-center gap-2.5 text-sm sm:text-base cursor-pointer">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/></svg>
-            <span data-i18n="publishBtn">انشر خبر أو مناسبة</span>
-          </button>
-        </div>
+        <!-- Left Side Spacer for Balanced 3-Col Masthead -->
+        <div class="order-3 hidden md:block"></div>
       </div>
 
       <!-- Breaking News / Latest Celebrations Ticker -->
@@ -435,7 +443,7 @@
       <div class="bg-white w-full max-w-3xl max-h-[92vh] rounded-2xl shadow-2xl overflow-hidden border border-stone-200 relative my-2 flex flex-col">
         
         <!-- Sticky Top Modal Bar -->
-        <div class="sticky top-0 z-20 bg-[#1a1a1a] text-white px-4 py-3 flex items-center justify-between gap-2 shrink-0 border-b border-stone-800">
+        <div id="articleModalTopBar" class="sticky top-0 z-20 bg-[#1a1a1a] text-white px-4 py-3 flex items-center justify-between gap-2 shrink-0 border-b border-stone-800">
           <div class="flex items-center gap-2 min-w-0">
             <span id="modalCategory" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-editorial text-white shrink-0">تصنيف</span>
             <span id="modalDate" dir="ltr" class="text-xs text-stone-300 font-mono tabular-nums truncate">التاريخ</span>
@@ -1137,6 +1145,7 @@
         archiveTagline: 'العدد الأرشيفي الشامل • ذاكرة مركز جذور التعليمي',
         resetDemo: 'استعادة البيانات التجريبية',
         logoutBtn: 'تسجيل خروج',
+        menuBtn: 'القائمة',
         installAppBtn: 'تثبيت التطبيق',
         adminLoginLink: 'دخول الإدارة',
         adminLoginTitle: 'دخول الإدارة',
@@ -1237,6 +1246,7 @@
         archiveTagline: 'Comprehensive Archive Edition • Educational Memory',
         resetDemo: 'Restore Demo Data',
         logoutBtn: 'Sign Out',
+        menuBtn: 'Menu',
         installAppBtn: 'Install App',
         adminLoginLink: 'Admin Login',
         adminLoginTitle: 'Admin Login',
@@ -1394,6 +1404,41 @@
         pendingTranslations.delete(text);
       }
     }
+
+    function toggleHeaderMenu(e) {
+      if (e) e.stopPropagation();
+      const menu = document.getElementById('headerDropdownMenu');
+      const btn = document.getElementById('headerMenuBtn');
+      if (!menu) return;
+      const isHidden = menu.classList.contains('hidden');
+      if (isHidden) {
+        if (currentLang === 'en') {
+          menu.classList.remove('left-0');
+          menu.classList.add('right-0');
+        } else {
+          menu.classList.remove('right-0');
+          menu.classList.add('left-0');
+        }
+        menu.classList.remove('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+      } else {
+        closeHeaderMenu();
+      }
+    }
+
+    function closeHeaderMenu() {
+      const menu = document.getElementById('headerDropdownMenu');
+      const btn = document.getElementById('headerMenuBtn');
+      if (menu) menu.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    document.addEventListener('click', (e) => {
+      const container = document.getElementById('headerMenuContainer');
+      if (container && !container.contains(e.target)) {
+        closeHeaderMenu();
+      }
+    });
 
     function toggleLanguage() {
       currentLang = currentLang === 'ar' ? 'en' : 'ar';
@@ -1731,7 +1776,7 @@
 
       if (logoutBtn) {
         logoutBtn.classList.toggle('hidden', !isAdminMode);
-        logoutBtn.classList.toggle('inline-flex', isAdminMode);
+        logoutBtn.classList.toggle('flex', isAdminMode);
       }
       if (footerLoginBtn) footerLoginBtn.classList.toggle('hidden', isAdminMode);
       if (headerPub) {
@@ -1742,7 +1787,10 @@
       if (promoCard) promoCard.classList.toggle('hidden', !isAdminMode);
       if (footerPub) footerPub.classList.toggle('hidden', !isAdminMode);
       if (attAdminWrap) attAdminWrap.classList.toggle('hidden', !isAdminMode);
-      if (resetDemoBtn) resetDemoBtn.classList.toggle('hidden', !isAdminMode);
+      if (resetDemoBtn) {
+        resetDemoBtn.classList.toggle('hidden', !isAdminMode);
+        resetDemoBtn.classList.toggle('flex', isAdminMode);
+      }
       if (modalEditBtn) {
         modalEditBtn.classList.toggle('hidden', !isAdminMode);
         modalEditBtn.classList.toggle('inline-flex', isAdminMode);
@@ -2488,6 +2536,8 @@
       if (!art) return;
       editArticleImagesMap[art.id] = [...getArticleImages(art)];
       editVideoCoverMap[art.id] = art.videoCover || '';
+      const topBar = document.getElementById('articleModalTopBar');
+      if (topBar) topBar.classList.add('hidden');
       const editBody = document.getElementById('modalEditBody');
       editBody.innerHTML = renderInlineArticleEditForm(art, false);
       editBody.classList.remove('hidden');
@@ -2496,6 +2546,8 @@
 
     function cancelEditArticle() {
       editingArticleId = null;
+      const topBar = document.getElementById('articleModalTopBar');
+      if (topBar) topBar.classList.remove('hidden');
       const editBody = document.getElementById('modalEditBody');
       const viewBody = document.getElementById('modalViewBody');
       if (editBody) {
@@ -2664,6 +2716,8 @@
       if (!art) return;
 
       activeArticleId = id;
+      const topBar = document.getElementById('articleModalTopBar');
+      if (topBar) topBar.classList.remove('hidden');
       document.getElementById('modalEditBody').classList.add('hidden');
       document.getElementById('modalEditBody').innerHTML = '';
       document.getElementById('modalViewBody').classList.remove('hidden');
@@ -3126,6 +3180,7 @@
     }
 
     function openPublishModal() {
+      closeArticleModal();
       document.getElementById('pubDate').value = new Date().toISOString().split('T')[0];
       clearPublishImage();
       clearPublishVideoCover();
