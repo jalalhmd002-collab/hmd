@@ -107,6 +107,38 @@
     .modal-backdrop {
       transition: opacity 0.25s ease;
     }
+
+    /* Study Attachments POS-inspired 12px scrollbar & uniform 34x34px action buttons */
+    #attachmentsList {
+      scrollbar-width: auto;
+      scrollbar-color: #a8a29e #f5f5f4;
+    }
+
+    #attachmentsList::-webkit-scrollbar {
+      width: 12px;
+    }
+
+    #attachmentsList::-webkit-scrollbar-track {
+      background: #f5f5f4;
+      border-radius: 9999px;
+    }
+
+    #attachmentsList::-webkit-scrollbar-thumb {
+      background-color: #a8a29e;
+      border-radius: 9999px;
+      border: 2px solid #f5f5f4;
+    }
+
+    #attachmentsList::-webkit-scrollbar-thumb:hover {
+      background-color: #78716c;
+    }
+
+    .att-action-btn {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      min-height: 34px;
+    }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-editorial selection:text-white">
@@ -398,37 +430,37 @@
   <!-- ========================================================= -->
   <!-- MODAL 1: READ FULL ARTICLE & CONGRATULATIONS (قراءة الخبر) -->
   <!-- ========================================================= -->
-  <div id="articleModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+  <div id="articleModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
     <div class="min-h-full flex items-center justify-center">
-      <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden border border-stone-200 relative my-4">
+      <div class="bg-white w-full max-w-3xl max-h-[92vh] rounded-2xl shadow-2xl overflow-hidden border border-stone-200 relative my-2 flex flex-col">
         
-        <!-- Top Modal Bar -->
-        <div class="flex items-center justify-between px-5 py-3.5 bg-stone-50 border-b border-stone-200">
-          <div class="flex items-center gap-2">
-            <span id="modalCategory" class="text-xs font-bold px-3 py-1 rounded-full bg-editorial text-white">تصنيف</span>
-            <span id="modalDate" class="text-xs text-stone-500 font-medium">التاريخ</span>
+        <!-- Sticky Top Modal Bar -->
+        <div class="sticky top-0 z-20 bg-[#1a1a1a] text-white px-4 py-3 flex items-center justify-between gap-2 shrink-0 border-b border-stone-800">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="modalCategory" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-editorial text-white shrink-0">تصنيف</span>
+            <span id="modalDate" dir="ltr" class="text-xs text-stone-300 font-mono tabular-nums truncate">التاريخ</span>
           </div>
-          <div class="flex items-center gap-2">
-            <button id="modalEditBtn" onclick="openModalArticleEdit()" class="hidden text-xs font-bold px-3 py-1.5 rounded-lg border border-stone-300 hover:bg-stone-100 text-ink transition items-center gap-1.5 cursor-pointer" title="تعديل">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="modalEditBtn" onclick="openModalArticleEdit()" class="hidden text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 transition items-center gap-1 cursor-pointer" title="تعديل">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
               <span data-i18n="editBtn">تعديل</span>
             </button>
-            <button id="modalPinBtn" onclick="toggleFeaturedCurrent()"  class="hidden text-xs font-bold px-3 py-1.5 rounded-lg border border-stone-300 hover:bg-stone-100 transition items-center gap-1.5 cursor-pointer" title="تعيين كخبر رئيسي">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4 text-gold" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <span>تثبيت كخبر رئيسي</span>
+            <button id="modalPinBtn" onclick="toggleFeaturedCurrent()" class="hidden text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 transition items-center gap-1 cursor-pointer" title="تثبيت">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5 text-gold" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span>تثبيت</span>
             </button>
-            <button id="modalDeleteBtn" onclick="requestDeleteCurrent()" class="hidden text-xs font-bold px-3 py-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 transition cursor-pointer" title="حذف الخبر">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+            <button id="modalDeleteBtn" onclick="requestDeleteCurrent()" class="hidden text-xs font-bold px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-red-600 text-red-200 hover:text-white border border-red-400/30 transition cursor-pointer" title="حذف الخبر" aria-label="حذف الخبر">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
             </button>
-            <button onclick="closeArticleModal()" class="px-3 py-1.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-ink text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            <button onclick="closeArticleModal()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
               <span data-i18n="closeBtn">إغلاق</span>
             </button>
           </div>
         </div>
 
         <!-- Delete Confirmation Inline Banner (Replaces confirm()) -->
-        <div id="deleteConfirmBanner" class="hidden bg-red-50 border-b border-red-200 px-5 py-3 flex items-center justify-between gap-3">
+        <div id="deleteConfirmBanner" class="hidden bg-red-50 border-b border-red-200 px-5 py-3 flex items-center justify-between gap-3 shrink-0">
           <span class="text-sm font-bold text-red-800">هل أنت متأكد من حذف هذا الخبر نهائياً من الأرشيف؟</span>
           <div class="flex items-center gap-2">
             <button onclick="confirmDeleteCurrent()" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">نعم، احذف</button>
@@ -437,7 +469,8 @@
         </div>
 
         <!-- Article Body -->
-        <div id="modalEditBody" class="hidden p-5 sm:p-8"></div>
+        <div class="overflow-y-auto flex-1">
+        <div id="modalEditBody" class="hidden p-4 sm:p-6"></div>
         <div id="modalViewBody" class="p-5 sm:p-8">
           <h2 id="modalTitle" class="font-sans text-2xl sm:text-4xl font-bold text-ink leading-snug mb-4">
             عنوان الخبر
@@ -524,6 +557,7 @@
           </div>
 
         </div>
+        </div>
       </div>
     </div>
   </div>
@@ -531,40 +565,40 @@
   <!-- ========================================================= -->
   <!-- MODAL 2: PUBLISH NEW EVENT / NEWS (نشر خبر أو مناسبة)     -->
   <!-- ========================================================= -->
-  <div id="publishModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+  <div id="publishModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
     <div class="min-h-full flex items-center justify-center">
-      <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden border border-stone-200 my-4">
+      <div class="bg-white w-full max-w-2xl max-h-[92vh] rounded-2xl shadow-2xl overflow-hidden border border-stone-200 my-2 flex flex-col">
         
-        <!-- Header -->
-        <div class="bg-ink text-white px-6 py-4 flex items-center justify-between">
-          <div class="flex items-center gap-2.5">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-5 h-5 text-gold" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
-            <h2 class="font-sans text-xl sm:text-2xl font-bold" data-i18n="pubModalTitle">نشر خبر أو مناسبة جديدة</h2>
+        <!-- Sticky Top Header -->
+        <div class="sticky top-0 z-20 bg-[#1a1a1a] text-white px-4 py-3 flex items-center justify-between shrink-0 border-b border-stone-800">
+          <div class="flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4 text-gold" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+            <h2 class="font-sans text-base sm:text-lg font-bold" data-i18n="pubModalTitle">نشر خبر أو مناسبة جديدة</h2>
           </div>
-          <button onclick="closePublishModal()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          <button type="button" onclick="closePublishModal()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
             <span data-i18n="closeBtn">إغلاق</span>
           </button>
         </div>
 
-        <!-- Form -->
-        <form onsubmit="handlePublishSubmit(event)" class="p-6 space-y-4">
+        <!-- Compact POS-Inspired Form -->
+        <form onsubmit="handlePublishSubmit(event)" class="p-4 sm:p-5 space-y-3 overflow-y-auto flex-1">
           
-          <div>
-            <label class="block text-sm font-bold text-ink mb-1">عنوان الخبر أو المناسبة *</label>
-            <input 
-              type="text" 
-              id="pubTitle" 
-              required 
-              placeholder="مثال: حفل تخرج الدكتور طارق من كلية الطب بتفوق" 
-              class="w-full border border-stone-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-editorial"
-            />
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Row 1: Title + Category -->
+          <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-sm font-bold text-ink mb-1">تصنيف المناسبة *</label>
-              <select id="pubCategory" class="w-full border border-stone-300 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-editorial">
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">عنوان الخبر أو المناسبة *</label>
+              <input 
+                type="text" 
+                id="pubTitle" 
+                required 
+                placeholder="مثال: حفل تخرج أو درس جديد" 
+                class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-editorial"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">تصنيف المناسبة *</label>
+              <select id="pubCategory" class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-editorial">
                 <option value="دروس وشروحات">دروس وشروحات</option>
                 <option value="إنجازات">إنجازات</option>
                 <option value="أخبار وإعلانات تعليمية">أخبار وإعلانات تعليمية</option>
@@ -572,126 +606,122 @@
                 <option value="طلاب جذور">طلاب جذور</option>
               </select>
             </div>
+          </div>
+
+          <!-- Row 2: Date (English numerals) + Author -->
+          <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-sm font-bold text-ink mb-1">تاريخ الحدث *</label>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">تاريخ الحدث *</label>
               <input 
                 type="date" 
                 id="pubDate" 
+                lang="en"
+                dir="ltr"
                 required 
-                class="w-full border border-stone-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-editorial"
+                class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-editorial"
               />
             </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-sm font-bold text-ink mb-1">اسم الناشر / المراسل *</label>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">اسم الناشر / المراسل *</label>
               <input 
                 type="text" 
                 id="pubAuthor" 
                 required 
                 placeholder="مثال: خالد العلي" 
-                class="w-full border border-stone-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-editorial"
+                class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-editorial"
               />
             </div>
+          </div>
+
+          <!-- Row 3: Location + News Photos Uploader -->
+          <div class="grid grid-cols-2 gap-2 items-start">
             <div>
-              <label class="block text-sm font-bold text-ink mb-1">مكان المناسبة</label>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">المكان</label>
               <input 
                 type="text" 
                 id="pubLocation" 
-                placeholder="مثال: قاعة الندى / ديوان العائلة" 
-                class="w-full border border-stone-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-editorial"
+                placeholder="مثال: قاعة المركز" 
+                class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-editorial"
               />
             </div>
-          </div>
-
-          <!-- Image Selection (Up to 6 Local Auto-Compressed Images or Quick Presets) -->
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label class="block text-sm font-bold text-ink">صور المناسبة (حتى 6 صور - اختياري)</label>
-              <span id="pubPhotosCounter" class="text-xs font-bold text-editorial">0 / 6 صور</span>
-            </div>
-            <input
-              type="file"
-              id="pubImageFile"
-              accept="image/*"
-              multiple
-              onchange="handlePublishImageUpload(event)"
-              class="hidden"
-            />
-            <div class="flex flex-wrap items-center gap-3 mb-2">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-[11px] font-bold text-stone-600">صور الخبر (حتى 6 صور)</label>
+                <span id="pubPhotosCounter" class="text-[10px] font-bold text-editorial">0 / 6 صور</span>
+              </div>
+              <input
+                type="file"
+                id="pubImageFile"
+                accept="image/*"
+                multiple
+                onchange="handlePublishImageUpload(event)"
+                class="hidden"
+              />
               <button
                 type="button"
                 onclick="document.getElementById('pubImageFile').click()"
-                class="bg-stone-100 hover:bg-stone-200 text-ink border border-stone-300 font-bold px-4 py-2.5 rounded-xl text-sm transition inline-flex items-center gap-2 cursor-pointer"
+                class="w-full bg-stone-50 hover:bg-stone-100 text-ink border border-stone-300 font-bold px-2.5 py-1.5 rounded-lg text-xs transition inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
-                <span>رفع صور من الجهاز (حتى 6)</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                <span>رفع صور (حتى 6)</span>
               </button>
-              <span class="text-xs text-stone-500">يتم ضغطها تلقائياً</span>
-            </div>
-            <div id="pubImagesPreviewGrid" class="hidden grid grid-cols-3 sm:grid-cols-6 gap-2.5 mb-2.5"></div>
-            <div class="flex flex-wrap items-center gap-2 text-xs">
-              <span class="text-stone-500 font-semibold">أو اختر غلافاً جاهزاً:</span>
-              <button type="button" onclick="setPresetImage('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80')" class="bg-stone-100 hover:bg-stone-200 px-2.5 py-1 rounded-lg border border-stone-300 cursor-pointer">حفل زفاف</button>
-              <button type="button" onclick="setPresetImage('https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=900&q=80')" class="bg-stone-100 hover:bg-stone-200 px-2.5 py-1 rounded-lg border border-stone-300 cursor-pointer">مولود جديد</button>
-              <button type="button" onclick="setPresetImage('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80')" class="bg-stone-100 hover:bg-stone-200 px-2.5 py-1 rounded-lg border border-stone-300 cursor-pointer">تخرج</button>
-              <button type="button" onclick="setPresetImage('https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=80')" class="bg-stone-100 hover:bg-stone-200 px-2.5 py-1 rounded-lg border border-stone-300 cursor-pointer">أخبار منوعة</button>
             </div>
           </div>
+          <div id="pubImagesPreviewGrid" class="hidden grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
 
-          <div>
-            <label class="block text-sm font-bold text-ink mb-1">رابط فيديو أو ملف (يوتيوب، فيسبوك، أو Google Drive) — اختياري</label>
-            <input
-              type="url"
-              id="pubVideoUrl"
-              oninput="togglePublishVideoCoverField()"
-              placeholder="https://www.youtube.com/watch?v=... أو رابط فيسبوك أو Google Drive"
-              class="w-full border border-stone-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-editorial"
-            />
-          </div>
-
-          <div id="pubVideoCoverWrap" class="hidden bg-stone-50 border border-stone-200 rounded-xl p-3.5 space-y-2">
-            <label class="block text-xs font-bold text-ink">صورة غلاف للفيديو (اختياري)</label>
-            <input type="file" id="pubVideoCoverFile" accept="image/*" onchange="handlePublishVideoCoverUpload(event)" class="hidden" />
-            <div class="flex items-center gap-3">
-              <button type="button" onclick="document.getElementById('pubVideoCoverFile').click()" class="bg-white hover:bg-stone-100 text-ink border border-stone-300 font-bold px-3.5 py-2 rounded-xl text-xs inline-flex items-center gap-1.5 cursor-pointer">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
-                <span>رفع صورة غلاف للفيديو</span>
-              </button>
-              <div id="pubVideoCoverPreviewBox" class="hidden relative rounded-lg overflow-hidden border border-stone-200 w-20 h-14 bg-stone-100 shrink-0">
-                <img id="pubVideoCoverPreview" src="" alt="غلاف الفيديو" class="w-full h-full object-cover" />
-                <button type="button" onclick="clearPublishVideoCover()" class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-ink/80 hover:bg-red-600 text-white flex items-center justify-center cursor-pointer" title="إزالة">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          <!-- Row 4: Video/File URL + Video Thumbnail Uploader -->
+          <div class="grid grid-cols-2 gap-2 items-start">
+            <div>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">رابط فيديو أو ملف</label>
+              <input
+                type="url"
+                id="pubVideoUrl"
+                placeholder="YouTube / Facebook / Google Drive"
+                class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-editorial"
+              />
+            </div>
+            <div id="pubVideoCoverWrap">
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">صورة غلاف للفيديو (اختياري)</label>
+              <input type="file" id="pubVideoCoverFile" accept="image/*" onchange="handlePublishVideoCoverUpload(event)" class="hidden" />
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="document.getElementById('pubVideoCoverFile').click()" class="flex-1 bg-stone-50 hover:bg-stone-100 text-ink border border-stone-300 font-bold px-2.5 py-1.5 rounded-lg text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                  <span>رفع غلاف</span>
                 </button>
+                <div id="pubVideoCoverPreviewBox" class="hidden relative rounded-lg overflow-hidden border border-stone-200 w-12 h-8 bg-stone-100 shrink-0">
+                  <img id="pubVideoCoverPreview" src="" alt="غلاف الفيديو" class="w-full h-full object-cover" />
+                  <button type="button" onclick="clearPublishVideoCover()" class="absolute top-0.5 left-0.5 w-3.5 h-3.5 rounded-full bg-ink/80 hover:bg-red-600 text-white flex items-center justify-center cursor-pointer" title="إزالة">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-2.5 h-2.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
 
           <div>
-            <label class="block text-sm font-bold text-ink mb-1">تفاصيل الخبر والقصة *</label>
+            <label class="block text-[11px] font-bold text-stone-600 mb-1">تفاصيل الخبر والقصة *</label>
             <textarea 
               id="pubContent" 
-              rows="4" 
+              rows="3" 
               required 
               placeholder="اكتب تفاصيل الحدث، أسماء الحضور، وأجمل اللحظات لتبقى موثقة في الأرشيف..." 
-              class="w-full border border-stone-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-editorial"
+              class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-editorial"
             ></textarea>
           </div>
 
-          <div class="flex items-center gap-2 bg-stone-50 p-3 rounded-xl border border-stone-200">
+          <div class="flex items-center gap-2 bg-stone-50 px-3 py-2 rounded-lg border border-stone-200">
             <input type="checkbox" id="pubFeatured" class="w-4 h-4 accent-editorial rounded">
-            <label for="pubFeatured" class="text-sm font-semibold text-ink cursor-pointer">
+            <label for="pubFeatured" class="text-xs font-semibold text-ink cursor-pointer">
               تعيين كـ "الخبر الرئيسي" في أعلى الصفحة الأولى
             </label>
           </div>
 
-          <div class="flex items-center justify-end gap-3 pt-2 border-t border-stone-200">
-            <button type="button" onclick="closePublishModal()" class="px-5 py-2.5 rounded-xl border border-stone-300 text-stone-700 font-bold text-sm hover:bg-stone-100 transition">
-              إلغاء
+          <div class="flex items-center justify-end gap-2 pt-2 border-t border-stone-200">
+            <button type="button" onclick="closePublishModal()" class="px-4 py-1.5 rounded-lg border border-stone-300 text-stone-700 font-bold text-xs hover:bg-stone-100 transition cursor-pointer" data-i18n="closeBtn">
+              إغلاق
             </button>
-            <button type="submit" class="bg-editorial hover:bg-red-900 text-white font-bold px-6 py-2.5 rounded-xl text-sm shadow transition flex items-center gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
+            <button type="submit" class="bg-editorial hover:bg-red-900 text-white font-bold px-5 py-1.5 rounded-lg text-xs shadow transition flex items-center gap-1.5 cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
               <span>نشر في الصحيفة</span>
             </button>
           </div>
@@ -737,81 +767,90 @@
   <!-- ========================================================= -->
   <div id="attachmentsModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
     <div class="min-h-full flex items-center justify-center">
-      <div class="bg-white w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden border border-stone-200 my-4">
+      <div class="bg-white w-full max-w-4xl max-h-[92vh] rounded-2xl shadow-2xl overflow-hidden border border-stone-200 my-2 flex flex-col">
         
-        <!-- Header -->
-        <div class="bg-ink text-white px-5 py-4 flex items-center justify-between">
-          <h3 class="font-sans text-lg sm:text-xl font-bold flex items-center gap-2.5">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
+        <!-- Sticky Top Header -->
+        <div class="sticky top-0 z-20 bg-ink text-white px-4 sm:px-5 py-3.5 flex items-center justify-between shrink-0 border-b border-stone-800">
+          <h3 class="font-sans text-base sm:text-lg font-bold flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4 text-gold" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
             <span data-i18n="studyAttachmentsTitle">المرفقات الدراسية</span>
           </h3>
-          <button onclick="closeAttachmentsModal()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          <button onclick="closeAttachmentsModal()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
             <span data-i18n="closeBtn">إغلاق</span>
           </button>
         </div>
 
-        <div class="p-5 sm:p-6 space-y-5">
+        <div class="p-4 sm:p-5 space-y-3.5 overflow-y-auto flex-1">
 
-          <!-- Admin-Only Horizontal Add/Edit Row -->
-          <div id="attAdminFormWrap" class="hidden bg-stone-50 border border-stone-200 rounded-2xl p-4">
-            <div class="flex items-center justify-between gap-2 mb-3">
+          <!-- Admin-Only Compact Double-Row Add/Edit Form -->
+          <div id="attAdminFormWrap" class="hidden bg-stone-50 border border-stone-200 rounded-xl p-3.5">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
               <h4 class="text-xs font-bold text-editorial flex items-center gap-1.5">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
                 <span id="attFormHeadingText" data-i18n="addAttachmentHeading">إضافة مرفق دراسي جديد (Google Drive)</span>
               </h4>
-              <button type="button" id="attCancelEditBtn" onclick="cancelAttachmentEdit()" class="hidden text-xs font-bold text-stone-600 hover:text-ink bg-white border border-stone-300 px-2.5 py-1 rounded-lg inline-flex items-center gap-1 cursor-pointer">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              <button type="button" id="attCancelEditBtn" onclick="cancelAttachmentEdit()" class="hidden text-[11px] font-bold text-stone-600 hover:text-ink bg-white border border-stone-300 px-2.5 py-1 rounded-lg inline-flex items-center gap-1 cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3 h-3" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                 <span data-i18n="attCancelBtn">إلغاء التعديل</span>
               </button>
             </div>
-            <form onsubmit="handleAddAttachment(event)" class="flex flex-col lg:flex-row items-stretch lg:items-end gap-2.5">
+            <form onsubmit="handleAddAttachment(event)" class="space-y-2">
               <input type="hidden" id="attEditId" value="" />
-              <div class="lg:w-32">
-                <label class="block text-[11px] font-bold text-stone-600 mb-1" data-i18n="attTypeLabel">النوع *</label>
-                <select id="attTypeInput" class="w-full bg-white border border-stone-300 rounded-xl px-2.5 py-2 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-editorial">
-                  <option value="lesson" data-i18n="attTypeLesson">درس / ملخص</option>
-                  <option value="exam" data-i18n="attTypeExam">اختبار إلكتروني</option>
-                </select>
+              <!-- Row 1: Type + Grade -->
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-stone-600 mb-1" data-i18n="attTypeLabel">النوع *</label>
+                  <select id="attTypeInput" class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-editorial">
+                    <option value="lesson" data-i18n="attTypeLesson">درس / ملخص</option>
+                    <option value="exam" data-i18n="attTypeExam">اختبار إلكتروني</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-stone-600 mb-1" data-i18n="attGradeLabel">اسم الصف *</label>
+                  <input type="text" id="attGradeInput" required placeholder="مثال: الصف العاشر" class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-editorial" />
+                </div>
               </div>
-              <div class="lg:w-32">
-                <label class="block text-[11px] font-bold text-stone-600 mb-1" data-i18n="attGradeLabel">اسم الصف *</label>
-                <input type="text" id="attGradeInput" required placeholder="مثال: الصف العاشر" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-editorial" />
+              <!-- Row 2: Teacher + Description -->
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-stone-600 mb-1" data-i18n="attTeacherLabel">اسم المدرس *</label>
+                  <input type="text" id="attTeacherInput" required placeholder="مثال: أ. سامر الحسن" class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-editorial" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-stone-600 mb-1" data-i18n="attDescLabel">وصف المرفق *</label>
+                  <input type="text" id="attDescInput" required placeholder="مثال: ملخص الوحدة الأولى" data-i18n-placeholder="attDescPlaceholder" class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-editorial" />
+                </div>
               </div>
-              <div class="lg:w-36">
-                <label class="block text-[11px] font-bold text-stone-600 mb-1" data-i18n="attTeacherLabel">اسم المدرس *</label>
-                <input type="text" id="attTeacherInput" required placeholder="مثال: أ. سامر الحسن" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-editorial" />
+              <!-- Row 3: URL + Inline Add Button -->
+              <div class="flex flex-row items-end gap-2">
+                <div class="flex-1 min-w-0">
+                  <label class="block text-[11px] font-bold text-stone-600 mb-1" data-i18n="attDriveUrlLabel">رابط Google Drive أو Forms *</label>
+                  <input type="url" id="attDriveUrlInput" required placeholder="https://drive.google.com/... أو رابط Google Forms" class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-editorial" />
+                </div>
+                <button type="submit" class="bg-editorial hover:bg-red-900 text-white font-bold px-3.5 py-1.5 rounded-lg text-xs transition inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer h-[32px]">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                  <span id="attSubmitBtnText" data-i18n="attAddBtn">إضافة</span>
+                </button>
               </div>
-              <div class="lg:w-44">
-                <label class="block text-[11px] font-bold text-stone-600 mb-1" data-i18n="attDescLabel">وصف المرفق *</label>
-                <input type="text" id="attDescInput" required placeholder="مثال: ملخص الوحدة الأولى" data-i18n-placeholder="attDescPlaceholder" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-editorial" />
-              </div>
-              <div class="flex-1">
-                <label class="block text-[11px] font-bold text-stone-600 mb-1" data-i18n="attDriveUrlLabel">رابط Google Drive أو Forms *</label>
-                <input type="url" id="attDriveUrlInput" required placeholder="https://drive.google.com/... أو رابط Google Forms" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-editorial" />
-              </div>
-              <button type="submit" class="bg-editorial hover:bg-red-900 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-                <span id="attSubmitBtnText" data-i18n="attAddBtn">إضافة</span>
-              </button>
             </form>
           </div>
 
           <!-- Visitor / Shared Filter Bar (Grade & Teacher) -->
-          <div class="flex flex-wrap items-center justify-between gap-3 bg-paper border border-stone-200 rounded-2xl p-3.5">
-            <div class="flex flex-wrap items-center gap-2.5 flex-1">
-              <select id="attFilterGrade" onchange="renderAttachmentsList()" class="bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-editorial">
+          <div class="flex flex-wrap items-center justify-between gap-2.5 bg-paper border border-stone-200 rounded-xl px-3 py-2.5">
+            <div class="flex flex-wrap items-center gap-2 flex-1">
+              <select id="attFilterGrade" onchange="renderAttachmentsList()" class="bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-editorial">
                 <option value="الكل">كل الصفوف</option>
               </select>
-              <select id="attFilterTeacher" onchange="renderAttachmentsList()" class="bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-editorial">
+              <select id="attFilterTeacher" onchange="renderAttachmentsList()" class="bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-editorial">
                 <option value="الكل">كل المدرسين</option>
               </select>
             </div>
-            <span id="attCountBadge" class="text-xs font-bold bg-stone-200 text-stone-700 px-3 py-1 rounded-full">0 مرفق</span>
+            <span id="attCountBadge" class="text-[11px] font-bold bg-stone-200 text-stone-700 px-2.5 py-1 rounded-full">0 مرفق</span>
           </div>
 
-          <!-- Attachments List -->
-          <div id="attachmentsList" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[45vh] overflow-y-auto pr-1">
+          <!-- Attachments Scrollable List (12px scrollbar) -->
+          <div id="attachmentsList" class="flex flex-col gap-2 max-h-[46vh] overflow-y-auto pl-1">
             <!-- Populated via JS -->
           </div>
 
@@ -826,8 +865,19 @@
   <div id="attachmentPreviewModal" class="fixed inset-0 z-[60] hidden bg-black/85 backdrop-blur-sm flex flex-col">
     <div class="bg-ink text-white px-4 sm:px-6 py-3 flex items-center justify-between gap-3 border-b border-stone-700 shrink-0">
       <span id="attPreviewTitle" class="font-bold text-xs sm:text-sm truncate">معاينة الملف</span>
-      <div class="flex items-center gap-3 shrink-0">
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
         <a id="attPreviewExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="text-gold hover:underline text-xs font-semibold" data-i18n="attOpenExternal">فتح في نافذة جديدة</a>
+        <div id="attPreviewAdminActions" class="hidden items-center gap-1.5">
+          <button type="button" onclick="editActivePreviewAttachment()" class="att-action-btn rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center justify-center transition cursor-pointer" title="تعديل" aria-label="تعديل">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+          </button>
+          <button type="button" id="attPreviewHideBtn" onclick="toggleActivePreviewAttachmentHidden()" class="att-action-btn rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center justify-center transition cursor-pointer" title="إخفاء عن الزوار" aria-label="إخفاء عن الزوار">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+          </button>
+          <button type="button" onclick="deleteActivePreviewAttachment()" class="att-action-btn rounded-lg bg-white/10 hover:bg-red-600 text-red-200 hover:text-white border border-red-400/40 flex items-center justify-center transition cursor-pointer" title="حذف" aria-label="حذف">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+          </button>
+        </div>
         <button type="button" onclick="closeAttachmentPreview()" class="bg-white/10 hover:bg-white/20 text-white rounded-xl px-3 py-1.5 text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           <span data-i18n="closeBtn">إغلاق</span>
@@ -1122,9 +1172,11 @@
         attAllGrades: 'كل الصفوف',
         attAllTeachers: 'كل المدرسين',
         attPreviewBtn: 'معاينة الملف',
+        attPreviewShort: 'معاينة',
         attOpenExternal: 'فتح في نافذة جديدة',
         attClosePreview: 'إغلاق المعاينة',
         closeBtn: 'إغلاق',
+        unpinBtn: 'إلغاء التثبيت',
         editBtn: 'تعديل',
         attEmpty: 'لا توجد مرفقات مطابقة للتصفية الحالية',
         attSingular: 'مرفق',
@@ -1220,9 +1272,11 @@
         attAllGrades: 'All Grades',
         attAllTeachers: 'All Teachers',
         attPreviewBtn: 'Preview File',
+        attPreviewShort: 'Preview',
         attOpenExternal: 'Open in New Tab',
         attClosePreview: 'Close Preview',
         closeBtn: 'Close',
+        unpinBtn: 'Unpin',
         editBtn: 'Edit',
         attEmpty: 'No study attachments match the current filter',
         attSingular: 'attachment',
@@ -2301,84 +2355,97 @@
         `<option value="${c}" ${art.category === c ? 'selected' : ''}>${c}</option>`
       ).join('');
       const wrapperCls = isFeaturedCard
-        ? 'bg-white rounded-2xl border-2 border-editorial/40 shadow-md p-6'
-        : 'bg-white rounded-2xl border-2 border-editorial/40 shadow-sm p-5 flex flex-col justify-between';
+        ? 'bg-white rounded-2xl border-2 border-editorial/40 shadow-md overflow-hidden'
+        : 'bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden flex flex-col';
 
       return `
         <div onclick="event.stopPropagation()" class="${wrapperCls}">
-          <div class="flex items-center justify-between border-b border-stone-200 pb-2.5 mb-3">
-            <span class="text-xs font-bold text-editorial inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg><span>تعديل الخبر</span></span>
-            <button type="button" onclick="cancelEditArticle()" class="text-stone-400 hover:text-ink p-1 cursor-pointer" title="إلغاء"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+          <!-- Sticky Top Header -->
+          <div class="sticky top-0 z-10 bg-[#1a1a1a] text-white px-4 py-3 flex items-center justify-between border-b border-stone-800">
+            <span class="text-xs sm:text-sm font-bold inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4 text-gold" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg><span>تعديل الخبر</span></span>
+            <button type="button" onclick="cancelEditArticle()" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              <span>${t('closeBtn')}</span>
+            </button>
           </div>
-          <form onsubmit="saveInlineArticle(event, '${art.id}')" class="space-y-3">
-            <div>
-              <label class="block text-xs font-bold text-stone-600 mb-1">العنوان</label>
-              <input type="text" id="edit-art-title-${art.id}" value="${escapeHtml(trText(art.title))}" required class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-editorial">
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <form onsubmit="saveInlineArticle(event, '${art.id}')" class="p-4 space-y-2.5">
+            <!-- Row 1: Title + Category -->
+            <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="block text-xs font-bold text-stone-600 mb-1">التصنيف</label>
-                <select id="edit-art-cat-${art.id}" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-editorial">${optionsHtml}</select>
+                <label class="block text-[11px] font-bold text-stone-600 mb-1">العنوان *</label>
+                <input type="text" id="edit-art-title-${art.id}" value="${escapeHtml(trText(art.title))}" required class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-editorial">
               </div>
               <div>
-                <label class="block text-xs font-bold text-stone-600 mb-1">التاريخ</label>
-                <input type="date" id="edit-art-date-${art.id}" value="${escapeHtml(art.date)}" required class="w-full border border-stone-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-editorial">
+                <label class="block text-[11px] font-bold text-stone-600 mb-1">التصنيف *</label>
+                <select id="edit-art-cat-${art.id}" class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-editorial">${optionsHtml}</select>
               </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Row 2: Date (English numerals) + Author -->
+            <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="block text-xs font-bold text-stone-600 mb-1">الكاتب</label>
-                <input type="text" id="edit-art-author-${art.id}" value="${escapeHtml(art.author)}" required class="w-full border border-stone-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-editorial">
+                <label class="block text-[11px] font-bold text-stone-600 mb-1">التاريخ *</label>
+                <input type="date" id="edit-art-date-${art.id}" lang="en" dir="ltr" value="${escapeHtml(art.date)}" required class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-editorial">
               </div>
               <div>
-                <label class="block text-xs font-bold text-stone-600 mb-1">المكان</label>
-                <input type="text" id="edit-art-loc-${art.id}" value="${escapeHtml(art.location || '')}" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-editorial">
+                <label class="block text-[11px] font-bold text-stone-600 mb-1">الكاتب *</label>
+                <input type="text" id="edit-art-author-${art.id}" value="${escapeHtml(art.author)}" required class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-editorial">
               </div>
             </div>
-            <div>
-              <div class="flex items-center justify-between mb-1">
-                <label class="block text-xs font-bold text-stone-600">صور الخبر (حتى 6 صور)</label>
-                <span id="edit-art-count-${art.id}" class="text-[11px] font-bold text-editorial">${getArticleImages(art).length} / 6 صور</span>
+            <!-- Row 3: Location + News Photos Uploader -->
+            <div class="grid grid-cols-2 gap-2 items-start">
+              <div>
+                <label class="block text-[11px] font-bold text-stone-600 mb-1">المكان</label>
+                <input type="text" id="edit-art-loc-${art.id}" value="${escapeHtml(art.location || '')}" class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-editorial">
               </div>
-              <input type="file" id="edit-art-file-${art.id}" accept="image/*" multiple onchange="handleEditImageUpload(event, '${art.id}')" class="hidden">
-              <button type="button" onclick="document.getElementById('edit-art-file-${art.id}').click()" class="bg-stone-100 hover:bg-stone-200 text-ink border border-stone-300 font-bold px-3 py-1.5 rounded-xl text-xs inline-flex items-center gap-1.5 cursor-pointer mb-2">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
-                <span>إضافة صور (حتى 6)</span>
-              </button>
-              <div id="edit-art-previews-${art.id}" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
-                ${getArticleImages(art).map((src, idx) => `
-                  <div class="relative rounded-lg overflow-hidden border border-stone-200 h-14 bg-stone-100">
-                    <img src="${src}" alt="" class="w-full h-full object-cover" />
-                    <button type="button" onclick="removeEditArticlePhoto('${art.id}', ${idx})" class="absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-ink/80 hover:bg-red-600 text-white flex items-center justify-center cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-3 h-3"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-stone-600 mb-1">رابط فيديو أو ملف (يوتيوب، فيسبوك، أو Google Drive)</label>
-              <input type="url" id="edit-art-video-${art.id}" value="${escapeHtml(art.videoUrl || '')}" oninput="toggleEditVideoCoverField('${art.id}')" placeholder="https://www.youtube.com/watch?v=... أو رابط فيسبوك أو Google Drive" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-editorial">
-            </div>
-            <div id="edit-art-videocover-wrap-${art.id}" class="${art.videoUrl ? '' : 'hidden'} bg-stone-50 border border-stone-200 rounded-xl p-2.5 space-y-1.5">
-              <label class="block text-[11px] font-bold text-stone-700">صورة غلاف للفيديو (اختياري)</label>
-              <input type="file" id="edit-art-videocover-file-${art.id}" accept="image/*" onchange="handleEditVideoCoverUpload(event, '${art.id}')" class="hidden">
-              <div class="flex items-center gap-2.5">
-                <button type="button" onclick="document.getElementById('edit-art-videocover-file-${art.id}').click()" class="bg-white hover:bg-stone-100 text-ink border border-stone-300 font-bold px-3 py-1.5 rounded-xl text-xs inline-flex items-center gap-1.5 cursor-pointer">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
-                  <span>رفع صورة غلاف للفيديو</span>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="block text-[11px] font-bold text-stone-600">صور الخبر (حتى 6 صور)</label>
+                  <span id="edit-art-count-${art.id}" class="text-[10px] font-bold text-editorial">${getArticleImages(art).length} / 6 صور</span>
+                </div>
+                <input type="file" id="edit-art-file-${art.id}" accept="image/*" multiple onchange="handleEditImageUpload(event, '${art.id}')" class="hidden">
+                <button type="button" onclick="document.getElementById('edit-art-file-${art.id}').click()" class="w-full bg-stone-50 hover:bg-stone-100 text-ink border border-stone-300 font-bold px-2.5 py-1.5 rounded-lg text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                  <span>إضافة صور (حتى 6)</span>
                 </button>
-                <div id="edit-art-videocover-box-${art.id}" class="${art.videoCover ? '' : 'hidden'} relative rounded-lg overflow-hidden border border-stone-200 w-16 h-11 bg-stone-100 shrink-0">
-                  <img id="edit-art-videocover-prev-${art.id}" src="${escapeHtml(art.videoCover || '')}" alt="" class="w-full h-full object-cover" />
-                  <button type="button" onclick="removeEditVideoCover('${art.id}')" class="absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-ink/80 hover:bg-red-600 text-white flex items-center justify-center cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+              </div>
+            </div>
+            <div id="edit-art-previews-${art.id}" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+              ${getArticleImages(art).map((src, idx) => `
+                <div class="relative rounded-lg overflow-hidden border border-stone-200 h-14 bg-stone-100">
+                  <img src="${src}" alt="" class="w-full h-full object-cover" />
+                  <button type="button" onclick="removeEditArticlePhoto('${art.id}', ${idx})" class="absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-ink/80 hover:bg-red-600 text-white flex items-center justify-center cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-3 h-3"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+                </div>
+              `).join('')}
+            </div>
+            <!-- Row 4: Video/File URL + Video Thumbnail Uploader -->
+            <div class="grid grid-cols-2 gap-2 items-start">
+              <div>
+                <label class="block text-[11px] font-bold text-stone-600 mb-1">رابط فيديو أو ملف</label>
+                <input type="url" id="edit-art-video-${art.id}" value="${escapeHtml(art.videoUrl || '')}" placeholder="YouTube / Facebook / Google Drive" class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-editorial">
+              </div>
+              <div id="edit-art-videocover-wrap-${art.id}">
+                <label class="block text-[11px] font-bold text-stone-600 mb-1">صورة غلاف للفيديو (اختياري)</label>
+                <input type="file" id="edit-art-videocover-file-${art.id}" accept="image/*" onchange="handleEditVideoCoverUpload(event, '${art.id}')" class="hidden">
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="document.getElementById('edit-art-videocover-file-${art.id}').click()" class="flex-1 bg-stone-50 hover:bg-stone-100 text-ink border border-stone-300 font-bold px-2.5 py-1.5 rounded-lg text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                    <span>رفع غلاف</span>
+                  </button>
+                  <div id="edit-art-videocover-box-${art.id}" class="${art.videoCover ? '' : 'hidden'} relative rounded-lg overflow-hidden border border-stone-200 w-12 h-8 bg-stone-100 shrink-0">
+                    <img id="edit-art-videocover-prev-${art.id}" src="${escapeHtml(art.videoCover || '')}" alt="" class="w-full h-full object-cover" />
+                    <button type="button" onclick="removeEditVideoCover('${art.id}')" class="absolute top-0.5 left-0.5 w-3.5 h-3.5 rounded-full bg-ink/80 hover:bg-red-600 text-white flex items-center justify-center cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="w-2.5 h-2.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+                  </div>
                 </div>
               </div>
             </div>
+            <!-- Compact Details Textarea -->
             <div>
-              <label class="block text-xs font-bold text-stone-600 mb-1">التفاصيل</label>
-              <textarea id="edit-art-content-${art.id}" rows="4" required class="w-full border border-stone-300 rounded-xl px-3 py-2 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-editorial">${escapeHtml(trText(art.content))}</textarea>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">التفاصيل *</label>
+              <textarea id="edit-art-content-${art.id}" rows="3" required class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-editorial">${escapeHtml(trText(art.content))}</textarea>
             </div>
             <div class="flex items-center justify-end gap-2 pt-2 border-t border-stone-100">
-              <button type="button" onclick="cancelEditArticle()" class="px-3.5 py-1.5 rounded-xl border border-stone-300 text-stone-700 text-xs font-bold hover:bg-stone-100 inline-flex items-center gap-1 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>${t('unpinBtn')}</span></button>
-              <button type="submit" class="px-4 py-1.5 rounded-xl bg-editorial hover:bg-red-900 text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>حفظ التعديلات</span></button>
+              <button type="button" onclick="cancelEditArticle()" class="px-3.5 py-1.5 rounded-lg border border-stone-300 text-stone-700 text-xs font-bold hover:bg-stone-100 inline-flex items-center gap-1 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>${t('unpinBtn')}</span></button>
+              <button type="submit" class="px-4 py-1.5 rounded-lg bg-editorial hover:bg-red-900 text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>حفظ التعديلات</span></button>
             </div>
           </form>
         </div>
@@ -2640,8 +2707,8 @@
       // Update pin button text
       const pinBtn = document.getElementById('modalPinBtn');
       pinBtn.innerHTML = art.featured 
-        ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4 text-gold" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> <span>مثبّت كخبر رئيسي</span>' 
-        : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4 text-stone-500" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> <span>تثبيت كخبر رئيسي</span>';
+        ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5 text-gold" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> <span>مثبّت</span>' 
+        : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5 text-stone-300" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> <span>تثبيت</span>';
 
       const videoContainer = document.getElementById('modalVideoContainer');
       if (embedHtml) {
@@ -2995,13 +3062,8 @@
     }
 
     function togglePublishVideoCoverField() {
-      const val = document.getElementById('pubVideoUrl').value.trim();
       const wrap = document.getElementById('pubVideoCoverWrap');
-      if (val) {
-        wrap.classList.remove('hidden');
-      } else {
-        wrap.classList.add('hidden');
-      }
+      if (wrap) wrap.classList.remove('hidden');
     }
 
     async function handlePublishVideoCoverUpload(e) {
@@ -3255,45 +3317,35 @@
         const isHidden = !!att.hidden;
         const isExam = att.type === 'exam';
         const cardCls = isHidden
-          ? 'bg-stone-100/80 border border-dashed border-stone-300 opacity-60 rounded-xl p-4 flex items-center justify-between gap-3 transition'
-          : 'bg-paper border border-stone-200 rounded-xl p-4 flex items-center justify-between gap-3 transition';
+          ? 'w-full cursor-pointer bg-stone-100/80 hover:bg-stone-100 border border-dashed border-stone-300 hover:border-editorial/40 opacity-65 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3 transition'
+          : 'w-full cursor-pointer bg-paper hover:bg-white border border-stone-200 hover:border-editorial/40 hover:shadow-sm rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3 transition';
         const typeBadge = isExam
-          ? `<span class="bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>${t('attTypeExam')}</span></span>`
-          : `<span class="bg-sky-50 text-sky-700 border border-sky-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>${t('attTypeLesson')}</span></span>`;
+          ? `<span class="bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-bold px-2 py-0.5 rounded-md inline-flex items-center gap-1 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3 h-3" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>${t('attTypeExam')}</span></span>`
+          : `<span class="bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-bold px-2 py-0.5 rounded-md inline-flex items-center gap-1 shrink-0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3 h-3" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>${t('attTypeLesson')}</span></span>`;
         const hiddenBadge = (isAdminMode && isHidden)
-          ? `<span class="bg-stone-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">${t('attHiddenBadge')}</span>`
+          ? `<span class="bg-stone-700 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-md shrink-0">${t('attHiddenBadge')}</span>`
           : '';
-        const actionBtn = isExam
-          ? `<button type="button" onclick="previewAttachment('${att.id}')" class="bg-editorial hover:bg-red-900 text-white text-xs font-bold px-3 py-2 rounded-xl inline-flex items-center gap-1.5 transition cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>${t('attStartExamBtn')}</span></button>`
-          : `<button type="button" onclick="previewAttachment('${att.id}')" class="bg-ink hover:bg-stone-800 text-white text-xs font-bold px-3 py-2 rounded-xl inline-flex items-center gap-1.5 transition cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>${t('attPreviewBtn')}</span></button>`;
-        const adminBtns = isAdminMode ? `
-          <button type="button" onclick="editAttachment('${att.id}')" class="w-8 h-8 rounded-xl bg-white hover:bg-stone-100 text-ink hover:text-editorial border border-stone-200 flex items-center justify-center transition cursor-pointer" title="تعديل">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
-          </button>
-          <button type="button" onclick="toggleAttachmentHidden('${att.id}')" class="w-8 h-8 rounded-xl bg-white hover:bg-stone-100 ${isHidden ? 'text-amber-600 border-amber-300' : 'text-stone-600 border-stone-200'} border flex items-center justify-center transition cursor-pointer" title="${isHidden ? 'إظهار للزوار' : 'إخفاء عن الزوار'}">
-            ${isHidden ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>` : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>`}
-          </button>
-          <button type="button" onclick="deleteAttachment('${att.id}')" class="w-8 h-8 rounded-xl bg-white hover:bg-red-50 text-red-600 border border-stone-200 flex items-center justify-center transition cursor-pointer" title="حذف">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
-          </button>
-        ` : '';
+        const actionPill = isExam
+          ? `<button type="button" onclick="event.stopPropagation(); previewAttachment('${att.id}')" class="bg-editorial hover:bg-red-900 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 shrink-0 shadow-sm transition cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>${t('attStartExamBtn')}</span></button>`
+          : `<button type="button" onclick="event.stopPropagation(); previewAttachment('${att.id}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-bold px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 shrink-0 transition cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>${t('attPreviewShort')}</span></button>`;
 
         return `
-        <div class="${cardCls}">
-          <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+        <div onclick="previewAttachment('${att.id}')" class="${cardCls}">
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5">
               ${typeBadge}
-              <span class="bg-editorial/10 text-editorial text-xs font-bold px-2.5 py-0.5 rounded-full">${escapeHtml(trText(att.grade))}</span>
               ${hiddenBadge}
-              <span class="text-xs text-stone-500">${formatArabicDate(att.date)}</span>
+              <span class="text-xs sm:text-sm font-bold text-ink leading-snug break-words">${escapeHtml(trText(att.description || att.grade))}</span>
             </div>
-            ${att.description ? `<div class="text-sm font-bold text-ink truncate">${escapeHtml(trText(att.description))}</div>` : ''}
-            <div class="text-xs font-semibold text-stone-600 truncate mt-0.5">${escapeHtml(trText(att.teacher))}</div>
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-stone-600">
+              <span class="bg-editorial/10 text-editorial font-bold px-2 py-0.5 rounded-md">${escapeHtml(trText(att.grade))}</span>
+              <span class="text-stone-300">•</span>
+              <span class="font-semibold text-stone-700">${escapeHtml(trText(att.teacher))}</span>
+              <span class="text-stone-300">•</span>
+              <span dir="ltr" class="font-mono text-[11px] text-stone-500 tabular-nums">${formatArabicDate(att.date)}</span>
+            </div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            ${actionBtn}
-            ${adminBtns}
-          </div>
+          ${actionPill}
         </div>
       `;
       }).join('');
@@ -3413,18 +3465,68 @@
       return url;
     }
 
+    let activePreviewAttachmentId = null;
+
+    function updatePreviewAdminHeaderState(att) {
+      const adminActions = document.getElementById('attPreviewAdminActions');
+      const hideBtn = document.getElementById('attPreviewHideBtn');
+      if (!adminActions) return;
+      if (isAdminMode && att) {
+        adminActions.classList.remove('hidden');
+        adminActions.classList.add('flex');
+        if (hideBtn) {
+          const isHidden = !!att.hidden;
+          hideBtn.title = isHidden ? 'إظهار للزوار' : 'إخفاء عن الزوار';
+          hideBtn.setAttribute('aria-label', hideBtn.title);
+          hideBtn.className = isHidden
+            ? 'att-action-btn rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/50 flex items-center justify-center transition cursor-pointer'
+            : 'att-action-btn rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center justify-center transition cursor-pointer';
+          hideBtn.innerHTML = isHidden
+            ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>`
+            : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>`;
+        }
+      } else {
+        adminActions.classList.add('hidden');
+        adminActions.classList.remove('flex');
+      }
+    }
+
     function previewAttachment(id) {
       const att = attachments.find(a => a.id === id);
       if (!att) return;
+      activePreviewAttachmentId = id;
       const previewUrl = formatAttachmentEmbedUrl(att.driveUrl);
 
       document.getElementById('attPreviewTitle').textContent = att.description ? `${trText(att.grade)} — ${trText(att.description)} (${trText(att.teacher)})` : `${trText(att.grade)} — ${trText(att.teacher)}`;
       document.getElementById('attPreviewExternalLink').href = att.driveUrl;
       document.getElementById('attPreviewIframe').src = previewUrl;
+      updatePreviewAdminHeaderState(att);
       document.getElementById('attachmentPreviewModal').classList.remove('hidden');
     }
 
+    function editActivePreviewAttachment() {
+      if (!activePreviewAttachmentId) return;
+      const id = activePreviewAttachmentId;
+      closeAttachmentPreview();
+      editAttachment(id);
+    }
+
+    function toggleActivePreviewAttachmentHidden() {
+      if (!activePreviewAttachmentId) return;
+      toggleAttachmentHidden(activePreviewAttachmentId);
+      const att = attachments.find(a => a.id === activePreviewAttachmentId);
+      updatePreviewAdminHeaderState(att);
+    }
+
+    function deleteActivePreviewAttachment() {
+      if (!activePreviewAttachmentId) return;
+      const id = activePreviewAttachmentId;
+      closeAttachmentPreview();
+      deleteAttachment(id);
+    }
+
     function closeAttachmentPreview() {
+      activePreviewAttachmentId = null;
       const modal = document.getElementById('attachmentPreviewModal');
       const iframe = document.getElementById('attPreviewIframe');
       if (iframe) iframe.src = '';
