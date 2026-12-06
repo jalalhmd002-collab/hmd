@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>عائلة حمد الكرام | أرشيف الأخبار والمناسبات</title>
+  <title>الخيمة التعليمية | أرشيف الدروس والإنجازات</title>
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -51,7 +51,11 @@
 
     .ticker-move {
       display: inline-block;
-      animation: ticker-rtl 32s linear infinite;
+      animation: ticker-rtl 40s linear infinite;
+    }
+
+    html[dir="ltr"] .ticker-move {
+      animation: ticker-ltr 40s linear infinite;
     }
 
     .ticker-wrap:hover .ticker-move {
@@ -61,6 +65,11 @@
     @keyframes ticker-rtl {
       0% { transform: translateX(-100%); }
       100% { transform: translateX(100%); }
+    }
+
+    @keyframes ticker-ltr {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
     }
 
     /* Smooth modal transitions */
@@ -83,14 +92,18 @@
           <span>06/12/2026</span>
         </span>
         <span class="hidden sm:inline text-stone-500">|</span>
-        <span class="hidden sm:inline text-stone-300">العدد الأرشيفي الشامل • ذاكرة العائلة</span>
+        <span class="hidden sm:inline text-stone-300" data-i18n="archiveTagline">العدد الأرشيفي الشامل • ذاكرة الخيمة التعليمية</span>
       </div>
-      <div class="flex items-center gap-3">
+      <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+        <button id="langToggleBtn" onclick="toggleLanguage()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border border-stone-700 bg-stone-800 text-stone-200 hover:bg-stone-700 transition cursor-pointer" title="تغيير اللغة / Switch Language">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          <span id="langToggleLabel">EN / عربي</span>
+        </button>
         <button id="modeToggleBtn" onclick="toggleAdminMode()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border border-stone-700 bg-stone-800 text-stone-200 hover:bg-stone-700 transition cursor-pointer" title="تبديل وضع العرض">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           <span>وضع الزائر</span>
         </button>
-        <button onclick="resetDemoData()" class="text-stone-400 hover:text-white transition text-xs underline" title="استعادة الأخبار الافتراضية">
+        <button onclick="resetDemoData()" class="text-stone-400 hover:text-white transition text-xs underline" title="استعادة الأخبار الافتراضية" data-i18n="resetDemo">
           استعادة البيانات التجريبية
         </button>
       </div>
@@ -104,38 +117,30 @@
         
         <!-- Right Side Info -->
         <div class="text-center md:text-right order-2 md:order-1">
-          <p class="text-xs uppercase tracking-wider text-editorial font-bold mb-1">المنصة الرسمية لتوثيق الذكريات</p>
-          <p class="text-sm text-stone-600">تجمعنا المحبة • وتخلّدها الكلمة والصورة</p>
+          <p class="text-xs uppercase tracking-wider text-editorial font-bold mb-1" data-i18n="officialPlatform">المنصة الرسمية لتوثيق المعرفة والتفوق</p>
+          <p class="text-sm text-stone-600" data-i18n="platformSub">يجمعنا العلم • وتخلّده الكلمة والصورة</p>
         </div>
 
         <!-- Center Masthead Title -->
         <div class="text-center order-1 md:order-2">
           <div class="inline-flex items-center justify-center gap-2 text-gold text-sm font-bold mb-1">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5 text-gold" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            <span>تأسس لحفظ إرث العائلة</span>
+            <span data-i18n="foundedLegacy">تأسس لحفظ مسيرة الخيمة التعليمية</span>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5 text-gold" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           </div>
-          <h1 class="font-sans text-4xl sm:text-5xl md:text-6xl font-bold text-ink tracking-tight">
-            عائلة حمد الكرام
+          <h1 class="font-sans text-4xl sm:text-5xl md:text-6xl font-bold text-ink tracking-tight" data-i18n="familyTitle">
+            الخيمة التعليمية
           </h1>
-          <p class="text-xs sm:text-sm text-stone-500 mt-1 font-medium">
-            أرشيف الأفراح • المواليد • الإنجازات • واللقاءات العائلية
+          <p class="text-xs sm:text-sm text-stone-500 mt-1 font-medium" data-i18n="mastheadSub">
+            أرشيف الدروس • الإنجازات • المكتبة • وأنشطة طلاب الخيمة
           </p>
         </div>
 
         <!-- Left Side Action Buttons -->
         <div class="order-3 flex flex-wrap items-center justify-center gap-2.5">
-          <button
-            id="adminPinnedQuickBtn"
-            onclick="openAssignPinnedModal()"
-            class="hidden bg-white/70 backdrop-blur-md border border-editorial/25 text-editorial hover:bg-editorial/10 hover:border-editorial/40 font-bold px-4 py-3 rounded-xl shadow-sm hover:shadow-md transition items-center gap-2 text-sm sm:text-base cursor-pointer"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
-            <span>خبر مثبت للاهمية</span>
-          </button>
           <button onclick="openPublishModal()" class="bg-editorial hover:bg-red-900 text-white font-bold px-5 py-3 rounded-xl shadow-md hover:shadow-lg transition flex items-center gap-2.5 text-sm sm:text-base cursor-pointer">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/></svg>
-            <span>انشر خبر أو مناسبة</span>
+            <span data-i18n="publishBtn">انشر خبر أو مناسبة</span>
           </button>
         </div>
       </div>
@@ -144,7 +149,7 @@
       <div class="mt-4 bg-stone-100 rounded-xl border border-stone-200 flex items-center overflow-hidden">
         <div class="bg-editorial text-white font-bold px-4 py-2.5 text-xs sm:text-sm flex items-center gap-2 shrink-0 z-10 shadow">
           <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
-          <span>أحدث المناسبات</span>
+          <span data-i18n="latestEventsBadge">أحدث المناسبات</span>
         </div>
         <div class="ticker-wrap py-2 px-4 w-full text-sm font-medium text-ink" id="newsTicker">
           <!-- Populated dynamically via JS -->
@@ -160,22 +165,22 @@
       <!-- Category Pills -->
       <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" id="categoryTabs">
         <button data-cat="الكل" onclick="setCategory('الكل')" class="cat-btn active px-4 py-2 rounded-xl text-sm font-bold transition whitespace-nowrap bg-ink text-white">
-          الكل
+          <span>الكل</span>
         </button>
-        <button data-cat="أفراح وخطوبة" onclick="setCategory('أفراح وخطوبة')" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
-          <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg><span>أفراح وخطوبة</span></span>
+        <button data-cat="دروس وشروحات" onclick="setCategory('دروس وشروحات')" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
+          <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>دروس وشروحات</span></span>
         </button>
-        <button data-cat="مواليد جدد" onclick="setCategory('مواليد جدد')" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
-          <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></svg><span>مواليد جدد</span></span>
+        <button data-cat="إنجازات" onclick="setCategory('إنجازات')" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
+          <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg><span>إنجازات</span></span>
         </button>
-        <button data-cat="تخرج ونجاح" onclick="setCategory('تخرج ونجاح')" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
-          <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg><span>تخرج ونجاح</span></span>
+        <button data-cat="أخبار وإعلانات تعليمية" onclick="setCategory('أخبار وإعلانات تعليمية')" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
+          <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span>أخبار وإعلانات تعليمية</span></span>
         </button>
-        <button data-cat="ذكريات وتاريخ" onclick="setCategory('ذكريات وتاريخ')" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
-          <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg><span>ذكريات وتاريخ</span></span>
+        <button data-cat="مكتبة ومراجع" onclick="setCategory('مكتبة ومراجع')" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
+          <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg><span>مكتبة ومراجع</span></span>
         </button>
-        <button data-cat="أخبار منوعة" onclick="setCategory('أخبار منوعة')" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
-          <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><span>أخبار منوعة</span></span>
+        <button data-cat="طلاب الخيمة" onclick="setCategory('طلاب الخيمة')" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
+          <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>طلاب الخيمة</span></span>
         </button>
       </div>
 
@@ -187,7 +192,7 @@
             type="text" 
             id="searchInput" 
             oninput="handleSearch()"
-            placeholder="ابحث بالاسم أو الحدث..." 
+            placeholder="ابحث بالاسم أو الحدث..." data-i18n-placeholder="searchPlaceholder" 
             class="w-full bg-stone-100 border border-stone-200 rounded-xl pr-9 pl-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-editorial focus:bg-white transition"
           />
         </div>
@@ -215,7 +220,7 @@
         <div class="flex items-center justify-between border-b-2 border-ink pb-2 mb-6">
           <h2 class="font-sans text-2xl sm:text-3xl font-bold text-ink flex items-center gap-2">
             <span class="w-2.5 h-6 bg-editorial rounded-sm inline-block"></span>
-            <span id="feedHeading">أحدث الأخبار والمناسبات العائلية</span>
+            <span id="feedHeading">أحدث الدروس والأخبار التعليمية</span>
           </h2>
           <span id="articlesCount" class="text-xs font-bold bg-stone-200 text-stone-700 px-3 py-1 rounded-full">
             0 خبر
@@ -230,7 +235,7 @@
         <!-- Load More Button -->
         <div id="loadMoreContainer" class="hidden mt-8 flex justify-center">
           <button onclick="loadMoreNews()" class="bg-white hover:bg-stone-100 text-ink border border-stone-300 font-bold px-6 py-3 rounded-xl shadow-sm hover:shadow transition flex items-center gap-2 text-sm cursor-pointer">
-            <span>عرض المزيد</span>
+            <span data-i18n="loadMore">عرض المزيد</span>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4 text-editorial" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
         </div>
@@ -240,9 +245,9 @@
           <div class="w-16 h-16 bg-stone-100 text-stone-400 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-8 h-8" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
           </div>
-          <h3 class="font-bold text-lg text-ink mb-1">لا توجد أخبار مطابقة لبحثك</h3>
-          <p class="text-sm text-stone-500 mb-4">جرب تغيير كلمات البحث أو اختيار تصنيف آخر، أو أضف خبراً جديداً للأرشيف.</p>
-          <button onclick="resetFilters()" class="bg-ink text-white px-5 py-2 rounded-xl text-sm font-bold hover:bg-stone-800 transition">
+          <h3 class="font-bold text-lg text-ink mb-1" data-i18n="emptyTitle">لا توجد أخبار مطابقة لبحثك</h3>
+          <p class="text-sm text-stone-500 mb-4" data-i18n="emptySub">جرب تغيير كلمات البحث أو اختيار تصنيف آخر، أو أضف خبراً جديداً للأرشيف.</p>
+          <button onclick="resetFilters()" class="bg-ink text-white px-5 py-2 rounded-xl text-sm font-bold hover:bg-stone-800 transition" data-i18n="showAllNews">
             عرض جميع الأخبار
           </button>
         </div>
@@ -255,15 +260,15 @@
         <div class="bg-white rounded-2xl border border-stone-200 p-5 shadow-sm">
           <h3 class="font-sans text-xl font-bold text-ink border-b border-stone-200 pb-3 mb-4 flex items-center gap-2">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-5 h-5 text-gold" aria-hidden="true"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg>
-            <span>إحصائيات أرشيف العائلة</span>
+            <span data-i18n="statsHeading">إحصائيات الخيمة التعليمية</span>
           </h3>
           <div class="grid grid-cols-2 gap-3" id="statsWidget">
             <!-- Populated via JS -->
           </div>
         </div>
 
-        <!-- 2. Pinned News Card (1.5x height of prompt card) -->
-        <div id="pinnedNewsWidget" class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden min-h-[345px] flex flex-col">
+        <!-- 2. Dynamic Spotlight Card: مختارات من الخيمة -->
+        <div id="spotlightWidget" class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden min-h-[345px] flex flex-col">
           <!-- Populated dynamically via JS -->
         </div>
 
@@ -272,10 +277,10 @@
           <div class="flex items-center justify-between border-b border-stone-200 pb-3 mb-4">
             <h3 class="font-sans text-xl font-bold text-ink flex items-center gap-2">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-5 h-5 text-editorial" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
-              <span>مناسبات قادمة</span>
+              <span data-i18n="upcomingHeading">مناسبات قادمة</span>
             </h3>
             <button onclick="openMilestoneModal()" class="text-xs font-bold text-editorial hover:underline">
-              + أضف تذكير
+              <span data-i18n="addReminder">+ أضف تذكير</span>
             </button>
           </div>
           <ul id="milestonesList" class="space-y-3">
@@ -286,12 +291,12 @@
         <!-- 4. Quick Publish Promo Card (Bottom, without badge) -->
         <div class="bg-gradient-to-br from-editorial to-red-950 text-white rounded-2xl p-6 shadow-md relative overflow-hidden">
           <div class="relative z-10">
-            <h3 class="font-sans text-2xl font-bold mb-2">هل لديك مناسبة سعيدة؟</h3>
-            <p class="text-red-100 text-sm leading-relaxed mb-4">
-              وثّق حفلات الزفاف، قدوم مولود جديد، التخرج، أو لقاءات العائلة ليبقى ذكرى خالدة في أرشيفنا.
+            <h3 class="font-sans text-2xl font-bold mb-2" data-i18n="promoTitle">هل لديك درس أو إنجاز تعليمي؟</h3>
+            <p class="text-red-100 text-sm leading-relaxed mb-4" data-i18n="promoDesc">
+              شارك الدروس والشروحات، قصص التفوق، المراجع المفيدة، أو أخبار طلاب الخيمة لتبقى مرجعاً للجميع.
             </p>
             <button onclick="openPublishModal()" class="w-full bg-white text-editorial hover:bg-stone-100 font-bold py-2.5 px-4 rounded-xl transition text-sm shadow">
-              + إضافة خبر جديد الآن
+              <span data-i18n="promoBtn">+ إضافة محتوى تعليمي الآن</span>
             </button>
           </div>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-28 h-28 absolute -bottom-4 -left-4 text-white/10 rotate-12 pointer-events-none" aria-hidden="true"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg>
@@ -307,17 +312,17 @@
     <div class="max-w-7xl mx-auto px-4 py-10">
       <div class="flex flex-col md:flex-row items-center justify-between gap-4 border-b border-stone-800 pb-6 mb-6">
         <div class="text-center md:text-right">
-          <h2 class="font-sans text-2xl font-bold text-white">عائلة حمد الكرام</h2>
-          <p class="text-xs text-stone-400 mt-1">أرشيف رقمي يحفظ قصصنا ومناسباتنا الجميلة للأجيال القادمة.</p>
+          <h2 class="font-sans text-2xl font-bold text-white" data-i18n="familyTitle">الخيمة التعليمية</h2>
+          <p class="text-xs text-stone-400 mt-1" data-i18n="footerDesc">أرشيف رقمي يحفظ الدروس والإنجازات والمعرفة للأجيال القادمة.</p>
         </div>
         <div class="flex items-center gap-4 text-sm">
-          <button onclick="openPublishModal()" class="hover:text-white transition">نشر خبر</button>
+          <button onclick="openPublishModal()" class="hover:text-white transition" data-i18n="footerPublish">نشر خبر</button>
           <span>•</span>
-          <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="hover:text-white transition">العودة للأعلى ↑</button>
+          <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="hover:text-white transition"><span data-i18n="backToTop">العودة للأعلى ↑</span></button>
         </div>
       </div>
       <p class="text-center text-xs text-stone-500">
-        جميع الحقوق محفوظة لأفراد العائلة © 2026 • تم التصميم بحب لتوثيق أجمل اللحظات
+        <span data-i18n="copyright">جميع الحقوق محفوظة لطلاب ومعلمي الخيمة التعليمية © 2026</span>
       </p>
     </div>
   </footer>
@@ -377,7 +382,7 @@
 
           <!-- Article Image & Gallery -->
           <div class="rounded-2xl overflow-hidden mb-3 bg-stone-100 border border-stone-200 flex items-center justify-center">
-            <img id="modalImage" src="" alt="صورة المناسبة" style="width: 100%; height: auto; max-height: 75vh; object-fit: contain;" class="block" onerror="this.src='https://placehold.co/800x450/8B1E24/FFFFFF?text=عائلة+حمد+الكرام'">
+            <img id="modalImage" src="" alt="صورة المناسبة" style="width: 100%; height: auto; max-height: 75vh; object-fit: contain;" class="block" onerror="this.src='https://placehold.co/800x450/8B1E24/FFFFFF?text=الخيمة+التعليمية'">
           </div>
           <div id="modalGalleryGrid" class="hidden grid grid-cols-3 sm:grid-cols-6 gap-2.5 mb-6">
             <!-- Populated via JS when article has multiple photos -->
@@ -395,15 +400,15 @@
             <div class="flex items-center gap-3">
               <button onclick="likeCurrentArticle()" class="bg-editorial hover:bg-red-900 text-white font-bold px-4 py-2 rounded-xl transition flex items-center gap-2 text-sm shadow-sm active:scale-95">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-                <span>مبارك / أعجبني</span>
+                <span data-i18n="likeBtn">مبارك / أعجبني</span>
                 <span id="modalLikesCount" class="bg-white/20 px-2 py-0.5 rounded-full text-xs">0</span>
               </button>
               <button onclick="copyArticleText()" class="bg-white hover:bg-stone-100 border border-stone-300 text-ink font-semibold px-4 py-2 rounded-xl transition flex items-center gap-2 text-sm">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
-                <span>نسخ الخبر للمشاركة</span>
+                <span data-i18n="copyBtn">نسخ الخبر للمشاركة</span>
               </button>
             </div>
-            <span class="text-xs text-stone-500">شارك العائلة مشاعرك وتهانيك بالأسفل</span>
+            <span class="text-xs text-stone-500">شارك الطلاب والمعلمين تعليقك وتشجيعك بالأسفل</span>
           </div>
 
           <!-- Comments / Congratulations Section -->
@@ -460,7 +465,7 @@
         <div class="bg-ink text-white px-6 py-4 flex items-center justify-between">
           <div class="flex items-center gap-2.5">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-5 h-5 text-gold" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
-            <h2 class="font-sans text-xl sm:text-2xl font-bold">نشر خبر أو مناسبة جديدة</h2>
+            <h2 class="font-sans text-xl sm:text-2xl font-bold" data-i18n="pubModalTitle">نشر خبر أو مناسبة جديدة</h2>
           </div>
           <button onclick="closePublishModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -485,11 +490,11 @@
             <div>
               <label class="block text-sm font-bold text-ink mb-1">تصنيف المناسبة *</label>
               <select id="pubCategory" class="w-full border border-stone-300 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-editorial">
-                <option value="أفراح وخطوبة">أفراح وخطوبة</option>
-                <option value="مواليد جدد">مواليد جدد</option>
-                <option value="تخرج ونجاح">تخرج ونجاح</option>
-                <option value="أخبار منوعة">أخبار منوعة</option>
-                <option value="ذكريات وتاريخ">ذكريات وتاريخ</option>
+                <option value="دروس وشروحات">دروس وشروحات</option>
+                <option value="إنجازات">إنجازات</option>
+                <option value="أخبار وإعلانات تعليمية">أخبار وإعلانات تعليمية</option>
+                <option value="مكتبة ومراجع">مكتبة ومراجع</option>
+                <option value="طلاب الخيمة">طلاب الخيمة</option>
               </select>
             </div>
             <div>
@@ -561,11 +566,11 @@
           </div>
 
           <div>
-            <label class="block text-sm font-bold text-ink mb-1">رابط فيديو (يوتيوب أو فيسبوك) — اختياري</label>
+            <label class="block text-sm font-bold text-ink mb-1">رابط فيديو أو ملف (يوتيوب، فيسبوك، أو Google Drive) — اختياري</label>
             <input
               type="url"
               id="pubVideoUrl"
-              placeholder="https://www.youtube.com/watch?v=... أو رابط فيديو فيسبوك"
+              placeholder="https://www.youtube.com/watch?v=... أو رابط فيسبوك أو Google Drive أو Google Drive"
               class="w-full border border-stone-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-editorial"
             />
           </div>
@@ -634,169 +639,6 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODAL 4: PIN NEWS TO SIDEBAR (تثبيت خبر مع مؤقت اختياري)  -->
-  <!-- ========================================================= -->
-  <div id="pinModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
-    <div class="min-h-full flex items-center justify-center">
-      <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-stone-200">
-        <div class="bg-ink text-white px-5 py-3.5 flex items-center justify-between">
-          <h3 class="font-sans text-lg font-bold flex items-center gap-2">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
-            <span>تثبيت الخبر في الشريط الجانبي</span>
-          </h3>
-          <button onclick="closePinModal()" class="text-stone-300 hover:text-white cursor-pointer">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-          </button>
-        </div>
-        <form onsubmit="confirmPinArticle(event)" class="p-5 space-y-4">
-          <p id="pinModalArticleTitle" class="text-sm font-bold text-ink bg-paper p-3 rounded-xl border border-stone-200 line-clamp-2"></p>
-          <div>
-            <label class="block text-sm font-bold text-ink mb-1.5">مؤقت انتهاء التثبيت (اختياري)</label>
-            <select id="pinDurationSelect" onchange="toggleCustomPinExpiry()" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-editorial">
-              <option value="none">بدون انتهاء (مثبّت دائماً)</option>
-              <option value="24h">لمدة 24 ساعة</option>
-              <option value="3d">لمدة 3 أيام</option>
-              <option value="7d">لمدة أسبوع واحد</option>
-              <option value="custom">تحديد تاريخ ووقت مخصص</option>
-            </select>
-          </div>
-          <div id="pinCustomExpiryWrap" class="hidden">
-            <label class="block text-xs font-bold text-stone-600 mb-1">تاريخ ووقت الانتهاء</label>
-            <input type="datetime-local" id="pinCustomExpiryInput" class="w-full border border-stone-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-editorial">
-          </div>
-          <div class="flex justify-end gap-2 pt-2 border-t border-stone-100">
-            <button type="button" onclick="closePinModal()" class="px-4 py-2 rounded-xl border border-stone-300 text-sm font-bold cursor-pointer">إلغاء</button>
-            <button type="submit" class="bg-editorial hover:bg-red-900 text-white px-5 py-2 rounded-xl text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
-              <span>تثبيت الخبر</span>
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- MODAL 5: ASSIGN OR PUBLISH PINNED NEWS (خبر مثبت للاهمية) -->
-  <!-- ========================================================= -->
-  <div id="assignPinnedModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
-    <div class="min-h-full flex items-center justify-center">
-      <div class="bg-white w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden border border-stone-200 my-4">
-        <div class="bg-ink text-white px-5 py-4 flex items-center justify-between">
-          <h3 class="font-sans text-lg sm:text-xl font-bold flex items-center gap-2">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
-            <span>خبر مثبت للاهمية</span>
-          </h3>
-          <button onclick="closeAssignPinnedModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition cursor-pointer">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-          </button>
-        </div>
-
-        <!-- Tabs -->
-        <div class="flex border-b border-stone-200 bg-stone-50 px-5 pt-3 gap-2">
-          <button type="button" id="pinTabPublishBtn" onclick="switchAssignPinTab('publish')" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-t-xl border border-b-0 border-stone-200 bg-white text-editorial cursor-pointer">
-            نشر خبر مهم وتثبيته
-          </button>
-          <button type="button" id="pinTabExistingBtn" onclick="switchAssignPinTab('existing')" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-t-xl border border-transparent text-stone-600 hover:text-ink cursor-pointer">
-            تعيين من الأخبار الحالية
-          </button>
-        </div>
-
-        <!-- Tab 1: Publish New Pinned News -->
-        <form id="assignPinPublishForm" onsubmit="handlePublishPinnedSubmit(event)" class="p-5 space-y-3.5">
-          <div>
-            <label class="block text-xs font-bold text-ink mb-1">عنوان الخبر المثبّت *</label>
-            <input type="text" id="apTitle" required placeholder="مثال: تنويه هام بخصوص موعد اللقاء العائلي" class="w-full border border-stone-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-editorial">
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold text-ink mb-1">التصنيف *</label>
-              <select id="apCategory" class="w-full border border-stone-300 rounded-xl px-3.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-editorial">
-                <option value="أفراح وخطوبة">أفراح وخطوبة</option>
-                <option value="مواليد جدد">مواليد جدد</option>
-                <option value="تخرج ونجاح">تخرج ونجاح</option>
-                <option value="أخبار منوعة">أخبار منوعة</option>
-                <option value="ذكريات وتاريخ">ذكريات وتاريخ</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-ink mb-1">التاريخ *</label>
-              <input type="date" id="apDate" required class="w-full border border-stone-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-editorial">
-            </div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold text-ink mb-1">الناشر *</label>
-              <input type="text" id="apAuthor" required placeholder="مثال: إدارة الصحيفة" class="w-full border border-stone-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-editorial">
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-ink mb-1">مؤقت الانتهاء (اختياري)</label>
-              <select id="apExpiry" class="w-full border border-stone-300 rounded-xl px-3.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-editorial">
-                <option value="none">بدون انتهاء (دائم)</option>
-                <option value="24h">لمدة 24 ساعة</option>
-                <option value="3d">لمدة 3 أيام</option>
-                <option value="7d">لمدة أسبوع</option>
-              </select>
-            </div>
-          </div>
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-bold text-ink">صور الخبر (حتى 6 صور - اختياري)</span>
-              <span id="apPhotosCounter" class="text-xs font-bold text-editorial">0 / 6 صور</span>
-            </div>
-            <input type="file" id="apImageFile" accept="image/*" multiple onchange="handleAssignPinnedImageUpload(event)" class="hidden">
-            <button type="button" onclick="document.getElementById('apImageFile').click()" class="bg-stone-100 hover:bg-stone-200 text-ink border border-stone-300 font-bold px-3.5 py-2 rounded-xl text-xs inline-flex items-center gap-1.5 cursor-pointer mb-2">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
-              <span>رفع صور (حتى 6)</span>
-            </button>
-            <div id="apImagesPreviewGrid" class="hidden grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-ink mb-1">رابط فيديو (يوتيوب أو فيسبوك) — اختياري</label>
-            <input type="url" id="apVideoUrl" placeholder="https://www.youtube.com/watch?v=... أو رابط فيديو فيسبوك" class="w-full border border-stone-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-editorial">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-ink mb-1">تفاصيل الخبر *</label>
-            <textarea id="apContent" rows="3" required placeholder="اكتب تفاصيل الخبر المهم..." class="w-full border border-stone-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-editorial"></textarea>
-          </div>
-          <div class="flex justify-end gap-2 pt-2 border-t border-stone-100">
-            <button type="button" onclick="closeAssignPinnedModal()" class="px-4 py-2 rounded-xl border border-stone-300 text-sm font-bold cursor-pointer">إلغاء</button>
-            <button type="submit" class="bg-editorial hover:bg-red-900 text-white px-5 py-2 rounded-xl text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
-              <span>نشر وتثبيت الآن</span>
-            </button>
-          </div>
-        </form>
-
-        <!-- Tab 2: Assign Existing News -->
-        <form id="assignPinExistingForm" onsubmit="handleAssignExistingPinnedSubmit(event)" class="hidden p-5 space-y-4">
-          <div>
-            <label class="block text-xs font-bold text-ink mb-1.5">اختر خبراً من الأرشيف لتثبيته</label>
-            <select id="apExistingSelect" required class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-editorial"></select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-ink mb-1.5">مؤقت انتهاء التثبيت (اختياري)</label>
-            <select id="apExistingExpiry" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-editorial">
-              <option value="none">بدون انتهاء (مثبّت دائماً)</option>
-              <option value="24h">لمدة 24 ساعة</option>
-              <option value="3d">لمدة 3 أيام</option>
-              <option value="7d">لمدة أسبوع واحد</option>
-            </select>
-          </div>
-          <div class="flex justify-end gap-2 pt-2 border-t border-stone-100">
-            <button type="button" onclick="closeAssignPinnedModal()" class="px-4 py-2 rounded-xl border border-stone-300 text-sm font-bold cursor-pointer">إلغاء</button>
-            <button type="submit" class="bg-editorial hover:bg-red-900 text-white px-5 py-2 rounded-xl text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
-              <span>تثبيت الخبر المختار</span>
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- ========================================================= -->
   <!-- JAVASCRIPT APPLICATION LOGIC                              -->
   <!-- ========================================================= -->
   <script>
@@ -804,84 +646,77 @@
     const DEFAULT_ARTICLES = [
       {
         id: 'art-1',
-        title: 'اللقاء السنوي الكبير للعائلة يجمع ثلاثة أجيال في أجواء تسودها الألفة والمحبة',
-        category: 'أخبار منوعة',
+        title: 'انطلاق سلسلة دروس التأسيس في الرياضيات والعلوم لطلاب الخيمة التعليمية',
+        category: 'دروس وشروحات',
         date: '2026-11-28',
-        author: 'أبو سامر',
-        location: 'مزرعة العائلة - الريف الشمالي',
-        image: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=80',
-        content: 'في يوم استثنائي سيبقى محفوراً في ذاكرة الجميع، اجتمع أفراد العائلة من مختلف المدن في اللقاء السنوي الكبير الذي أقيم في مزرعة العائلة.\n\nتخلل اللقاء كلمة ترحيبية من كبار العائلة، تلاها تكريم المتفوقين دراسياً لهذا العام، بالإضافة إلى فقرات تراثية ومسابقات ثقافية للأطفال والشباب. وقد عبّر الجميع عن سعادتهم الغامرة بتجديد أواصر المحبة والتواصل بين الأجيال.',
+        author: 'أ. سامر الحسن',
+        location: 'قاعة الخيمة الرئيسية',
+        image: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1000&q=80',
+        content: 'بدأت اليوم سلسلة الدروس التفاعلية لتقوية المهارات الأساسية في الرياضيات والعلوم لجميع المراحل الدراسية.\n\nتتضمن الجلسات شروحات مبسطة، أوراق عمل تطبيقية، وحلقات نقاش مباشرة مع المعلمين للإجابة عن استفسارات الطلبة.',
         featured: true,
         likes: 48,
         comments: [
-          { author: 'خالد أحمد', text: 'كان يوماً لا يُنسى، بارك الله في جهود كل من نظّم وشارك.', time: 'منذ يومين' },
-          { author: 'أم طارق', text: 'أجمل جمعة عائلية، الله يديم المحبة ولا يفرقنا أبداً.', time: 'منذ يوم' }
+          { author: 'الطالب خالد', text: 'شرح واضح وممتاز، جزاكم الله خيراً على هذه المبادرة.', time: 'منذ يومين' }
         ]
       },
       {
         id: 'art-2',
-        title: 'أفراح العائلة: عقد قران الشاب المهندس عمر وسط فرحة الأهل والأحباب',
-        category: 'أفراح وخطوبة',
+        title: 'تكريم أوائل الخيمة التعليمية المتفوقين في المسابقة العلمية السنوية',
+        category: 'إنجازات',
         date: '2026-10-15',
-        author: 'سارة محمود',
-        location: 'قاعة الياسمين الكبرى',
-        image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80',
-        content: 'وسط أجواء غامرة بالفرح والسرور، احتفلت العائلة بعقد قران ابننا المهندس عمر على كريمة آل الفاضل، بحضور لفيف من الأهل والأصدقاء والمحبين.\n\nنتقدم بأحر التهاني وأصدق التبريكات للعروسين، سائلين المولى عز وجل أن يبارك لهما ويبارك عليهما ويجمع بينهما في خير.',
+        author: 'إدارة الخيمة التعليمية',
+        location: 'مركز الأنشطة',
+        image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80',
+        content: 'بكل فخر واعتزاز، احتفت الخيمة التعليمية بتكريم الطلبة الأوائل الذين حققوا مراكز متقدمة في المسابقة العلمية لهذا العام وسط حضور أولياء الأمور والمعلمين.',
         featured: false,
         likes: 62,
-        comments: [
-          { author: 'عمك أبو يوسف', text: 'ألف ألف مبروك يا عمر، بالرفاه والبنين إن شاء الله.', time: 'منذ أسبوع' }
-        ]
+        comments: []
       },
       {
         id: 'art-3',
-        title: 'قدوم المولود الجديد "زيد" يضيء منزل الدكتور بلال وعائلته',
-        category: 'مواليد جدد',
-        date: '2026-09-04',
-        author: 'ليلى حسن',
-        location: 'مستشفى الأمل التخصصي',
-        image: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=900&q=80',
-        content: 'رزق الله ابننا الدكتور بلال وحرمه بمولودهما البكر، وقد اتفقا على تسميته "زيد". جعله الله من مواليد السعادة وأقرّ به أعين والديه وجدّيه، وأنبته نباتاً حسناً.',
+        title: 'إعلان جدول حصص المراجعة النهائية للفصل الدراسي الأول',
+        category: 'أخبار وإعلانات تعليمية',
+        date: '2026-09-20',
+        author: 'المنسق الأكاديمي',
+        location: 'الخيمة التعليمية',
+        image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80',
+        content: 'نعلن لطلبتنا الأعزاء عن جدول حصص المراجعة المكثفة استعداداً للاختبارات، مع توفير ملخصات شاملة ونماذج تدريبية محلولة.',
         featured: false,
-        likes: 54,
-        comments: [
-          { author: 'الجدة أم بلال', text: 'الحمد لله على السلامة، نور البيت بقدوم الغالي زيد.', time: 'منذ شهر' }
-        ]
+        likes: 39,
+        comments: []
       },
       {
         id: 'art-4',
-        title: 'فخر العائلة: تخرج الدكتورة نور من كلية الطب البشري بمرتبة الشرف الأولى',
-        category: 'تخرج ونجاح',
-        date: '2026-06-20',
-        author: 'محمود العلي',
-        location: 'الجامعة الوطنية - القاعة الكبرى',
-        image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80',
-        content: 'بكل فخر واعتزاز، تهنئ العائلة ابنتنا المتفوقة الدكتورة نور بمناسبة تخرجها من كلية الطب البشري وحصولها على مرتبة الشرف الأولى بعد سنوات من الجد والاجتهاد.\n\nنتمنى لها مسيرة مهنية حافلة بالعطاء والنجاح في خدمة المجتمع.',
+        title: 'إضافة 50 مرجعاً وكتاباً إلكترونياً جديداً إلى مكتبة الخيمة',
+        category: 'مكتبة ومراجع',
+        date: '2026-08-12',
+        author: 'أمين المكتبة',
+        location: 'المكتبة الرقمية',
+        image: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80',
+        content: 'تم تزويد المكتبة بمجموعة قيمة من الكتب المنهجية والمراجع الإثرائية في اللغة العربية والعلوم والتقنية لتكون متاحة لجميع الطلاب.',
         featured: false,
-        likes: 71,
+        likes: 54,
         comments: []
       },
       {
         id: 'art-5',
-        title: 'من أرشيف الصور النادرة: صورة نادرة تجمع الجد المؤسس بأبنائه عام 1985',
-        category: 'ذكريات وتاريخ',
-        date: '2025-12-10',
-        author: 'لجنة التوثيق العائلي',
-        location: 'البيت القديم - حي الياسمين',
-        image: 'https://images.unsplash.com/photo-1516733725897-1aa73b87c8e8?auto=format&fit=crop&w=900&q=80',
-        content: 'ضمن مبادرة رقمنة أرشيف العائلة، نشارككم هذه الصورة التاريخية التي تم ترميمها حديثاً وتعود إلى شتاء عام 1985 في فناء البيت القديم، حيث كانت تجتمع العائلة كل يوم جمعة.',
+        title: 'مبادرة طلاب الخيمة: يوم القراءة والمطالعة الجماعية',
+        category: 'طلاب الخيمة',
+        date: '2026-07-05',
+        author: 'نادي طلاب الخيمة',
+        location: 'ساحة الخيمة',
+        image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80',
+        content: 'نظم طلاب الخيمة يوماً مفتوحاً للقراءة والمطالعة وتلخيص الكتب في أجواء تعاونية محفزة على الإبداع والتعلم.',
         featured: false,
-        likes: 89,
-        comments: [
-          { author: 'أبو خالد', text: 'الله يرحم من رحل ويطول بعمر الباقين، ذكريات لا تقدر بثمن.', time: 'منذ 3 أشهر' }
-        ]
+        likes: 71,
+        comments: []
       }
     ];
 
     const DEFAULT_MILESTONES = [
-      { id: 'ms-1', title: 'حفل زفاف المهندس عمر', date: '22/01/2027' },
-      { id: 'ms-2', title: 'رحلة العائلة الربيعية', date: '15/03/2027' },
-      { id: 'ms-3', title: 'تكريم المتفوقين السنوي', date: '10/07/2027' }
+      { id: 'ms-1', title: 'ورشة مهارات التفكير والرياضيات', date: '22/01/2027' },
+      { id: 'ms-2', title: 'المسابقة الثقافية لطلاب الخيمة', date: '15/03/2027' },
+      { id: 'ms-3', title: 'حفل تكريم المتفوقين السنوي', date: '10/07/2027' }
     ];
 
     // State Variables
@@ -897,11 +732,266 @@
     let confirmDeleteArticleId = null;
     let editingMilestoneId = null;
     let confirmDeleteMilestoneId = null;
-    let pinnedNews = null; // { articleId: string, expiresAt: number|null }
-    let pendingPinArticleId = null;
+    let spotlightArticleId = null;
+    let spotlightTimer = null;
     let pubUploadedImages = [];
-    let apUploadedImages = [];
     let editArticleImagesMap = {};
+    let currentLang = 'ar';
+    let translationCache = {};
+    const pendingTranslations = new Set();
+    let translateRenderTimer = null;
+
+    const UI_TEXT = {
+      ar: {
+        pageTitle: 'الخيمة التعليمية | أرشيف الدروس والإنجازات',
+        archiveTagline: 'العدد الأرشيفي الشامل • ذاكرة الخيمة التعليمية',
+        resetDemo: 'استعادة البيانات التجريبية',
+        visitorMode: 'وضع الزائر',
+        adminMode: 'وضع المدير',
+        officialPlatform: 'المنصة الرسمية لتوثيق المعرفة والتفوق',
+        platformSub: 'يجمعنا العلم • وتخلّده الكلمة والصورة',
+        foundedLegacy: 'تأسس لحفظ مسيرة الخيمة التعليمية',
+        familyTitle: 'الخيمة التعليمية',
+        mastheadSub: 'أرشيف الدروس • الإنجازات • المكتبة • وأنشطة طلاب الخيمة',
+        publishBtn: 'انشر خبر أو مناسبة',
+        latestEventsBadge: 'أحدث المناسبات',
+        searchPlaceholder: 'ابحث بالاسم أو الحدث...',
+        allYears: 'كل السنوات',
+        yearPrefix: 'سنة',
+        feedHeadingDefault: 'أحدث الدروس والأخبار التعليمية',
+        sectionPrefix: 'قسم:',
+        loadMore: 'عرض المزيد',
+        emptyTitle: 'لا توجد نتائج مطابقة لبحثك',
+        emptySub: 'جرب تغيير كلمات البحث أو اختيار تصنيف آخر، أو أضف محتوى جديداً للأرشيف.',
+        showAllNews: 'عرض جميع المنشورات',
+        statsHeading: 'إحصائيات الخيمة التعليمية',
+        statEvents: 'مادة منشورة',
+        statJoy: 'دروس ومراجع',
+        statLikes: 'إعجاب وتقدير',
+        statComments: 'تعليق ومشاركة',
+        upcomingHeading: 'مناسبات قادمة',
+        addReminder: '+ أضف تذكير',
+        noMilestones: 'لا توجد فعاليات مجدولة حالياً',
+        promoTitle: 'هل لديك درس أو إنجاز تعليمي؟',
+        promoDesc: 'شارك الدروس والشروحات، قصص التفوق، المراجع المفيدة، أو أخبار طلاب الخيمة لتبقى مرجعاً للجميع.',
+        promoBtn: '+ إضافة محتوى تعليمي الآن',
+        footerDesc: 'أرشيف رقمي يحفظ الدروس والإنجازات والمعرفة للأجيال القادمة.',
+        footerPublish: 'نشر محتوى',
+        backToTop: 'العودة للأعلى ↑',
+        copyright: 'جميع الحقوق محفوظة لطلاب ومعلمي الخيمة التعليمية © 2026',
+        pubModalTitle: 'نشر درس أو خبر تعليمي جديد',
+        likeBtn: 'أعجبني / تقدير',
+        copyBtn: 'نسخ للمشاركة',
+        featuredBadge: 'الموضوع الرئيسي',
+        readMore: 'اقرأ التفاصيل',
+        detailsLink: 'التفاصيل',
+        byAuthor: 'بقلم:',
+        congratsWord: 'تعليق',
+        spotlightTitle: 'مختارات من الخيمة',
+        spotlightEmptyTitle: 'لا توجد منشورات حالياً',
+        spotlightAutoLabel: 'يتجدد تلقائياً',
+        photoSingular: 'صورة',
+        photoPlural: 'صور',
+        newsSingular: 'منشور',
+        newsPlural: 'منشورات',
+        cats: {
+          'الكل': 'الكل',
+          'دروس وشروحات': 'دروس وشروحات',
+          'إنجازات': 'إنجازات',
+          'أخبار وإعلانات تعليمية': 'أخبار وإعلانات تعليمية',
+          'مكتبة ومراجع': 'مكتبة ومراجع',
+          'طلاب الخيمة': 'طلاب الخيمة'
+        }
+      },
+      en: {
+        pageTitle: 'Al-Khaima Educational | Lessons & Achievements Archive',
+        archiveTagline: 'Comprehensive Archive Edition • Educational Memory',
+        resetDemo: 'Restore Demo Data',
+        visitorMode: 'Visitor Mode',
+        adminMode: 'Admin Mode',
+        officialPlatform: 'Official Platform for Knowledge & Excellence',
+        platformSub: 'United by Knowledge • Immortalized in Word & Photo',
+        foundedLegacy: 'Established to Preserve Educational Legacy',
+        familyTitle: 'Al-Khaima Educational',
+        mastheadSub: 'Archive of Lessons • Achievements • Library • Student Activities',
+        publishBtn: 'Publish Lesson or News',
+        latestEventsBadge: 'Latest Updates',
+        searchPlaceholder: 'Search by title or topic...',
+        allYears: 'All Years',
+        yearPrefix: 'Year',
+        feedHeadingDefault: 'Latest Lessons & Educational News',
+        sectionPrefix: 'Section:',
+        loadMore: 'Load More',
+        emptyTitle: 'No matching posts found',
+        emptySub: 'Try changing your search keywords, picking another category, or adding a new post.',
+        showAllNews: 'Show All Posts',
+        statsHeading: 'Al-Khaima Educational Stats',
+        statEvents: 'Published Items',
+        statJoy: 'Lessons & References',
+        statLikes: 'Likes & Appreciation',
+        statComments: 'Comments & Feedback',
+        upcomingHeading: 'Upcoming Events',
+        addReminder: '+ Add Reminder',
+        noMilestones: 'No upcoming events scheduled',
+        promoTitle: 'Have a Lesson or Achievement?',
+        promoDesc: 'Share lessons, success stories, useful references, or student updates as a lasting resource for everyone.',
+        promoBtn: '+ Add Educational Post Now',
+        footerDesc: 'A digital archive preserving lessons, achievements, and knowledge for future generations.',
+        footerPublish: 'Publish Post',
+        backToTop: 'Back to Top ↑',
+        copyright: 'All rights reserved to Al-Khaima Educational Students & Teachers © 2026',
+        pubModalTitle: 'Publish New Lesson or Educational News',
+        likeBtn: 'Like / Appreciate',
+        copyBtn: 'Copy to Share',
+        featuredBadge: 'Featured Post',
+        readMore: 'Read Details',
+        detailsLink: 'Details',
+        byAuthor: 'By:',
+        congratsWord: 'comments',
+        spotlightTitle: 'Al-Khaima Spotlight',
+        spotlightEmptyTitle: 'No Posts Currently',
+        spotlightAutoLabel: 'Auto-rotating',
+        photoSingular: 'photo',
+        photoPlural: 'photos',
+        newsSingular: 'post',
+        newsPlural: 'posts',
+        cats: {
+          'الكل': 'All',
+          'دروس وشروحات': 'Lessons & Tutorials',
+          'إنجازات': 'Achievements',
+          'أخبار وإعلانات تعليمية': 'Educational News & Announcements',
+          'مكتبة ومراجع': 'Library & References',
+          'طلاب الخيمة': 'Al-Khaima Students'
+        }
+      }
+    };
+
+    function t(key) {
+      return (UI_TEXT[currentLang] && UI_TEXT[currentLang][key]) || UI_TEXT.ar[key] || key;
+    }
+
+    function tCat(cat) {
+      return (UI_TEXT[currentLang] && UI_TEXT[currentLang].cats && UI_TEXT[currentLang].cats[cat]) || cat;
+    }
+
+    function containsArabic(str) {
+      return /[\u0600-\u06FF]/.test(str || '');
+    }
+
+    function trText(text) {
+      if (!text || currentLang === 'ar') return text;
+      if (!containsArabic(text)) return text;
+      if (translationCache[text]) return translationCache[text];
+      queueTranslation(text);
+      return text;
+    }
+
+    async function queueTranslation(text) {
+      if (!text || pendingTranslations.has(text) || translationCache[text]) return;
+      pendingTranslations.add(text);
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=ar&tl=en&dt=t&q=${encodeURIComponent(text)}`;
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (Array.isArray(data) && Array.isArray(data[0])) {
+          const translated = data[0].map(part => (part && part[0]) ? part[0] : '').join('');
+          if (translated) {
+            translationCache[text] = translated;
+            try {
+              localStorage.setItem('family_news_tr_cache_v1', JSON.stringify(translationCache));
+            } catch (e) {}
+            clearTimeout(translateRenderTimer);
+            translateRenderTimer = setTimeout(() => {
+              renderAll();
+              if (activeArticleId) {
+                const modal = document.getElementById('articleModal');
+                if (modal && !modal.classList.contains('hidden')) {
+                  const art = articles.find(a => a.id === activeArticleId);
+                  if (art) {
+                    document.getElementById('modalCategory').textContent = tCat(art.category);
+                    document.getElementById('modalTitle').textContent = trText(art.title);
+                    document.getElementById('modalAuthor').textContent = trText(art.author);
+                    document.getElementById('modalLocation').textContent = trText(art.location || (currentLang === 'en' ? 'Unspecified' : 'غير محدد'));
+                    document.getElementById('modalContent').textContent = trText(art.content);
+                    renderModalComments(art);
+                  }
+                }
+              }
+            }, 150);
+          }
+        }
+      } catch (e) {
+        // Fallback silently to original Arabic text if offline or blocked
+      } finally {
+        pendingTranslations.delete(text);
+      }
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      try {
+        localStorage.setItem('family_news_lang_v1', currentLang);
+      } catch (e) {}
+      applyStaticTranslations();
+      populateYearFilter();
+      renderAll();
+      showToast(currentLang === 'en' ? 'Switched to English' : 'تم التبديل إلى العربية');
+    }
+
+    function applyStaticTranslations() {
+      const htmlEl = document.documentElement;
+      htmlEl.lang = currentLang;
+      htmlEl.dir = currentLang === 'en' ? 'ltr' : 'rtl';
+      document.title = t('pageTitle');
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (key) el.textContent = t(key);
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (key) el.placeholder = t(key);
+      });
+
+      // Translate category pill labels while keeping data-cat canonical
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const cat = btn.getAttribute('data-cat');
+        const spans = btn.querySelectorAll('span');
+        const labelSpan = spans.length > 0 ? spans[spans.length - 1] : null;
+        if (labelSpan && cat) {
+          labelSpan.textContent = tCat(cat);
+        }
+      });
+
+      // Update search icon alignment for RTL/LTR
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) {
+        const iconSvg = searchInput.parentElement.querySelector('svg');
+        if (currentLang === 'en') {
+          searchInput.classList.remove('pr-9', 'pl-3');
+          searchInput.classList.add('pl-9', 'pr-3');
+          if (iconSvg) {
+            iconSvg.classList.remove('right-3.5');
+            iconSvg.classList.add('left-3.5');
+          }
+        } else {
+          searchInput.classList.remove('pl-9', 'pr-3');
+          searchInput.classList.add('pr-9', 'pl-3');
+          if (iconSvg) {
+            iconSvg.classList.remove('left-3.5');
+            iconSvg.classList.add('right-3.5');
+          }
+        }
+      }
+
+      // Update mode toggle label in current language
+      const modeBtn = document.getElementById('modeToggleBtn');
+      if (modeBtn) {
+        const span = modeBtn.querySelector('span');
+        if (span) span.textContent = isAdminMode ? t('adminMode') : t('visitorMode');
+      }
+    }
 
     function getArticleImages(art) {
       if (art && Array.isArray(art.images) && art.images.length > 0) return art.images;
@@ -928,33 +1018,25 @@
         confirmDeleteMilestoneId = null;
       }
       const btn = document.getElementById('modeToggleBtn');
-      const pinnedQuickBtn = document.getElementById('adminPinnedQuickBtn');
       if (isAdminMode) {
-        if (pinnedQuickBtn) {
-          pinnedQuickBtn.classList.remove('hidden');
-          pinnedQuickBtn.classList.add('inline-flex');
-        }
         btn.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border border-red-700 bg-editorial text-white hover:bg-red-900 transition cursor-pointer shadow-sm';
-        btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg> <span>وضع المدير</span>`;
+        btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg> <span>${t('adminMode')}</span>`;
         showToast('تم تفعيل وضع المدير');
       } else {
-        if (pinnedQuickBtn) {
-          pinnedQuickBtn.classList.add('hidden');
-          pinnedQuickBtn.classList.remove('inline-flex');
-        }
         btn.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border border-stone-700 bg-stone-800 text-stone-200 hover:bg-stone-700 transition cursor-pointer';
-        btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> <span>وضع الزائر</span>`;
+        btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> <span>${t('visitorMode')}</span>`;
         showToast('تم التبديل إلى وضع الزائر');
       }
       renderFeatured();
       renderNews();
-      renderPinnedNews();
+      renderSpotlight();
       renderMilestones();
     }
 
     // Initialize Application
     document.addEventListener('DOMContentLoaded', () => {
       loadData();
+      applyStaticTranslations();
       updateHeaderDate();
       populateYearFilter();
       renderAll();
@@ -966,10 +1048,12 @@
         const savedArticles = localStorage.getItem('family_news_articles_v1');
         const savedMilestones = localStorage.getItem('family_news_milestones_v1');
         
-        const savedPinned = localStorage.getItem('family_news_pinned_v1');
+        const savedTrCache = localStorage.getItem('family_news_tr_cache_v1');
+        const savedLang = localStorage.getItem('family_news_lang_v1');
+        translationCache = savedTrCache ? JSON.parse(savedTrCache) : {};
+        currentLang = savedLang === 'en' ? 'en' : 'ar';
         articles = savedArticles ? JSON.parse(savedArticles) : JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
         milestones = savedMilestones ? JSON.parse(savedMilestones) : JSON.parse(JSON.stringify(DEFAULT_MILESTONES));
-        pinnedNews = savedPinned ? JSON.parse(savedPinned) : null;
       } catch (e) {
         articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
         milestones = JSON.parse(JSON.stringify(DEFAULT_MILESTONES));
@@ -980,7 +1064,6 @@
       try {
         localStorage.setItem('family_news_articles_v1', JSON.stringify(articles));
         localStorage.setItem('family_news_milestones_v1', JSON.stringify(milestones));
-        localStorage.setItem('family_news_pinned_v1', JSON.stringify(pinnedNews));
       } catch (e) {
         showToast('تعذر الحفظ في ذاكرة المتصفح', 'error');
       }
@@ -1032,11 +1115,11 @@
         }
       });
       const sortedYears = Array.from(years).sort((a, b) => b - a);
-      yearSelect.innerHTML = '<option value="الكل">كل السنوات</option>';
+      yearSelect.innerHTML = `<option value="الكل">${t('allYears')}</option>`;
       sortedYears.forEach(y => {
         const opt = document.createElement('option');
         opt.value = y;
-        opt.textContent = `سنة ${y}`;
+        opt.textContent = `${t('yearPrefix')} ${y}`;
         yearSelect.appendChild(opt);
       });
       if (sortedYears.includes(currentVal)) {
@@ -1049,7 +1132,7 @@
       renderTicker();
       renderFeatured();
       renderNews();
-      renderPinnedNews();
+      renderSpotlight();
       renderStats();
       renderMilestones();
     }
@@ -1058,14 +1141,14 @@
     function renderTicker() {
       const ticker = document.getElementById('newsTicker');
       if (articles.length === 0) {
-        ticker.innerHTML = '<span>مرحباً بكم في عائلة حمد الكرام — شاركونا أخباركم ومناسباتكم السعيدة!</span>';
+        ticker.innerHTML = '<span>مرحباً بكم في الخيمة التعليمية — شاركونا أخباركم ومناسباتكم السعيدة!</span>';
         return;
       }
       const latest = [...articles].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
       const itemsHtml = latest.map(art => `
         <span onclick="openArticleModal('${art.id}')" class="cursor-pointer hover:text-editorial transition mx-4 inline-flex items-center gap-2">
-          <strong class="text-editorial">[${art.category}]</strong>
-          <span>${art.title}</span>
+          <strong class="text-editorial">[${tCat(art.category)}]</strong>
+          <span>${escapeHtml(trText(art.title))}</span>
           <span class="text-stone-400">♦</span>
         </span>
       `).join('');
@@ -1098,9 +1181,6 @@
 
       const adminControls = isAdminMode ? `
         <div onclick="event.stopPropagation()" class="absolute top-4 left-4 flex items-center gap-1.5 z-10">
-          <button onclick="openPinModal('${featured.id}')" class="w-9 h-9 rounded-xl ${pinnedNews && pinnedNews.articleId === featured.id ? 'bg-editorial text-white border-editorial' : 'bg-white/95 hover:bg-white text-ink hover:text-editorial border-stone-200'} shadow-sm border flex items-center justify-center transition cursor-pointer" title="تثبيت في الشريط الجانبي">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
-          </button>
           <button onclick="startEditArticle('${featured.id}')" class="w-9 h-9 rounded-xl bg-white/95 hover:bg-white text-ink hover:text-editorial shadow-sm border border-stone-200 flex items-center justify-center transition cursor-pointer" title="تعديل الخبر">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
           </button>
@@ -1115,7 +1195,7 @@
           <span class="text-xs sm:text-sm font-bold text-red-800">هل أنت متأكد من حذف هذا الخبر الرئيسي؟</span>
           <div class="flex items-center gap-2">
             <button onclick="confirmInlineDeleteArticle('${featured.id}')" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg inline-flex items-center gap-1 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>حذف</span></button>
-            <button onclick="cancelInlineDeleteArticle()" class="bg-white border border-stone-300 text-stone-700 text-xs font-bold px-3 py-1.5 rounded-lg inline-flex items-center gap-1 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>إلغاء</span></button>
+            <button onclick="cancelInlineDeleteArticle()" class="bg-white border border-stone-300 text-stone-700 text-xs font-bold px-3 py-1.5 rounded-lg inline-flex items-center gap-1 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>${t('unpinBtn')}</span></button>
           </div>
         </div>
       ` : '';
@@ -1126,20 +1206,20 @@
             <div class="lg:col-span-7 relative overflow-hidden bg-stone-200 min-h-[260px] sm:min-h-[360px]">
               <img 
                 src="${getArticleImages(featured)[0] || featured.image}" 
-                alt="${escapeHtml(featured.title)}" 
+                alt="${escapeHtml(trText(featured.title))}" 
                 onerror="this.src='https://placehold.co/900x500/8B1E24/FFFFFF?text=الخبر+الرئيسي'"
                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
               />
               <span class="absolute bottom-3 right-3 bg-ink/80 backdrop-blur-sm text-white text-xs font-bold px-2.5 py-1 rounded-full inline-flex items-center gap-1">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                <span>${getArticleImages(featured).length} ${getArticleImages(featured).length === 1 ? 'صورة' : 'صور'}</span>
+                <span>${getArticleImages(featured).length} ${getArticleImages(featured).length === 1 ? t('photoSingular') : t('photoPlural')}</span>
               </span>
               <div class="absolute top-4 right-4 flex items-center gap-2">
                 <span class="bg-editorial text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow">
-                  <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>الخبر الرئيسي</span></span>
+                  <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>${t('featuredBadge')}</span></span>
                 </span>
                 <span class="bg-ink/85 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1.5 rounded-full">
-                  ${featured.category}
+                  ${tCat(featured.category)}
                 </span>
               </div>
               ${adminControls}
@@ -1148,22 +1228,22 @@
               <div>
                 <div class="flex items-center gap-3 text-xs text-stone-500 mb-3">
                   <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5 text-editorial ml-1" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>${formatArabicDate(featured.date)}</span>
-                  ${featured.location ? `<span>• <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5 text-gold ml-1" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>${escapeHtml(featured.location)}</span>` : ''}
+                  ${featured.location ? `<span>• <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5 text-gold ml-1" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>${escapeHtml(trText(featured.location))}</span>` : ''}
                 </div>
                 <h2 class="font-sans text-2xl sm:text-3xl font-bold text-ink group-hover:text-editorial transition leading-snug mb-4">
-                  ${escapeHtml(featured.title)}
+                  ${escapeHtml(trText(featured.title))}
                 </h2>
                 <p class="text-stone-600 text-sm sm:text-base leading-relaxed line-clamp-4 mb-6">
-                  ${escapeHtml(featured.content)}
+                  ${escapeHtml(trText(featured.content))}
                 </p>
               </div>
               <div class="pt-4 border-t border-stone-100 flex items-center justify-between">
                 <div class="flex items-center gap-4 text-xs font-bold text-stone-600">
                   <span class="flex items-center gap-1 text-editorial"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> ${featured.likes}</span>
-                  <span class="flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> ${featured.comments.length} تهنئة</span>
+                  <span class="flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> ${featured.comments.length} ${t('congratsWord')}</span>
                 </div>
                 <span class="text-sm font-bold text-editorial group-hover:translate-x-[-4px] transition inline-flex items-center gap-1.5">
-                  <span>اقرأ التفاصيل</span>
+                  <span>${t('readMore')}</span>
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
                 </span>
               </div>
@@ -1187,9 +1267,9 @@
 
       if (currentCategory !== 'الكل') {
         filtered = filtered.filter(a => a.category === currentCategory);
-        heading.textContent = `قسم: ${currentCategory}`;
+        heading.textContent = `${t('sectionPrefix')} ${tCat(currentCategory)}`;
       } else {
-        heading.textContent = 'أحدث الأخبار والمناسبات العائلية';
+        heading.textContent = t('feedHeadingDefault');
       }
 
       if (selectedYear !== 'الكل') {
@@ -1206,7 +1286,7 @@
         );
       }
 
-      countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'خبر' : 'أخبار'}`;
+      countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? t('newsSingular') : t('newsPlural')}`;
 
       const loadMoreContainer = document.getElementById('loadMoreContainer');
 
@@ -1232,9 +1312,6 @@
 
         const adminButtons = isAdminMode ? `
           <div onclick="event.stopPropagation()" class="absolute top-3 left-3 flex items-center gap-1.5 z-10">
-            <button onclick="openPinModal('${art.id}')" class="w-8 h-8 rounded-xl ${pinnedNews && pinnedNews.articleId === art.id ? 'bg-editorial text-white border-editorial' : 'bg-white/95 hover:bg-white text-ink hover:text-editorial border-stone-200'} shadow-sm border flex items-center justify-center transition cursor-pointer" title="تثبيت في الشريط الجانبي">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
-            </button>
             <button onclick="startEditArticle('${art.id}')" class="w-8 h-8 rounded-xl bg-white/95 hover:bg-white text-ink hover:text-editorial shadow-sm border border-stone-200 flex items-center justify-center transition cursor-pointer" title="تعديل الخبر">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
             </button>
@@ -1249,7 +1326,7 @@
             <span class="text-xs font-bold text-red-800">تأكيد حذف الخبر؟</span>
             <div class="flex items-center gap-1.5">
               <button onclick="confirmInlineDeleteArticle('${art.id}')" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-2.5 py-1 rounded-lg inline-flex items-center gap-1 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>نعم</span></button>
-              <button onclick="cancelInlineDeleteArticle()" class="bg-white border border-stone-300 text-stone-700 text-xs font-bold px-2.5 py-1 rounded-lg inline-flex items-center gap-1 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>إلغاء</span></button>
+              <button onclick="cancelInlineDeleteArticle()" class="bg-white border border-stone-300 text-stone-700 text-xs font-bold px-2.5 py-1 rounded-lg inline-flex items-center gap-1 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>${t('unpinBtn')}</span></button>
             </div>
           </div>
         ` : '';
@@ -1259,16 +1336,16 @@
           <div class="relative h-48 bg-stone-200 overflow-hidden">
             <img 
               src="${getArticleImages(art)[0] || art.image}" 
-              alt="${escapeHtml(art.title)}" 
-              onerror="this.src='https://placehold.co/600x360/1A1918/FFFFFF?text=عائلة+حمد+الكرام'"
+              alt="${escapeHtml(trText(art.title))}" 
+              onerror="this.src='https://placehold.co/600x360/1A1918/FFFFFF?text=الخيمة+التعليمية'"
               class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
             />
             <span class="absolute bottom-2.5 right-2.5 bg-ink/80 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-              <span>${getArticleImages(art).length} ${getArticleImages(art).length === 1 ? 'صورة' : 'صور'}</span>
+              <span>${getArticleImages(art).length} ${getArticleImages(art).length === 1 ? t('photoSingular') : t('photoPlural')}</span>
             </span>
             <span class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm text-ink text-xs font-bold px-3 py-1 rounded-full shadow-sm">
-              ${art.category}
+              ${tCat(art.category)}
             </span>
             ${adminButtons}
           </div>
@@ -1276,13 +1353,13 @@
             <div>
               <div class="flex items-center justify-between text-xs text-stone-500 mb-2">
                 <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5 ml-1 text-editorial" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>${formatArabicDate(art.date)}</span>
-                <span>بقلم: ${escapeHtml(art.author)}</span>
+                <span>${t('byAuthor')} ${escapeHtml(trText(art.author))}</span>
               </div>
               <h3 class="font-sans text-xl font-bold text-ink group-hover:text-editorial transition leading-snug mb-2.5 line-clamp-2">
-                ${escapeHtml(art.title)}
+                ${escapeHtml(trText(art.title))}
               </h3>
               <p class="text-stone-600 text-sm leading-relaxed line-clamp-3 mb-4">
-                ${escapeHtml(art.content)}
+                ${escapeHtml(trText(art.content))}
               </p>
             </div>
             <div class="pt-3 border-t border-stone-100 flex items-center justify-between text-xs">
@@ -1290,7 +1367,7 @@
                 <span class="text-editorial"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5 ml-1" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>${art.likes}</span>
                 <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5 ml-1" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>${art.comments.length}</span>
               </div>
-              <span class="font-bold text-ink group-hover:text-editorial transition">التفاصيل ←</span>
+              <span class="font-bold text-ink group-hover:text-editorial transition">${t('detailsLink')} ${currentLang === 'en' ? '→' : '←'}</span>
             </div>
           </div>
           ${deleteBanner}
@@ -1299,303 +1376,95 @@
       }).join('');
     }
 
-    // Pinned Sidebar News Widget & Timer
-    function formatRemainingTime(expiresAt) {
-      const diff = expiresAt - Date.now();
-      if (diff <= 0) return 'منتهي';
-      const mins = Math.floor(diff / 60000);
-      const hours = Math.floor(mins / 60);
-      const days = Math.floor(hours / 24);
-      if (days > 0) return `ينتهي خلال ${days} ${days === 1 ? 'يوم' : 'أيام'}`;
-      if (hours > 0) return `ينتهي خلال ${hours} ساعة`;
-      return `ينتهي خلال ${Math.max(1, mins)} دقيقة`;
+    // Dynamic Spotlight Card ("مختارات من الخيمة") - rotates every 8 seconds with fade transition
+    function pickRandomSpotlightArticle(excludeId) {
+      if (!articles || articles.length === 0) return null;
+      if (articles.length === 1) return articles[0];
+      const pool = articles.filter(a => a.id !== excludeId);
+      return pool[Math.floor(Math.random() * pool.length)];
     }
 
-    function renderPinnedNews() {
-      const container = document.getElementById('pinnedNewsWidget');
+    function renderSpotlight(withFade = false) {
+      const container = document.getElementById('spotlightWidget');
       if (!container) return;
 
-      if (pinnedNews && pinnedNews.expiresAt && Date.now() >= pinnedNews.expiresAt) {
-        pinnedNews = null;
-        saveData();
-      }
-
-      const art = pinnedNews ? articles.find(a => a.id === pinnedNews.articleId) : null;
-      if (pinnedNews && !art) {
-        pinnedNews = null;
-        saveData();
+      let art = spotlightArticleId ? articles.find(a => a.id === spotlightArticleId) : null;
+      if (!art) {
+        art = pickRandomSpotlightArticle(null);
+        spotlightArticleId = art ? art.id : null;
       }
 
       if (!art) {
         container.innerHTML = `
           <div class="flex-1 flex flex-col items-center justify-center text-center p-6 bg-paper/60">
-            <div class="w-12 h-12 rounded-2xl bg-stone-100 border border-stone-200 text-stone-400 flex items-center justify-center mb-3">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
-            </div>
-            <h3 class="font-sans text-lg font-bold text-ink mb-1">لا يوجد خبر مثبّت حالياً</h3>
-            <p class="text-xs text-stone-500 leading-relaxed max-w-[230px] mb-4">
-              يمكن للمدير تثبيت أي خبر من وضع المدير ليظهر هنا بشكل بارز مع مؤقت انتهاء اختياري.
-            </p>
-            ${isAdminMode ? `
-              <button onclick="openAssignPinnedModal()" class="bg-white/75 backdrop-blur-md border border-editorial/25 text-editorial hover:bg-editorial/10 hover:border-editorial/40 font-bold px-4 py-2.5 rounded-xl shadow-sm transition inline-flex items-center gap-2 text-xs cursor-pointer">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
-                <span>خبر مثبت للاهمية</span>
-              </button>
-            ` : ''}
+            <h3 class="font-sans text-lg font-bold text-ink mb-1">${t('spotlightEmptyTitle')}</h3>
           </div>
         `;
         return;
       }
 
-      const expiryBadge = pinnedNews.expiresAt
-        ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-0.5 rounded-full"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>${formatRemainingTime(pinnedNews.expiresAt)}</span></span>`
-        : `<span class="inline-flex items-center gap-1 text-[11px] font-semibold bg-stone-100 text-stone-600 px-2.5 py-0.5 rounded-full">مثبّت دائماً</span>`;
-
-      const unpinBtn = isAdminMode
-        ? `<button onclick="event.stopPropagation(); unpinSidebarNews()" class="text-xs font-bold text-stone-500 hover:text-red-600 bg-stone-100 hover:bg-red-50 px-2.5 py-1 rounded-lg transition cursor-pointer inline-flex items-center gap-1" title="إلغاء التثبيت"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>إلغاء</span></button>`
-        : '';
-
-      container.innerHTML = `
-        <div onclick="openArticleModal('${art.id}')" class="group cursor-pointer flex-1 flex flex-col justify-between">
-          <div>
-            <div class="px-4 py-3 bg-stone-50 border-b border-stone-200 flex items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-editorial">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
-                <span>خبر مثبّت</span>
-              </span>
-              <div class="flex items-center gap-1.5">
-                ${expiryBadge}
-                ${unpinBtn}
+      const renderInner = (item) => {
+        const imgs = getArticleImages(item);
+        const cover = imgs[0] || item.image;
+        return `
+          <div id="spotlightInner" onclick="openArticleModal('${item.id}')" class="group cursor-pointer flex-1 flex flex-col justify-between transition-opacity duration-500 opacity-100">
+            <div>
+              <div class="px-4 py-3 bg-stone-50 border-b border-stone-200 flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-editorial">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4 text-gold" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>
+                  <span>${t('spotlightTitle')}</span>
+                </span>
+                <span class="text-[11px] font-semibold bg-stone-100 text-stone-600 px-2.5 py-0.5 rounded-full">
+                  ${t('spotlightAutoLabel')}
+                </span>
+              </div>
+              <div class="relative h-44 bg-stone-200 overflow-hidden">
+                <img src="${cover}" alt="${escapeHtml(trText(item.title))}" onerror="this.src='https://placehold.co/600x360/8B1E24/FFFFFF?text=الخيمة+التعليمية'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <span class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm text-ink text-xs font-bold px-3 py-1 rounded-full shadow-sm">${tCat(item.category)}</span>
+                <span class="absolute bottom-2.5 right-2.5 bg-ink/80 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                  <span>${imgs.length} ${imgs.length === 1 ? t('photoSingular') : t('photoPlural')}</span>
+                </span>
+              </div>
+              <div class="p-4">
+                <div class="text-xs text-stone-500 mb-1.5">${formatArabicDate(item.date)}</div>
+                <h3 class="font-sans text-lg font-bold text-ink group-hover:text-editorial transition leading-snug mb-2 line-clamp-2">${escapeHtml(trText(item.title))}</h3>
+                <p class="text-stone-600 text-xs leading-relaxed line-clamp-3">${escapeHtml(trText(item.content))}</p>
               </div>
             </div>
-            <div class="relative h-44 bg-stone-200 overflow-hidden">
-              <img src="${getArticleImages(art)[0] || art.image}" alt="${escapeHtml(art.title)}" onerror="this.src='https://placehold.co/600x360/8B1E24/FFFFFF?text=خبر+مثبت'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-              <span class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm text-ink text-xs font-bold px-3 py-1 rounded-full shadow-sm">${art.category}</span>
-              <span class="absolute bottom-2.5 right-2.5 bg-ink/80 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                <span>${getArticleImages(art).length} ${getArticleImages(art).length === 1 ? 'صورة' : 'صور'}</span>
-              </span>
-            </div>
-            <div class="p-4">
-              <div class="text-xs text-stone-500 mb-1.5">${formatArabicDate(art.date)}</div>
-              <h3 class="font-sans text-lg font-bold text-ink group-hover:text-editorial transition leading-snug mb-2 line-clamp-2">${escapeHtml(art.title)}</h3>
-              <p class="text-stone-600 text-xs leading-relaxed line-clamp-3">${escapeHtml(art.content)}</p>
+            <div class="px-4 pb-4 pt-2 border-t border-stone-100 flex items-center justify-between text-xs">
+              <span class="font-bold text-stone-500">${t('byAuthor')} ${escapeHtml(trText(item.author))}</span>
+              <span class="font-bold text-editorial">${t('readMore')} ${currentLang === 'en' ? '→' : '←'}</span>
             </div>
           </div>
-          <div class="px-4 pb-4 pt-2 border-t border-stone-100 flex items-center justify-between text-xs">
-            <span class="font-bold text-stone-500">بقلم: ${escapeHtml(art.author)}</span>
-            <span class="font-bold text-editorial">اقرأ التفاصيل ←</span>
-          </div>
-        </div>
-      `;
-    }
+        `;
+      };
 
-    function openPinModal(articleId) {
-      const art = articles.find(a => a.id === articleId);
-      if (!art) return;
-      pendingPinArticleId = articleId;
-      document.getElementById('pinModalArticleTitle').textContent = art.title;
-      document.getElementById('pinDurationSelect').value = 'none';
-      document.getElementById('pinCustomExpiryWrap').classList.add('hidden');
-      document.getElementById('pinCustomExpiryInput').value = '';
-      document.getElementById('pinModal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closePinModal() {
-      document.getElementById('pinModal').classList.add('hidden');
-      document.body.style.overflow = '';
-      pendingPinArticleId = null;
-    }
-
-    function toggleCustomPinExpiry() {
-      const val = document.getElementById('pinDurationSelect').value;
-      const wrap = document.getElementById('pinCustomExpiryWrap');
-      if (val === 'custom') {
-        wrap.classList.remove('hidden');
-      } else {
-        wrap.classList.add('hidden');
-      }
-    }
-
-    function confirmPinArticle(e) {
-      e.preventDefault();
-      if (!pendingPinArticleId) return;
-      const dur = document.getElementById('pinDurationSelect').value;
-      let expiresAt = null;
-      const now = Date.now();
-      if (dur === '24h') expiresAt = now + 24 * 60 * 60 * 1000;
-      else if (dur === '3d') expiresAt = now + 3 * 24 * 60 * 60 * 1000;
-      else if (dur === '7d') expiresAt = now + 7 * 24 * 60 * 60 * 1000;
-      else if (dur === 'custom') {
-        const raw = document.getElementById('pinCustomExpiryInput').value;
-        if (raw) {
-          const ts = new Date(raw).getTime();
-          if (!isNaN(ts) && ts > now) expiresAt = ts;
+      if (withFade) {
+        const inner = document.getElementById('spotlightInner');
+        if (inner) {
+          inner.classList.remove('opacity-100');
+          inner.classList.add('opacity-0');
+          setTimeout(() => {
+            container.innerHTML = renderInner(art);
+          }, 280);
+          return;
         }
       }
 
-      pinnedNews = { articleId: pendingPinArticleId, expiresAt };
-      saveData();
-      closePinModal();
-      renderAll();
-      showToast('تم تثبيت الخبر في الشريط الجانبي');
+      container.innerHTML = renderInner(art);
     }
 
-    function openAssignPinnedModal() {
-      document.getElementById('apDate').value = new Date().toISOString().split('T')[0];
-      apUploadedImages = [];
-      document.getElementById('apImageFile').value = '';
-      renderAssignPinnedImagesPreview();
-
-      const sel = document.getElementById('apExistingSelect');
-      sel.innerHTML = articles.map(a => `<option value="${a.id}">${escapeHtml(a.title)}</option>`).join('');
-
-      switchAssignPinTab('publish');
-      document.getElementById('assignPinnedModal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeAssignPinnedModal() {
-      document.getElementById('assignPinnedModal').classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    function switchAssignPinTab(tab) {
-      const pubForm = document.getElementById('assignPinPublishForm');
-      const exForm = document.getElementById('assignPinExistingForm');
-      const pubBtn = document.getElementById('pinTabPublishBtn');
-      const exBtn = document.getElementById('pinTabExistingBtn');
-      if (tab === 'publish') {
-        pubForm.classList.remove('hidden');
-        exForm.classList.add('hidden');
-        pubBtn.className = 'px-4 py-2 text-xs sm:text-sm font-bold rounded-t-xl border border-b-0 border-stone-200 bg-white text-editorial cursor-pointer';
-        exBtn.className = 'px-4 py-2 text-xs sm:text-sm font-semibold rounded-t-xl border border-transparent text-stone-600 hover:text-ink cursor-pointer';
-      } else {
-        pubForm.classList.add('hidden');
-        exForm.classList.remove('hidden');
-        exBtn.className = 'px-4 py-2 text-xs sm:text-sm font-bold rounded-t-xl border border-b-0 border-stone-200 bg-white text-editorial cursor-pointer';
-        pubBtn.className = 'px-4 py-2 text-xs sm:text-sm font-semibold rounded-t-xl border border-transparent text-stone-600 hover:text-ink cursor-pointer';
+    if (spotlightTimer) clearInterval(spotlightTimer);
+    spotlightTimer = setInterval(() => {
+      if (articles.length > 1) {
+        const next = pickRandomSpotlightArticle(spotlightArticleId);
+        if (next) {
+          spotlightArticleId = next.id;
+          renderSpotlight(true);
+        }
       }
-    }
-
-    async function handleAssignPinnedImageUpload(e) {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
-      const remaining = 6 - apUploadedImages.length;
-      if (remaining <= 0) {
-        showToast('الحد الأقصى 6 صور');
-        e.target.value = '';
-        return;
-      }
-      for (const file of files.slice(0, remaining)) {
-        try {
-          const dataUrl = await compressImageToDataUrl(file, 900, 0.74);
-          apUploadedImages.push(dataUrl);
-        } catch (err) {}
-      }
-      e.target.value = '';
-      renderAssignPinnedImagesPreview();
-      showToast('تم تجهيز الصور');
-    }
-
-    function removeAssignPinnedImage(idx) {
-      apUploadedImages.splice(idx, 1);
-      renderAssignPinnedImagesPreview();
-    }
-
-    function renderAssignPinnedImagesPreview() {
-      const counter = document.getElementById('apPhotosCounter');
-      const grid = document.getElementById('apImagesPreviewGrid');
-      if (counter) counter.textContent = `${apUploadedImages.length} / 6 صور`;
-      if (!grid) return;
-      if (apUploadedImages.length === 0) {
-        grid.classList.add('hidden');
-        grid.innerHTML = '';
-        return;
-      }
-      grid.classList.remove('hidden');
-      grid.innerHTML = apUploadedImages.map((src, idx) => `
-        <div class="relative rounded-lg overflow-hidden border border-stone-200 h-14 bg-stone-100">
-          <img src="${src}" alt="" class="w-full h-full object-cover" />
-          <button type="button" onclick="removeAssignPinnedImage(${idx})" class="absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-ink/80 hover:bg-red-600 text-white flex items-center justify-center cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-        </div>
-      `).join('');
-    }
-
-    function computeExpiryTs(dur) {
-      const now = Date.now();
-      if (dur === '24h') return now + 24 * 60 * 60 * 1000;
-      if (dur === '3d') return now + 3 * 24 * 60 * 60 * 1000;
-      if (dur === '7d') return now + 7 * 24 * 60 * 60 * 1000;
-      return null;
-    }
-
-    function handlePublishPinnedSubmit(e) {
-      e.preventDefault();
-      const title = document.getElementById('apTitle').value.trim();
-      const category = document.getElementById('apCategory').value;
-      const date = document.getElementById('apDate').value;
-      const author = document.getElementById('apAuthor').value.trim();
-      const videoUrl = document.getElementById('apVideoUrl').value.trim();
-      const content = document.getElementById('apContent').value.trim();
-      const dur = document.getElementById('apExpiry').value;
-      let finalImages = [...apUploadedImages];
-      if (finalImages.length === 0) {
-        finalImages = ['https://placehold.co/800x450/8B1E24/FFFFFF?text=خبر+مثبت+للأهمية'];
-      }
-
-      const newId = 'art-' + Date.now();
-      articles.unshift({
-        id: newId,
-        title,
-        category,
-        date,
-        author,
-        location: '',
-        image: finalImages[0],
-        images: finalImages,
-        videoUrl,
-        content,
-        featured: false,
-        likes: 1,
-        comments: []
-      });
-
-      pinnedNews = { articleId: newId, expiresAt: computeExpiryTs(dur) };
-      saveData();
-      e.target.reset();
-      closeAssignPinnedModal();
-      populateYearFilter();
-      renderAll();
-      showToast('تم نشر الخبر وتثبيته للأهمية بنجاح');
-    }
-
-    function handleAssignExistingPinnedSubmit(e) {
-      e.preventDefault();
-      const articleId = document.getElementById('apExistingSelect').value;
-      const dur = document.getElementById('apExistingExpiry').value;
-      if (!articleId) return;
-
-      pinnedNews = { articleId, expiresAt: computeExpiryTs(dur) };
-      saveData();
-      closeAssignPinnedModal();
-      renderAll();
-      showToast('تم تعيين الخبر المثبّت للأهمية');
-    }
-
-    function unpinSidebarNews() {
-      pinnedNews = null;
-      saveData();
-      renderAll();
-      showToast('تم إلغاء تثبيت الخبر');
-    }
-
-    setInterval(() => {
-      if (pinnedNews && pinnedNews.expiresAt) {
-        renderPinnedNews();
-      }
-    }, 60000);
+    }, 8000);
 
     // 4. Render Archive Statistics Sidebar
     function renderStats() {
@@ -1603,24 +1472,24 @@
       const totalEvents = articles.length;
       const totalLikes = articles.reduce((sum, a) => sum + (a.likes || 0), 0);
       const totalComments = articles.reduce((sum, a) => sum + (a.comments ? a.comments.length : 0), 0);
-      const weddingsCount = articles.filter(a => a.category === 'أفراح وخطوبة' || a.category === 'مواليد جدد').length;
+      const weddingsCount = articles.filter(a => a.category === 'دروس وشروحات' || a.category === 'مكتبة ومراجع').length;
 
       widget.innerHTML = `
         <div class="bg-paper rounded-xl p-3 text-center border border-stone-100">
           <div class="text-2xl font-extrabold text-editorial">${totalEvents}</div>
-          <div class="text-xs text-stone-600 font-semibold mt-0.5">حدث موثق</div>
+          <div class="text-xs text-stone-600 font-semibold mt-0.5">${t('statEvents')}</div>
         </div>
         <div class="bg-paper rounded-xl p-3 text-center border border-stone-100">
           <div class="text-2xl font-extrabold text-gold">${weddingsCount}</div>
-          <div class="text-xs text-stone-600 font-semibold mt-0.5">فرحة ومولود</div>
+          <div class="text-xs text-stone-600 font-semibold mt-0.5">${t('statJoy')}</div>
         </div>
         <div class="bg-paper rounded-xl p-3 text-center border border-stone-100">
           <div class="text-2xl font-extrabold text-ink">${totalLikes}</div>
-          <div class="text-xs text-stone-600 font-semibold mt-0.5">إعجاب ومباركة</div>
+          <div class="text-xs text-stone-600 font-semibold mt-0.5">${t('statLikes')}</div>
         </div>
         <div class="bg-paper rounded-xl p-3 text-center border border-stone-100">
           <div class="text-2xl font-extrabold text-ink">${totalComments}</div>
-          <div class="text-xs text-stone-600 font-semibold mt-0.5">رسالة تهنئة</div>
+          <div class="text-xs text-stone-600 font-semibold mt-0.5">${t('statComments')}</div>
         </div>
       `;
     }
@@ -1629,7 +1498,7 @@
     function renderMilestones() {
       const list = document.getElementById('milestonesList');
       if (milestones.length === 0) {
-        list.innerHTML = '<li class="text-xs text-stone-400 text-center py-2">لا توجد مناسبات مجدولة حالياً</li>';
+        list.innerHTML = `<li class="text-xs text-stone-400 text-center py-2">${t('noMilestones')}</li>`;
         return;
       }
       list.innerHTML = milestones.map(ms => {
@@ -1637,10 +1506,10 @@
           return `
             <li class="bg-paper p-3 rounded-xl border border-editorial/40 space-y-2">
               <form onsubmit="saveInlineMilestone(event, '${ms.id}')" class="space-y-2">
-                <input type="text" id="edit-ms-title-${ms.id}" value="${escapeHtml(ms.title)}" required class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-editorial" placeholder="اسم المناسبة">
+                <input type="text" id="edit-ms-title-${ms.id}" value="${escapeHtml(trText(ms.title))}" required class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-editorial" placeholder="اسم المناسبة">
                 <input type="text" id="edit-ms-date-${ms.id}" value="${escapeHtml(ms.date)}" required class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-editorial" placeholder="التاريخ المتوقع">
                 <div class="flex items-center justify-end gap-1.5">
-                  <button type="button" onclick="cancelEditMilestone()" class="px-2.5 py-1 rounded-lg border border-stone-300 bg-white text-stone-700 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>إلغاء</span></button>
+                  <button type="button" onclick="cancelEditMilestone()" class="px-2.5 py-1 rounded-lg border border-stone-300 bg-white text-stone-700 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>${t('unpinBtn')}</span></button>
                   <button type="submit" class="px-2.5 py-1 rounded-lg bg-editorial text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>حفظ</span></button>
                 </div>
               </form>
@@ -1651,10 +1520,10 @@
         if (isAdminMode && confirmDeleteMilestoneId === ms.id) {
           return `
             <li class="bg-red-50 p-3 rounded-xl border border-red-200 flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-red-800">حذف "${escapeHtml(ms.title)}"؟</span>
+              <span class="text-xs font-bold text-red-800">حذف "${escapeHtml(trText(ms.title))}"؟</span>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button onclick="confirmInlineDeleteMilestone('${ms.id}')" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-2.5 py-1 rounded-lg inline-flex items-center gap-1 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>نعم</span></button>
-                <button onclick="cancelInlineDeleteMilestone()" class="bg-white border border-stone-300 text-stone-700 text-xs font-bold px-2.5 py-1 rounded-lg inline-flex items-center gap-1 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>إلغاء</span></button>
+                <button onclick="cancelInlineDeleteMilestone()" class="bg-white border border-stone-300 text-stone-700 text-xs font-bold px-2.5 py-1 rounded-lg inline-flex items-center gap-1 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>${t('unpinBtn')}</span></button>
               </div>
             </li>
           `;
@@ -1674,7 +1543,7 @@
         return `
           <li class="flex items-center justify-between gap-2 bg-paper p-3 rounded-xl border border-stone-100">
             <div class="min-w-0">
-              <div class="text-sm font-bold text-ink truncate">${escapeHtml(ms.title)}</div>
+              <div class="text-sm font-bold text-ink truncate">${escapeHtml(trText(ms.title))}</div>
               <div class="text-xs text-editorial font-semibold mt-0.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5 ml-1" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${escapeHtml(ms.date)}</div>
             </div>
             ${adminMsButtons}
@@ -1687,7 +1556,7 @@
     // ADMIN INLINE EDIT & DELETE HANDLERS
     // =========================================================
     function renderInlineArticleEditForm(art, isFeaturedCard) {
-      const categories = ['أفراح وخطوبة', 'مواليد جدد', 'تخرج ونجاح', 'أخبار منوعة', 'ذكريات وتاريخ'];
+      const categories = ['دروس وشروحات', 'إنجازات', 'أخبار وإعلانات تعليمية', 'مكتبة ومراجع', 'طلاب الخيمة'];
       const optionsHtml = categories.map(c =>
         `<option value="${c}" ${art.category === c ? 'selected' : ''}>${c}</option>`
       ).join('');
@@ -1704,7 +1573,7 @@
           <form onsubmit="saveInlineArticle(event, '${art.id}')" class="space-y-3">
             <div>
               <label class="block text-xs font-bold text-stone-600 mb-1">العنوان</label>
-              <input type="text" id="edit-art-title-${art.id}" value="${escapeHtml(art.title)}" required class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-editorial">
+              <input type="text" id="edit-art-title-${art.id}" value="${escapeHtml(trText(art.title))}" required class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-editorial">
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
@@ -1746,15 +1615,15 @@
               </div>
             </div>
             <div>
-              <label class="block text-xs font-bold text-stone-600 mb-1">رابط فيديو (يوتيوب أو فيسبوك)</label>
-              <input type="url" id="edit-art-video-${art.id}" value="${escapeHtml(art.videoUrl || '')}" placeholder="https://www.youtube.com/watch?v=... أو رابط فيسبوك" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-editorial">
+              <label class="block text-xs font-bold text-stone-600 mb-1">رابط فيديو أو ملف (يوتيوب، فيسبوك، أو Google Drive)</label>
+              <input type="url" id="edit-art-video-${art.id}" value="${escapeHtml(art.videoUrl || '')}" placeholder="https://www.youtube.com/watch?v=... أو رابط فيسبوك أو Google Drive" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-editorial">
             </div>
             <div>
               <label class="block text-xs font-bold text-stone-600 mb-1">التفاصيل</label>
-              <textarea id="edit-art-content-${art.id}" rows="4" required class="w-full border border-stone-300 rounded-xl px-3 py-2 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-editorial">${escapeHtml(art.content)}</textarea>
+              <textarea id="edit-art-content-${art.id}" rows="4" required class="w-full border border-stone-300 rounded-xl px-3 py-2 text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-editorial">${escapeHtml(trText(art.content))}</textarea>
             </div>
             <div class="flex items-center justify-end gap-2 pt-2 border-t border-stone-100">
-              <button type="button" onclick="cancelEditArticle()" class="px-3.5 py-1.5 rounded-xl border border-stone-300 text-stone-700 text-xs font-bold hover:bg-stone-100 inline-flex items-center gap-1 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>إلغاء</span></button>
+              <button type="button" onclick="cancelEditArticle()" class="px-3.5 py-1.5 rounded-xl border border-stone-300 text-stone-700 text-xs font-bold hover:bg-stone-100 inline-flex items-center gap-1 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>${t('unpinBtn')}</span></button>
               <button type="submit" class="px-4 py-1.5 rounded-xl bg-editorial hover:bg-red-900 text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>حفظ التعديلات</span></button>
             </div>
           </form>
@@ -1942,13 +1811,13 @@
       activeArticleId = id;
       document.getElementById('deleteConfirmBanner').classList.add('hidden');
 
-      document.getElementById('modalCategory').textContent = art.category;
+      document.getElementById('modalCategory').textContent = tCat(art.category);
       document.getElementById('modalDate').textContent = formatArabicDate(art.date);
-      document.getElementById('modalTitle').textContent = art.title;
-      document.getElementById('modalAuthor').textContent = art.author;
-      document.getElementById('modalLocation').textContent = art.location || 'غير محدد';
+      document.getElementById('modalTitle').textContent = trText(art.title);
+      document.getElementById('modalAuthor').textContent = trText(art.author);
+      document.getElementById('modalLocation').textContent = trText(art.location || (currentLang === 'en' ? 'Unspecified' : 'غير محدد'));
       const imgs = getArticleImages(art);
-      document.getElementById('modalImage').src = imgs[0] || 'https://placehold.co/800x450/8B1E24/FFFFFF?text=عائلة+حمد+الكرام';
+      document.getElementById('modalImage').src = imgs[0] || 'https://placehold.co/800x450/8B1E24/FFFFFF?text=الخيمة+التعليمية';
       const galleryGrid = document.getElementById('modalGalleryGrid');
       if (imgs.length > 1) {
         galleryGrid.classList.remove('hidden');
@@ -1961,7 +1830,7 @@
         galleryGrid.classList.add('hidden');
         galleryGrid.innerHTML = '';
       }
-      document.getElementById('modalContent').textContent = art.content;
+      document.getElementById('modalContent').textContent = trText(art.content);
       document.getElementById('modalLikesCount').textContent = art.likes || 0;
 
       // Update pin button text
@@ -2017,6 +1886,31 @@
         `;
       }
 
+      // Google Drive Video/File URL matching (/file/d/ID, /file/u/0/d/ID, open?id=ID, uc?id=ID, share links)
+      if (/drive\.google\.com|docs\.google\.com\/file/i.test(url)) {
+        let driveId = '';
+        const pathMatch = url.match(/\/file\/(?:u\/\d+\/)?d\/([A-Za-z0-9_-]+)/i);
+        if (pathMatch && pathMatch[1]) {
+          driveId = pathMatch[1];
+        } else {
+          try {
+            const parsed = new URL(url.startsWith('http') ? url : 'https://' + url);
+            driveId = parsed.searchParams.get('id') || '';
+          } catch (e) {
+            const qMatch = url.match(/[?&]id=([A-Za-z0-9_-]+)/i);
+            if (qMatch && qMatch[1]) driveId = qMatch[1];
+          }
+        }
+        if (driveId) {
+          const embedSrc = `https://drive.google.com/file/d/${driveId}/preview`;
+          return `
+            <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-stone-200 shadow-sm">
+              <iframe src="${embedSrc}" title="مشغل Google Drive" class="w-full h-full" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            </div>
+          `;
+        }
+      }
+
       // Facebook Video URL matching (facebook.com, fb.watch)
       if (/^(https?:\/\/)?(www\.|m\.|web\.)?(facebook\.com|fb\.watch)\//i.test(url)) {
         const embedSrc = url.includes('facebook.com/plugins/video.php')
@@ -2059,11 +1953,11 @@
           <div class="flex items-center justify-between mb-1">
             <span class="font-bold text-sm text-ink flex items-center gap-1.5">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4 text-editorial" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/></svg>
-              ${c.author}
+              ${escapeHtml(trText(c.author))}
             </span>
             <span class="text-xs text-stone-400">${c.time}</span>
           </div>
-          <p class="text-sm text-stone-700 leading-relaxed">${c.text}</p>
+          <p class="text-sm text-stone-700 leading-relaxed">${escapeHtml(trText(c.text))}</p>
         </div>
       `).join('');
     }
@@ -2124,7 +2018,7 @@
       const art = articles.find(a => a.id === activeArticleId);
       if (!art) return;
 
-      const shareText = `📰 *عائلة حمد الكرام - ${art.category}*\n*${art.title}*\n📅 التاريخ: ${formatArabicDate(art.date)}\n\n${art.content}`;
+      const shareText = `📰 *الخيمة التعليمية - ${art.category}*\n*${art.title}*\n📅 التاريخ: ${formatArabicDate(art.date)}\n\n${art.content}`;
       
       // Use fallback execCommand for reliable clipboard copy in iframes
       const tempInput = document.createElement('textarea');
@@ -2313,13 +2207,13 @@
       // Default category cover if no image provided
       if (finalImages.length === 0) {
         const categoryDefaults = {
-          'أفراح وخطوبة': 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80',
-          'مواليد جدد': 'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=900&q=80',
-          'تخرج ونجاح': 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80',
-          'أخبار منوعة': 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=80',
-          'ذكريات وتاريخ': 'https://images.unsplash.com/photo-1516733725897-1aa73b87c8e8?auto=format&fit=crop&w=900&q=80'
+          'دروس وشروحات': 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80',
+          'إنجازات': 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80',
+          'أخبار وإعلانات تعليمية': 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80',
+          'مكتبة ومراجع': 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80',
+          'طلاب الخيمة': 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80'
         };
-        finalImages = [categoryDefaults[category] || 'https://placehold.co/800x450/8B1E24/FFFFFF?text=عائلة+حمد+الكرام'];
+        finalImages = [categoryDefaults[category] || 'https://placehold.co/800x450/8B1E24/FFFFFF?text=الخيمة+التعليمية'];
       }
 
       if (isFeatured) {
@@ -2352,7 +2246,7 @@
       resetFilters();
       populateYearFilter();
       renderAll();
-      showToast('تم نشر الخبر في عائلة حمد الكرام بنجاح! 🎉');
+      showToast('تم نشر الخبر في الخيمة التعليمية بنجاح! 🎉');
     }
 
     // =========================================================
