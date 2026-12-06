@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مركز جذور التعليمي | أرشيف الدروس والإنجازات</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#8B1E24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="مركز جذور التعليمي" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -119,13 +126,17 @@
         <span class="hidden sm:inline text-stone-300" data-i18n="archiveTagline">العدد الأرشيفي الشامل • ذاكرة مركز جذور التعليمي</span>
       </div>
       <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
-        <button id="langToggleBtn" onclick="toggleLanguage()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border border-stone-700 bg-stone-800 text-stone-200 hover:bg-stone-700 transition cursor-pointer" title="تغيير اللغة / Switch Language">
+        <button id="pwaInstallBtn" onclick="triggerPwaInstall()" class="hidden items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border border-gold/50 bg-gold/15 text-gold hover:bg-gold hover:text-ink transition cursor-pointer" title="تثبيت التطبيق">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <span data-i18n="installAppBtn">تثبيت التطبيق</span>
+        </button>
+        <button id="langToggleBtn" onclick="toggleLanguage()"  class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border border-stone-700 bg-stone-800 text-stone-200 hover:bg-stone-700 transition cursor-pointer" title="تغيير اللغة / Switch Language">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
           <span id="langToggleLabel">English</span>
         </button>
-        <button id="modeToggleBtn" onclick="toggleAdminMode()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border border-stone-700 bg-stone-800 text-stone-200 hover:bg-stone-700 transition cursor-pointer" title="تبديل وضع العرض">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <span>وضع الزائر</span>
+        <button id="adminLogoutBtn" onclick="handleAdminLogout()" class="hidden items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border border-red-700 bg-editorial text-white hover:bg-red-900 transition cursor-pointer shadow-sm" title="تسجيل خروج الإدارة">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          <span data-i18n="logoutBtn">تسجيل خروج</span>
         </button>
         <button id="resetDemoBtn" onclick="resetDemoData()" class="hidden text-stone-400 hover:text-white transition text-xs underline cursor-pointer" title="استعادة الأخبار الافتراضية" data-i18n="resetDemo">
           استعادة البيانات التجريبية
@@ -149,7 +160,8 @@
         </div>
 
         <!-- Center Masthead Title -->
-        <div class="text-center order-1 md:order-2 md:justify-self-center">
+        <div id="mastheadLogoBlock" onclick="handleLogoSecretClick()" class="text-center order-1 md:order-2 md:justify-self-center select-none cursor-default">
+          <img id="headerLogoBadge" alt="مركز جذور التعليمي" class="hidden w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover shadow-sm border border-stone-200 mx-auto mb-2" />
           <div class="inline-flex items-center justify-center gap-2 text-gold text-sm font-bold mb-1">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5 text-gold" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             <span data-i18n="foundedLegacy">تأسس لحفظ مسيرة مركز جذور التعليمي</span>
@@ -187,41 +199,73 @@
 
   <!-- Navigation & Filter Bar -->
   <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 py-3">
       
-      <!-- Category Pills -->
-      <div class="flex items-center gap-1 flex-wrap lg:flex-nowrap overflow-x-auto lg:overflow-visible pb-1 lg:pb-0 no-scrollbar" id="categoryTabs">
-        <button data-cat="الكل" onclick="setCategory('الكل')" class="cat-btn active px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-[13px] font-bold transition whitespace-nowrap bg-ink text-white">
-          <span>الكل</span>
-        </button>
-        <button data-cat="دروس وشروحات" onclick="setCategory('دروس وشروحات')" class="cat-btn px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-[13px] font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
-          <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>دروس وشروحات</span></span>
-        </button>
-        <button data-cat="إنجازات" onclick="setCategory('إنجازات')" class="cat-btn px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-[13px] font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
-          <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg><span>إنجازات</span></span>
-        </button>
-        <button data-cat="أخبار وإعلانات تعليمية" onclick="setCategory('أخبار وإعلانات تعليمية')" class="cat-btn px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-[13px] font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
-          <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span>أخبار وإعلانات تعليمية</span></span>
-        </button>
-        <button data-cat="مكتبة ومراجع" onclick="setCategory('مكتبة ومراجع')" class="cat-btn px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-[13px] font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
-          <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg><span>مكتبة ومراجع</span></span>
-        </button>
-        <button data-cat="طلاب جذور" onclick="setCategory('طلاب جذور')" class="cat-btn px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-[13px] font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
-          <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>طلاب جذور</span></span>
+      <!-- Mobile (< 768px): Category Dropdown + Search in One Row, Compact Attachments Button Below -->
+      <div class="flex flex-col gap-2.5 md:hidden">
+        <div class="flex items-center gap-2">
+          <select id="mobileCategorySelect" onchange="setCategory(this.value)" class="w-[44%] bg-stone-100 border border-stone-200 rounded-xl px-2.5 py-2 text-xs font-bold text-ink focus:outline-none focus:ring-2 focus:ring-editorial">
+            <option value="الكل">الكل</option>
+            <option value="دروس وشروحات">دروس وشروحات</option>
+            <option value="إنجازات">إنجازات</option>
+            <option value="أخبار وإعلانات تعليمية">أخبار وإعلانات تعليمية</option>
+            <option value="مكتبة ومراجع">مكتبة ومراجع</option>
+            <option value="طلاب جذور">طلاب جذور</option>
+          </select>
+          <div class="relative flex-1">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input
+              type="text"
+              id="mobileSearchInput"
+              oninput="handleMobileSearch(this.value)"
+              placeholder="ابحث بالاسم أو الحدث..."
+              data-i18n-placeholder="searchPlaceholder"
+              class="w-full bg-stone-100 border border-stone-200 rounded-xl pr-8 pl-2.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-editorial focus:bg-white transition"
+            />
+          </div>
+        </div>
+        <button type="button" onclick="openAttachmentsModal()" class="w-full bg-editorial/10 hover:bg-editorial/20 text-editorial border border-editorial/25 rounded-xl px-3.5 py-2 text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
+          <span data-i18n="studyAttachmentsBtn">المرفقات الدراسية</span>
         </button>
       </div>
 
-      <!-- Search Input -->
-      <div class="flex items-center gap-2">
-        <div class="relative flex-1 sm:w-52 lg:w-44 xl:w-52 shrink-0">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4 absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input 
-            type="text" 
-            id="searchInput" 
-            oninput="handleSearch()"
-            placeholder="ابحث بالاسم أو الحدث..." data-i18n-placeholder="searchPlaceholder" 
-            class="w-full bg-stone-100 border border-stone-200 rounded-xl pr-9 pl-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-editorial focus:bg-white transition"
-          />
+      <!-- Desktop (>= 768px): Horizontal Category Tabs + Search -->
+      <div class="hidden md:flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+        <!-- Category Pills -->
+        <div class="flex items-center gap-1 flex-wrap lg:flex-nowrap overflow-x-auto lg:overflow-visible pb-1 lg:pb-0 no-scrollbar" id="categoryTabs">
+          <button data-cat="الكل" onclick="setCategory('الكل')" class="cat-btn active px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-[13px] font-bold transition whitespace-nowrap bg-ink text-white">
+            <span>الكل</span>
+          </button>
+          <button data-cat="دروس وشروحات" onclick="setCategory('دروس وشروحات')" class="cat-btn px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-[13px] font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
+            <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>دروس وشروحات</span></span>
+          </button>
+          <button data-cat="إنجازات" onclick="setCategory('إنجازات')" class="cat-btn px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-[13px] font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
+            <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg><span>إنجازات</span></span>
+          </button>
+          <button data-cat="أخبار وإعلانات تعليمية" onclick="setCategory('أخبار وإعلانات تعليمية')" class="cat-btn px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-[13px] font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
+            <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span>أخبار وإعلانات تعليمية</span></span>
+          </button>
+          <button data-cat="مكتبة ومراجع" onclick="setCategory('مكتبة ومراجع')" class="cat-btn px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-[13px] font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
+            <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg><span>مكتبة ومراجع</span></span>
+          </button>
+          <button data-cat="طلاب جذور" onclick="setCategory('طلاب جذور')" class="cat-btn px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-[13px] font-semibold transition whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200">
+            <span class="inline-flex items-center gap-1.5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>طلاب جذور</span></span>
+          </button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1 sm:w-52 lg:w-44 xl:w-52 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4 absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input 
+              type="text" 
+              id="searchInput" 
+              oninput="handleSearch()"
+              placeholder="ابحث بالاسم أو الحدث..." data-i18n-placeholder="searchPlaceholder" 
+              class="w-full bg-stone-100 border border-stone-200 rounded-xl pr-9 pl-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-editorial focus:bg-white transition"
+            />
+          </div>
         </div>
       </div>
 
@@ -341,6 +385,7 @@
         </div>
         <div class="flex items-center gap-4 text-sm">
           <button id="footerPublishBtn" onclick="openPublishModal()" class="hidden hover:text-white transition cursor-pointer" data-i18n="footerPublish">نشر خبر</button>
+          <button id="footerAdminLoginBtn" onclick="openAdminLoginModal()" class="text-stone-500 hover:text-stone-300 transition text-xs cursor-pointer" data-i18n="adminLoginLink">دخول الإدارة</button>
           <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="hover:text-white transition"><span data-i18n="backToTop">العودة للأعلى ↑</span></button>
         </div>
       </div>
@@ -798,6 +843,94 @@
   </div>
 
   <!-- ========================================================= -->
+  <!-- MODAL 6: ADMIN LOGIN (دخول الإدارة - Firebase Auth)       -->
+  <!-- ========================================================= -->
+  <div id="adminLoginModal" class="fixed inset-0 z-[70] hidden bg-black/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="min-h-full flex items-center justify-center">
+      <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-stone-200">
+        <div class="bg-ink text-white px-5 py-4 flex items-center justify-between">
+          <h3 class="font-sans text-lg font-bold flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4 text-gold" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span data-i18n="adminLoginTitle">دخول الإدارة</span>
+          </h3>
+          <button type="button" onclick="closeAdminLoginModal()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold inline-flex items-center gap-1.5 transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-4 h-4" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            <span data-i18n="closeBtn">إغلاق</span>
+          </button>
+        </div>
+        <form onsubmit="handleAdminLoginSubmit(event)" class="p-5 sm:p-6 space-y-4">
+          <div id="adminLoginError" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-bold px-3.5 py-2.5 rounded-xl"></div>
+          <div>
+            <label class="block text-xs font-bold text-ink mb-1" data-i18n="adminEmailLabel">البريد الإلكتروني</label>
+            <input type="email" id="adminEmailInput" required placeholder="admin@jothoor.edu" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-editorial" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-ink mb-1" data-i18n="adminPassLabel">كلمة المرور</label>
+            <input type="password" id="adminPasswordInput" required placeholder="••••••••" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-editorial" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2 border-t border-stone-100">
+            <button type="button" onclick="closeAdminLoginModal()" class="px-4 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm font-bold cursor-pointer" data-i18n="closeBtn">إغلاق</button>
+            <button type="submit" id="adminLoginSubmitBtn" class="bg-editorial hover:bg-red-900 text-white px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer" data-i18n="adminLoginSubmit">دخول</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase v10 SDK (App, Firestore, Auth) -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      deleteDoc,
+      onSnapshot,
+      increment
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC4sHctgOk35vxHQEF6m9PqYhJl8Rkoh5M",
+      authDomain: "jothoor-fdca2.firebaseapp.com",
+      projectId: "jothoor-fdca2",
+      storageBucket: "jothoor-fdca2.firebasestorage.app",
+      messagingSenderId: "1042259623491",
+      appId: "1:1042259623491:web:ed74e26be37774b33a1ef6"
+    };
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const auth = getAuth(app);
+
+      window.JothoorFirebase = {
+        ready: true,
+        db,
+        auth,
+        collection,
+        doc,
+        setDoc,
+        deleteDoc,
+        onSnapshot,
+        increment,
+        signInWithEmailAndPassword,
+        signOut,
+        onAuthStateChanged
+      };
+      window.dispatchEvent(new CustomEvent('jothoor-firebase-ready'));
+    } catch (err) {
+      console.warn('Firebase init skipped:', err);
+    }
+  </script>
+
+  <!-- ========================================================= -->
   <!-- JAVASCRIPT APPLICATION LOGIC                              -->
   <!-- ========================================================= -->
   <script>
@@ -953,8 +1086,13 @@
         pageTitle: 'مركز جذور التعليمي | أرشيف الدروس والإنجازات',
         archiveTagline: 'العدد الأرشيفي الشامل • ذاكرة مركز جذور التعليمي',
         resetDemo: 'استعادة البيانات التجريبية',
-        visitorMode: 'وضع الزائر',
-        adminMode: 'وضع المدير',
+        logoutBtn: 'تسجيل خروج',
+        installAppBtn: 'تثبيت التطبيق',
+        adminLoginLink: 'دخول الإدارة',
+        adminLoginTitle: 'دخول الإدارة',
+        adminEmailLabel: 'البريد الإلكتروني',
+        adminPassLabel: 'كلمة المرور',
+        adminLoginSubmit: 'دخول',
         officialPlatform: 'منصة المعرفة والتفوق',
         platformSubLine1: 'يجمعنا العلم',
         platformSubLine2: 'وتخلّده الكلمة والصورة',
@@ -1007,6 +1145,7 @@
         statLikes: 'إعجاب وتقدير',
         statComments: 'تعليق ومشاركة',
         statVisitors: 'عدد الزوار',
+        statAttachments: 'عدد المرفقات',
         upcomingHeading: 'مناسبات قادمة',
         addReminder: '+ أضف تذكير',
         noMilestones: 'لا توجد فعاليات مجدولة حالياً',
@@ -1045,8 +1184,13 @@
         pageTitle: 'Jothoor Educational Center | Lessons & Achievements Archive',
         archiveTagline: 'Comprehensive Archive Edition • Educational Memory',
         resetDemo: 'Restore Demo Data',
-        visitorMode: 'Visitor Mode',
-        adminMode: 'Admin Mode',
+        logoutBtn: 'Sign Out',
+        installAppBtn: 'Install App',
+        adminLoginLink: 'Admin Login',
+        adminLoginTitle: 'Admin Login',
+        adminEmailLabel: 'Email',
+        adminPassLabel: 'Password',
+        adminLoginSubmit: 'Sign In',
         officialPlatform: 'Knowledge & Excellence Platform',
         platformSubLine1: 'United by Knowledge',
         platformSubLine2: 'Immortalized in Word & Photo',
@@ -1099,6 +1243,7 @@
         statLikes: 'Likes & Appreciation',
         statComments: 'Comments & Feedback',
         statVisitors: 'Visitor Count',
+        statAttachments: 'Total Attachments',
         upcomingHeading: 'Upcoming Events',
         addReminder: '+ Add Reminder',
         noMilestones: 'No upcoming events scheduled',
@@ -1203,6 +1348,7 @@
       } catch (e) {}
       syncAdminVisibility();
       applyStaticTranslations();
+      initFirebaseSync();
             renderAll();
       showToast(currentLang === 'en' ? 'Switched to English' : 'تم التبديل إلى العربية');
     }
@@ -1224,6 +1370,14 @@
         const key = el.getAttribute('data-i18n-placeholder');
         if (key) el.placeholder = t(key);
       });
+
+      // Translate mobile category <select> options while keeping values canonical
+      const mobileCatSel = document.getElementById('mobileCategorySelect');
+      if (mobileCatSel) {
+        Array.from(mobileCatSel.options).forEach(opt => {
+          opt.textContent = tCat(opt.value);
+        });
+      }
 
       // Translate category pill labels while keeping data-cat canonical
       document.querySelectorAll('.cat-btn').forEach(btn => {
@@ -1256,12 +1410,7 @@
         }
       }
 
-      // Update mode toggle label in current language
-      const modeBtn = document.getElementById('modeToggleBtn');
-      if (modeBtn) {
-        const span = modeBtn.querySelector('span');
-        if (span) span.textContent = isAdminMode ? t('adminMode') : t('visitorMode');
-      }
+
     }
 
     function getArticleImages(art) {
@@ -1430,7 +1579,92 @@
         .replace(/'/g, '&#39;');
     }
 
+    let logoClickCount = 0;
+    let logoClickTimer = null;
+
+    function handleLogoSecretClick() {
+      if (isAdminMode) return;
+      logoClickCount += 1;
+      clearTimeout(logoClickTimer);
+      logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 2000);
+      if (logoClickCount >= 5) {
+        logoClickCount = 0;
+        openAdminLoginModal();
+      }
+    }
+
+    function openAdminLoginModal() {
+      const errEl = document.getElementById('adminLoginError');
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.classList.add('hidden');
+      }
+      document.getElementById('adminLoginModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => {
+        const emailEl = document.getElementById('adminEmailInput');
+        if (emailEl) emailEl.focus();
+      }, 50);
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById('adminLoginModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    async function handleAdminLoginSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('adminEmailInput').value.trim();
+      const password = document.getElementById('adminPasswordInput').value;
+      const errEl = document.getElementById('adminLoginError');
+      const submitBtn = document.getElementById('adminLoginSubmitBtn');
+      const fb = window.JothoorFirebase;
+
+      if (!fb || !fb.ready) {
+        if (errEl) {
+          errEl.textContent = currentLang === 'en' ? 'Firebase Auth is unavailable offline.' : 'تعذر الاتصال بخدمة المصادقة.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      try {
+        if (submitBtn) submitBtn.disabled = true;
+        if (errEl) errEl.classList.add('hidden');
+        await fb.signInWithEmailAndPassword(fb.auth, email, password);
+        e.target.reset();
+        closeAdminLoginModal();
+        showToast(currentLang === 'en' ? 'Signed in as Admin' : 'تم تسجيل دخول الإدارة بنجاح');
+      } catch (err) {
+        if (errEl) {
+          errEl.textContent = currentLang === 'en' ? 'Invalid email or password.' : 'بيانات الدخول غير صحيحة.';
+          errEl.classList.remove('hidden');
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    }
+
+    async function handleAdminLogout() {
+      const fb = window.JothoorFirebase;
+      try {
+        if (fb && fb.ready) {
+          await fb.signOut(fb.auth);
+        }
+      } catch (e) {}
+      isAdminMode = false;
+      editingArticleId = null;
+      confirmDeleteArticleId = null;
+      editingMilestoneId = null;
+      confirmDeleteMilestoneId = null;
+      syncAdminVisibility();
+      renderAll();
+      showToast(currentLang === 'en' ? 'Signed out' : 'تم تسجيل الخروج');
+    }
+
     function syncAdminVisibility() {
+      const logoutBtn = document.getElementById('adminLogoutBtn');
+      const footerLoginBtn = document.getElementById('footerAdminLoginBtn');
       const headerPub = document.getElementById('headerPublishBtn');
       const addMsBtn = document.getElementById('sidebarAddMilestoneBtn');
       const promoCard = document.getElementById('sidebarPromoCard');
@@ -1441,6 +1675,11 @@
       const modalPinBtn = document.getElementById('modalPinBtn');
       const modalDeleteBtn = document.getElementById('modalDeleteBtn');
 
+      if (logoutBtn) {
+        logoutBtn.classList.toggle('hidden', !isAdminMode);
+        logoutBtn.classList.toggle('inline-flex', isAdminMode);
+      }
+      if (footerLoginBtn) footerLoginBtn.classList.toggle('hidden', isAdminMode);
       if (headerPub) {
         headerPub.classList.toggle('hidden', !isAdminMode);
         headerPub.classList.toggle('flex', isAdminMode);
@@ -1461,30 +1700,148 @@
       if (modalDeleteBtn) modalDeleteBtn.classList.toggle('hidden', !isAdminMode);
     }
 
-    function toggleAdminMode() {
-      isAdminMode = !isAdminMode;
-      if (!isAdminMode) {
-        editingArticleId = null;
-        confirmDeleteArticleId = null;
-        editingMilestoneId = null;
-        confirmDeleteMilestoneId = null;
+    // Firestore Real-Time Sync Helpers
+    let firebaseSyncStarted = false;
+
+    async function fsSaveDoc(colName, id, data) {
+      const fb = window.JothoorFirebase;
+      if (!fb || !fb.ready) return;
+      try {
+        await fb.setDoc(fb.doc(fb.db, colName, id), data);
+      } catch (e) {
+        console.warn('Firestore save failed:', colName, id, e);
       }
-      syncAdminVisibility();
-      const btn = document.getElementById('modeToggleBtn');
-      if (isAdminMode) {
-        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border border-red-700 bg-editorial text-white hover:bg-red-900 transition cursor-pointer shadow-sm';
-        btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg> <span>${t('adminMode')}</span>`;
-        showToast('تم تفعيل وضع المدير');
-      } else {
-        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border border-stone-700 bg-stone-800 text-stone-200 hover:bg-stone-700 transition cursor-pointer';
-        btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-3.5 h-3.5" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> <span>${t('visitorMode')}</span>`;
-        showToast('تم التبديل إلى وضع الزائر');
+    }
+
+    async function fsDeleteDoc(colName, id) {
+      const fb = window.JothoorFirebase;
+      if (!fb || !fb.ready) return;
+      try {
+        await fb.deleteDoc(fb.doc(fb.db, colName, id));
+      } catch (e) {
+        console.warn('Firestore delete failed:', colName, id, e);
       }
-      renderFeatured();
-      renderNews();
-      renderSpotlight();
-      renderStats();
-      renderMilestones();
+    }
+
+    function initFirebaseSync() {
+      const fb = window.JothoorFirebase;
+      if (!fb || !fb.ready || firebaseSyncStarted) return;
+      firebaseSyncStarted = true;
+
+      // 1. Auth state listener
+      fb.onAuthStateChanged(fb.auth, (user) => {
+        isAdminMode = !!user;
+        if (!isAdminMode) {
+          editingArticleId = null;
+          confirmDeleteArticleId = null;
+          editingMilestoneId = null;
+          confirmDeleteMilestoneId = null;
+        }
+        syncAdminVisibility();
+        renderAll();
+      });
+
+      // 2. Real-time posts sync
+      fb.onSnapshot(fb.collection(fb.db, 'posts'), (snap) => {
+        if (!snap.empty) {
+          articles = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          saveData();
+          renderAll();
+        }
+      }, () => {});
+
+      // 3. Real-time attachments sync
+      fb.onSnapshot(fb.collection(fb.db, 'attachments'), (snap) => {
+        if (!snap.empty) {
+          attachments = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          saveData();
+          populateAttachmentFilters();
+          renderAttachmentsList();
+          renderStats();
+        }
+      }, () => {});
+
+      // 4. Real-time events sync
+      fb.onSnapshot(fb.collection(fb.db, 'events'), (snap) => {
+        if (!snap.empty) {
+          milestones = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          saveData();
+          renderMilestones();
+        }
+      }, () => {});
+
+      // 5. Real-time stats/visitors sync + once-per-session increment
+      const statsRef = fb.doc(fb.db, 'stats', 'visitors');
+      try {
+        if (!sessionStorage.getItem('jothoor_fb_visited_v1')) {
+          sessionStorage.setItem('jothoor_fb_visited_v1', '1');
+          fb.setDoc(statsRef, { count: fb.increment(1) }, { merge: true }).catch(() => {});
+        }
+      } catch (e) {}
+
+      fb.onSnapshot(statsRef, (docSnap) => {
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          if (typeof data.count === 'number') {
+            visitorCount = data.count;
+            renderStats();
+          }
+        }
+      }, () => {});
+    }
+
+    window.addEventListener('jothoor-firebase-ready', initFirebaseSync);
+
+    // PWA Install Prompt & Service Worker Registration
+    let deferredInstallPrompt = null;
+
+    function isRunningStandalone() {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    }
+
+    function updateInstallBtnVisibility() {
+      const btn = document.getElementById('pwaInstallBtn');
+      if (!btn) return;
+      const shouldShow = !!deferredInstallPrompt && !isRunningStandalone();
+      btn.classList.toggle('hidden', !shouldShow);
+      btn.classList.toggle('inline-flex', shouldShow);
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      updateInstallBtnVisibility();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      updateInstallBtnVisibility();
+      showToast(currentLang === 'en' ? 'App installed successfully' : 'تم تثبيت التطبيق بنجاح');
+    });
+
+    async function triggerPwaInstall() {
+      if (!deferredInstallPrompt) return;
+      try {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+      } catch (e) {}
+      deferredInstallPrompt = null;
+      updateInstallBtnVisibility();
+    }
+
+    (() => {
+      const badge = document.getElementById('headerLogoBadge');
+      if (badge) {
+        badge.onload = () => badge.classList.remove('hidden');
+        badge.onerror = () => badge.classList.add('hidden');
+        badge.src = 'icon.png';
+      }
+    })();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
     }
 
     // Initialize Application
@@ -1533,7 +1890,10 @@
       articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES));
       milestones = JSON.parse(JSON.stringify(DEFAULT_MILESTONES));
       saveData();
-            renderAll();
+      articles.forEach(a => fsSaveDoc('posts', a.id, a));
+      attachments.forEach(a => fsSaveDoc('attachments', a.id, a));
+      milestones.forEach(m => fsSaveDoc('events', m.id, m));
+      renderAll();
       showToast('تمت استعادة البيانات التجريبية بنجاح');
     }
 
@@ -1596,7 +1956,7 @@
       const featured = showFeaturedPost ? (articles.find(a => a.featured) || articles[0]) : null;
 
       const attachmentsHeroCard = `
-        <div class="lg:col-span-4 lg:col-start-9 bg-gradient-to-br from-white/85 via-white/75 to-editorial/5 backdrop-blur-md border border-editorial/20 rounded-2xl p-6 shadow-md hover:shadow-lg transition flex flex-col justify-between relative overflow-hidden">
+        <div class="hidden md:flex lg:col-span-4 lg:col-start-9 bg-gradient-to-br from-white/85 via-white/75 to-editorial/5 backdrop-blur-md border border-editorial/20 rounded-2xl p-6 shadow-md hover:shadow-lg transition flex-col justify-between relative overflow-hidden">
           <div class="relative z-10 flex-1 flex flex-col items-center justify-center text-center">
             <div class="w-12 h-12 rounded-2xl bg-editorial/10 border border-editorial/20 flex items-center justify-center mb-4">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="inline-block shrink-0 w-6 h-6 text-editorial" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
@@ -1615,9 +1975,11 @@
 
       if (!featured) {
         container.classList.remove('hidden');
+        container.classList.add('hidden', 'md:block');
         container.innerHTML = `<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">${attachmentsHeroCard}</div>`;
         return;
       }
+      container.classList.remove('md:block');
 
       container.classList.remove('hidden');
 
@@ -1859,8 +2221,12 @@
           <div class="text-2xl font-extrabold text-ink">${totalComments}</div>
           <div class="text-xs text-stone-600 font-semibold mt-0.5">${t('statComments')}</div>
         </div>
+        <div class="${isAdminMode ? '' : 'col-span-2'} bg-paper rounded-xl p-3 text-center border border-stone-100">
+          <div class="text-2xl font-extrabold text-ink">${attachments.length}</div>
+          <div class="text-xs text-stone-600 font-semibold mt-0.5">${t('statAttachments')}</div>
+        </div>
         ${isAdminMode ? `
-          <div class="col-span-2 bg-editorial/5 rounded-xl p-3 text-center border border-editorial/20">
+          <div class="bg-editorial/5 rounded-xl p-3 text-center border border-editorial/20">
             <div class="text-2xl font-extrabold text-editorial">${visitorCount}</div>
             <div class="text-xs text-editorial font-bold mt-0.5">${t('statVisitors')}</div>
           </div>
@@ -2096,6 +2462,7 @@
 
       editingArticleId = null;
       saveData();
+      fsSaveDoc('posts', id, art);
       renderAll();
       if (activeArticleId === id) {
         openArticleModal(id);
@@ -2147,6 +2514,7 @@
       ms.date = date;
       editingMilestoneId = null;
       saveData();
+      fsSaveDoc('events', ms.id, ms);
       renderMilestones();
       showToast('تم تحديث المناسبة القادمة');
     }
@@ -2166,6 +2534,7 @@
       milestones = milestones.filter(m => m.id !== id);
       confirmDeleteMilestoneId = null;
       saveData();
+      fsDeleteDoc('events', id);
       renderMilestones();
       showToast('تم حذف التذكير');
     }
@@ -2179,6 +2548,8 @@
     function setCategory(cat) {
       currentCategory = cat;
       visibleCount = NEWS_PAGE_SIZE;
+      const mobileSel = document.getElementById('mobileCategorySelect');
+      if (mobileSel) mobileSel.value = cat;
       document.querySelectorAll('.cat-btn').forEach(btn => {
         if (btn.dataset.cat === cat) {
           btn.className = 'cat-btn active px-2.5 xl:px-3 py-1.5 rounded-xl text-xs xl:text-[13px] font-bold transition whitespace-nowrap bg-ink text-white';
@@ -2192,6 +2563,17 @@
 
     function handleSearch() {
       searchQuery = document.getElementById('searchInput').value;
+      const mobSearch = document.getElementById('mobileSearchInput');
+      if (mobSearch && mobSearch.value !== searchQuery) mobSearch.value = searchQuery;
+      visibleCount = NEWS_PAGE_SIZE;
+      renderFeatured();
+      renderNews();
+    }
+
+    function handleMobileSearch(val) {
+      searchQuery = val;
+      const deskSearch = document.getElementById('searchInput');
+      if (deskSearch && deskSearch.value !== val) deskSearch.value = val;
       visibleCount = NEWS_PAGE_SIZE;
       renderFeatured();
       renderNews();
@@ -2202,6 +2584,8 @@
       searchQuery = '';
       visibleCount = NEWS_PAGE_SIZE;
       document.getElementById('searchInput').value = '';
+      const mobSearch = document.getElementById('mobileSearchInput');
+      if (mobSearch) mobSearch.value = '';
       setCategory('الكل');
     }
 
@@ -2403,6 +2787,7 @@
       });
 
       saveData();
+      fsSaveDoc('posts', art.id, art);
       renderModalComments(art);
       renderAll();
 
@@ -2418,6 +2803,7 @@
       art.likes = (art.likes || 0) + 1;
       document.getElementById('modalLikesCount').textContent = art.likes;
       saveData();
+      fsSaveDoc('posts', art.id, art);
       renderAll();
       showToast('تم تسجيل مباركتك وإعجابك ❤️');
     }
@@ -2426,6 +2812,7 @@
       if (!activeArticleId) return;
       articles.forEach(a => {
         a.featured = (a.id === activeArticleId) ? !a.featured : false;
+        fsSaveDoc('posts', a.id, a);
       });
       saveData();
       openArticleModal(activeArticleId);
@@ -2465,8 +2852,10 @@
 
     function confirmDeleteCurrent() {
       if (!activeArticleId) return;
-      articles = articles.filter(a => a.id !== activeArticleId);
+      const delId = activeArticleId;
+      articles = articles.filter(a => a.id !== delId);
       saveData();
+      fsDeleteDoc('posts', delId);
       closeArticleModal();
             renderAll();
       showToast('تم حذف الخبر من الأرشيف');
@@ -2475,7 +2864,8 @@
     // =========================================================
     // PUBLISH NEW ARTICLE MODAL
     // =========================================================
-    function compressImageToDataUrl(file, maxDim = 1200, quality = 0.82) {
+    function compressImageToDataUrl(file, maxDim = 900, quality = 0.72) {
+      const MAX_BYTES = 120 * 1024; // Strictly < 120KB Base64 per image for Firestore
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = () => reject(new Error('read_error'));
@@ -2483,26 +2873,42 @@
           const img = new Image();
           img.onerror = () => resolve(reader.result);
           img.onload = () => {
-            let { width, height } = img;
-            if (width > maxDim || height > maxDim) {
-              if (width >= height) {
-                height = Math.round((height * maxDim) / width);
-                width = maxDim;
-              } else {
-                width = Math.round((width * maxDim) / height);
-                height = maxDim;
+            let curMaxDim = maxDim;
+            let result = '';
+            for (let attempt = 0; attempt < 4; attempt++) {
+              let { width, height } = img;
+              if (width > curMaxDim || height > curMaxDim) {
+                if (width >= height) {
+                  height = Math.round((height * curMaxDim) / width);
+                  width = curMaxDim;
+                } else {
+                  width = Math.round((width * curMaxDim) / height);
+                  height = curMaxDim;
+                }
               }
+              const canvas = document.createElement('canvas');
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, width, height);
+
+              let q = quality;
+              while (q >= 0.3) {
+                try {
+                  result = canvas.toDataURL('image/jpeg', q);
+                } catch (e) {
+                  result = reader.result;
+                  break;
+                }
+                if (result.length <= MAX_BYTES) {
+                  resolve(result);
+                  return;
+                }
+                q -= 0.12;
+              }
+              curMaxDim = Math.round(curMaxDim * 0.72);
             }
-            const canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-            try {
-              resolve(canvas.toDataURL('image/jpeg', quality));
-            } catch (e) {
-              resolve(reader.result);
-            }
+            resolve(result || reader.result);
           };
           img.src = reader.result;
         };
@@ -2730,6 +3136,7 @@
 
       articles.unshift(newArticle);
       saveData();
+      fsSaveDoc('posts', newArticle.id, newArticle);
 
       // Reset form
       e.target.reset();
@@ -2759,12 +3166,10 @@
       const date = document.getElementById('msDate').value.trim();
       if (!title || !date) return;
 
-      milestones.push({
-        id: 'ms-' + Date.now(),
-        title,
-        date
-      });
+      const newMs = { id: 'ms-' + Date.now(), title, date };
+      milestones.push(newMs);
       saveData();
+      fsSaveDoc('events', newMs.id, newMs);
       renderMilestones();
       e.target.reset();
       closeMilestoneModal();
@@ -2928,8 +3333,10 @@
       if (!att) return;
       att.hidden = !att.hidden;
       saveData();
+      fsSaveDoc('attachments', att.id, att);
       populateAttachmentFilters();
       renderAttachmentsList();
+      renderStats();
       showToast(att.hidden
         ? (currentLang === 'en' ? 'Attachment hidden from visitors' : 'تم إخفاء المرفق عن الزوار')
         : (currentLang === 'en' ? 'Attachment visible to visitors' : 'تم إظهار المرفق للزوار'));
@@ -2954,6 +3361,8 @@
           att.description = description;
           att.driveUrl = driveUrl;
         }
+        const updatedAtt = attachments.find(a => a.id === editId);
+        if (updatedAtt) fsSaveDoc('attachments', editId, updatedAtt);
         saveData();
         cancelAttachmentEdit();
         populateAttachmentFilters();
@@ -2963,28 +3372,24 @@
       }
 
       const today = new Date().toISOString().split('T')[0];
-      attachments.unshift({
-        id: 'att-' + Date.now(),
-        type,
-        grade,
-        teacher,
-        description,
-        driveUrl,
-        hidden: false,
-        date: today
-      });
+      const newAtt = { id: 'att-' + Date.now(), type, grade, teacher, description, driveUrl, hidden: false, date: today };
+      attachments.unshift(newAtt);
       saveData();
+      fsSaveDoc('attachments', newAtt.id, newAtt);
       e.target.reset();
       populateAttachmentFilters();
       renderAttachmentsList();
+      renderStats();
       showToast(currentLang === 'en' ? 'Study attachment added' : 'تمت إضافة المرفق الدراسي بنجاح');
     }
 
     function deleteAttachment(id) {
       attachments = attachments.filter(a => a.id !== id);
       saveData();
+      fsDeleteDoc('attachments', id);
       populateAttachmentFilters();
       renderAttachmentsList();
+      renderStats();
       showToast(currentLang === 'en' ? 'Attachment removed' : 'تم حذف المرفق');
     }
 
