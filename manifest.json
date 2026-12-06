@@ -1,12 +1,26 @@
 {
   "name": "مركز جذور التعليمي",
-  "short_name": "جذور",
+  "short_name": "مركز جذور",
+  "description": "منصة مركز جذور التعليمي للدروس والإنجازات والمرفقات الدراسية",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#8b1e24",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#FAF8F5",
+  "theme_color": "#8B1E24",
   "icons": [
-    { "src": "icon.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
